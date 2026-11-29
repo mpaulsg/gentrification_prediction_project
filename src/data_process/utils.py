@@ -212,4 +212,4 @@ def export_geojson(df, output_file):
     geo_gdf = geo_gdf.drop(columns=["geometria_wgs84"])
 
     # Exportem el fitxer
-    geo_gdf.to_file(output_file, driver="GeoJSON")
+    geo_gdf.to_file(output_file, driver="GeoJSON", RFC7946=True)
