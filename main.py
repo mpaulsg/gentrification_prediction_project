@@ -3,6 +3,7 @@ import yaml
 
 import src.data_process as data_process
 import src.data_loading as data_loading
+import src.visualization_generation as visgen
 
 # FUNCIONS INICIALS
 def load_config(config_file):
@@ -153,6 +154,18 @@ def run_preprocessing():
         output_df.to_csv(output_file, index=False)
         print(f"Filtered file saved to {output_file}")
 
+def run_visualization():
+    """
+    Inicia l'aplicació Streamlit de visualització.
+    """
+
+    import subprocess
+
+    subprocess.run(
+        ["streamlit", "run", "src/visualization_generation/dashboard.py"],
+        check=True
+    )
+
 
 def main():
     """
@@ -160,7 +173,9 @@ def main():
     """
 
     functionalities = {
-        "1": ("Preprocessing", run_preprocessing)}
+        "1": ("Preprocessing", run_preprocessing),
+        "2": ("Visualization Dashboard", run_visualization)
+    }
 
     while True:
         print("\nSelect a functionality:")
@@ -178,13 +193,11 @@ def main():
         selected = functionalities.get(choice)
 
         if selected is None:
-            print("Invalid choice. ")
+            print("Invalid choice.")
             continue
 
         _, functionality = selected
         functionality()
-        break
-
 
 if __name__ == "__main__":
     main()
