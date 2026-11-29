@@ -11,4 +11,5 @@ from .hotels_preprocessing import hotels_processing
 from .immigracio_preprocessing import immigration_processing
 from .poblacio_preprocessing import population_processing
 from .master_df_generation import generate_master_dataset
+from .add_neighborhood_geometry import add_neighborhood_geometry
 from .utils import remove_nulls, wide_to_long, keep_only_neighborhoods

@@ -1,4 +1,6 @@
 import pandas as pd
+import geopandas as gpd
+from shapely import wkt
 
 
 def detect_year_columns(df: pd.DataFrame) -> list:
@@ -188,3 +190,26 @@ def keep_only_neighborhoods(
     ].copy()
 
     return filtered_df
+
+
+def export_geojson(df, output_file):
+    """
+    Exporta un dataframe amb geometries en format WKT a un fitxer GeoJSON.
+    Args:
+        df (pd.DataFrame): Dataframe amb una columna "geometria_wgs84" amb les
+                            geometries dels barris en format WKT.
+        output_file (str): Ruta del fitxer GeoJSON de sortida.
+    """
+
+    geo_df = df.copy()
+
+    # Assegurem el dormat de la columna de la geometria dels barris
+    geo_df["geometry"] = geo_df["geometria_wgs84"].apply(wkt.loads)
+
+    geo_gdf = gpd.GeoDataFrame(geo_df, geometry="geometry", crs="EPSG:4326")
+
+    # Ens quedem només amb una columna geometria
+    geo_gdf = geo_gdf.drop(columns=["geometria_wgs84"])
+
+    # Exportem el fitxer
+    geo_gdf.to_file(output_file, driver="GeoJSON")

@@ -1,6 +1,5 @@
 from pathlib import Path
 import yaml
-import pandas as pd
 
 import src.data_process as data_process
 import src.data_loading as data_loading
@@ -113,29 +112,44 @@ def run_preprocessing():
     """
     Funció que executa el preprocessat de dades segons la configuració especificada.
     """
-    # Path a la configuració de preprocessat
+
     preprocess_config = load_config("src/config/preprocess_config.yaml")
 
-    # Obtenim el nom del processador i la funció corresponent
     processor_name = preprocess_config["processor"]
     processor = PROCESSORS.get(processor_name)
 
     if processor is None:
         raise ValueError(f"Unknown processor: {processor_name!r}")
 
-    # Executem el processador amb la configuració carregada
-    result = processor(preprocess_config)
-
-    print(type(result))
-    print(result)
     clean_df, additional_outputs = processor(preprocess_config)
 
+    # Guardem el dataset principal
     clean_df.to_csv(preprocess_config["output_file"], index=False)
 
     print(f"Processed file saved to "
           f"{preprocess_config['output_file']}")
+    
 
+    # Si estem generant el dataset mestre afegim la geometriad els barris per 
+    # obtenir el .csv amb el que generarem les visualitzacions.
+    if processor_name == "generate_master_dataset":
+
+        # Afegim la geometriad els barris al dataset
+        geo_df = data_process.add_neighborhood_geometry(clean_df)
+
+        # Generem el fitxer
+        geo_csv_output = (preprocess_config["output_file"].replace(".csv", 
+                                                                   "_geo.csv"))
+
+        geo_df.to_csv(geo_csv_output, index=False)
+
+        data_process.utils.export_geojson(geo_df,
+                                          geo_csv_output.replace(".csv", 
+                                                                 ".geojson"))
+
+    # Guardem sortides addicionals
     for output_file, output_df in additional_outputs.items():
+
         output_df.to_csv(output_file, index=False)
         print(f"Filtered file saved to {output_file}")
 
