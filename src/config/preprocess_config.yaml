@@ -1,4 +1,4 @@
-input_file: data/raw/factors_urbanistics/vehicles
+input_file: data/raw/factors_socials/estudis
 output_file: data/processed/master_dataset.csv
 dictionary_file: data/raw/factors_comercials/Dict_dimensions.csv
 single_preprocessed_dir: data/processed

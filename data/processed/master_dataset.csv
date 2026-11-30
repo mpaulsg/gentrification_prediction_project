@@ -1,4 +1,4 @@
-Barri,Any,Nombre_espectadors_teatre,Nombre_hotels,Nombre_instalacions_esportives,Nombre_restaurants,Edat_mitjana,Sense_estudis,Estudis_basics,Estudis_superiors,Nombre_immigrants,Nombre_habitants,Renda_mitjana,Nombre_Obres,Nombre_obres_TP,Nombre_parcs,PreuLloguer_m2,Preu_Venta_m2,Nombre_vehicles,Any_datetime
+Barri,Any,Nombre_espectadors_teatre,Nombre_hotels,Nombre_instalacions_esportives,Nombre_restaurants,Edat_mitjana,Sense_estudis_%,Estudis_basics_%,Estudis_superiors_%,Nombre_immigrants,Nombre_habitants,Renda_mitjana,Nombre_Obres,Nombre_obres_TP,Nombre_parcs,PreuLloguer_m2,Preu_Venta_m2,Nombre_vehicles,Any_datetime
 Baró de Viver,2020,0,0,2,0,39.96,3.28,89.41,7.79,66,2625,12381.0,0.0,0,1,7.52,1459.33,1124,2020-01-01
 Baró de Viver,2021,0,0,4,0,40.08,2.87,89.62,7.79,122,2653,13733.0,0.0,0,1,8.01,1412.4,1116,2021-01-01
 Baró de Viver,2022,0,0,4,0,40.14,2.68,89.36,7.95,119,2603,14445.0,0.0,0,1,6.12,1436.17,1125,2022-01-01

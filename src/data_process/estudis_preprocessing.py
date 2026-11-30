@@ -93,19 +93,19 @@ def education_processing(config: dict) -> pd.DataFrame:
     no_studies = (
     data.loc[data["NIV_EDUCA_esta"].isin(NO_STUDIES_CODES)]
         .groupby(group_columns)["Population"]
-        .sum().reset_index(name="Sense_estudis"))
+        .sum().reset_index(name="Sense_estudis_%"))
 
     # Estudis bàsics
     basic_studies = (
         data.loc[data["NIV_EDUCA_esta"].isin(BASIC_STUDIES_CODES)]
             .groupby(group_columns)["Population"]
-            .sum().reset_index(name="Estudis_basics"))
+            .sum().reset_index(name="Estudis_basics_%"))
 
     # Estudis superiors
     higher_studies = (
         data.loc[data["NIV_EDUCA_esta"].isin(HIGHER_STUDIES_CODES)]
             .groupby(group_columns)["Population"]
-            .sum().reset_index(name="Estudis_superiors"))
+            .sum().reset_index(name="Estudis_superiors_%"))
 
 
     # Fusionem els resultats
@@ -118,15 +118,15 @@ def education_processing(config: dict) -> pd.DataFrame:
     result = result.fillna(0)
 
     # Calculem els percentatges
-    result["Sense_estudis"] = (result["Sense_estudis"]/ result["Total"]* 100)
+    result["Sense_estudis_%"] = (result["Sense_estudis_%"]/ result["Total"]* 100)
 
-    result["Estudis_basics"] = (result["Estudis_basics"]/ result["Total"]* 100)
+    result["Estudis_basics_%"] = (result["Estudis_basics_%"]/ result["Total"]* 100)
 
-    result["Estudis_superiors"] = (result["Estudis_superiors"]/ result["Total"] * 100)
+    result["Estudis_superiors_%"] = (result["Estudis_superiors_%"]/ result["Total"] * 100)
 
     # Arreglem els noms de les columnes i retornem el dataframe final
     result = result.rename(columns={"Nom_Barri": "Barri"})[
-        ["Barri","Any","Sense_estudis","Estudis_basics","Estudis_superiors"]]
+        ["Barri","Any","Sense_estudis_%","Estudis_basics_%","Estudis_superiors_%"]]
     
     result = result.sort_values(["Barri", "Any"]).reset_index(drop=True)
 

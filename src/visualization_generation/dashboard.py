@@ -1,30 +1,39 @@
 import streamlit as st
 import geopandas as gpd
 import plotly.express as px
-import pandas as pd
-import plotly.graph_objects as go
 
+# --------------------------------------------------
 # Configuració de pàgina
+# --------------------------------------------------
+
 st.set_page_config(
     page_title="Anàlisi dels Barris de Barcelona",
     layout="wide"
 )
 
-st.title("Factors socioeconòmics dels barris de Barcelona")
+st.title("Factors urbanístics, socials i comercials dels barris de Barcelona")
 
+# --------------------------------------------------
 # Carregar dades
-gdf = gpd.read_file("data/processed/master_dataset_geo.geojson")
+# --------------------------------------------------
 
+gdf = gpd.read_file(
+    "data/processed/master_dataset_geo.geojson"
+)
+
+# --------------------------------------------------
 # Variables disponibles
+# --------------------------------------------------
+
 variables = [
     "Nombre_espectadors_teatre",
     "Nombre_hotels",
     "Nombre_instalacions_esportives",
     "Nombre_restaurants",
     "Edat_mitjana",
-    "Sense_estudis",
-    "Estudis_basics",
-    "Estudis_superiors",
+    "Sense_estudis_%",
+    "Estudis_basics_%",
+    "Estudis_superiors_%",
     "Nombre_immigrants",
     "Nombre_habitants",
     "Renda_mitjana",
@@ -36,10 +45,12 @@ variables = [
     "Nombre_vehicles"
 ]
 
-# Definim hover_columns
 hover_columns = ["Any"] + variables
 
+# --------------------------------------------------
 # Sidebar
+# --------------------------------------------------
+
 st.sidebar.header("Filtres")
 
 variable = st.sidebar.selectbox(
@@ -56,22 +67,25 @@ any_seleccionat = st.sidebar.slider(
     value=int(max(any_disponibles))
 )
 
-# Filtrar dades per any
-gdf_filtrat = gdf[gdf["Any"] == any_seleccionat]
-
-# Selecció de barri
-barri = st.selectbox(
-    "Selecciona un barri",
+barri = st.sidebar.selectbox(
+    "Barri",
     sorted(gdf["Barri"].unique())
 )
 
-# Geometria del barri seleccionat
-gdf_barri_seleccionat = gdf_filtrat[
-    gdf_filtrat["Barri"] == barri
-]
+# --------------------------------------------------
+# Filtre per any
+# --------------------------------------------------
 
+gdf_filtrat = (
+    gdf[gdf["Any"] == any_seleccionat]
+    .copy()
+)
+
+
+# --------------------------------------------------
 # Mapa principal
-# Mapa principal
+# --------------------------------------------------
+
 fig = px.choropleth_map(
     gdf_filtrat,
     geojson=gdf_filtrat.geometry,
@@ -79,11 +93,21 @@ fig = px.choropleth_map(
     color=variable,
     hover_name="Barri",
     hover_data=hover_columns,
-    center={"lat": 41.3874, "lon": 2.1686},
+    center={
+        "lat": 41.3874,
+        "lon": 2.1686
+    },
     zoom=10.5
 )
 
+# --------------------------------------------------
 # Ressaltar barri seleccionat
+# --------------------------------------------------
+
+gdf_barri_seleccionat = gdf_filtrat[
+    gdf_filtrat["Barri"] == barri
+]
+
 for geom in gdf_barri_seleccionat.geometry:
 
     if geom.geom_type == "Polygon":
@@ -101,20 +125,53 @@ for geom in gdf_barri_seleccionat.geometry:
             showlegend=False
         )
 
+    elif geom.geom_type == "MultiPolygon":
+
+        for poly in geom.geoms:
+
+            x, y = poly.exterior.xy
+
+            fig.add_scattermap(
+                lon=list(x),
+                lat=list(y),
+                mode="lines",
+                line=dict(
+                    color="black",
+                    width=2
+                ),
+                showlegend=False
+            )
+
 fig.update_layout(
-    margin=dict(l=0, r=0, t=0, b=0)
+    margin=dict(
+        l=0,
+        r=0,
+        t=0,
+        b=0
+    )
 )
+
+# --------------------------------------------------
+# Mostrar mapa
+# --------------------------------------------------
 
 st.plotly_chart(
     fig,
     use_container_width=True
 )
 
-# Evolució temporal
+# --------------------------------------------------
+# Dades barri seleccionat
+# --------------------------------------------------
+
 df_barri = (
     gdf[gdf["Barri"] == barri]
     .sort_values("Any")
 )
+
+# --------------------------------------------------
+# Gràfic temporal
+# --------------------------------------------------
 
 fig2 = px.line(
     df_barri,
@@ -134,11 +191,15 @@ st.plotly_chart(
     use_container_width=True
 )
 
+# --------------------------------------------------
 # Taula resum
-st.subheader("Informació detallada")
+# --------------------------------------------------
+
+st.subheader(f"Variables corresponents a {barri}")
 
 st.dataframe(
     df_barri[
         ["Any"] + variables
-    ]
+    ],
+    use_container_width=True
 )
