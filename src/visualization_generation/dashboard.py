@@ -11,7 +11,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("Factors urbanístics, socials i comercials dels barris de Barcelona")
+st.title("Factors urbanístics, socials i comercials - Barcelona")
 
 # --------------------------------------------------
 # Carregar dades
@@ -58,6 +58,11 @@ variable = st.sidebar.selectbox(
     variables
 )
 
+barri = st.sidebar.selectbox(
+    "Barri",
+    sorted(gdf["Barri"].unique())
+)
+
 any_disponibles = sorted(gdf["Any"].unique())
 
 any_seleccionat = st.sidebar.slider(
@@ -65,11 +70,6 @@ any_seleccionat = st.sidebar.slider(
     min_value=int(min(any_disponibles)),
     max_value=int(max(any_disponibles)),
     value=int(max(any_disponibles))
-)
-
-barri = st.sidebar.selectbox(
-    "Barri",
-    sorted(gdf["Barri"].unique())
 )
 
 # --------------------------------------------------
