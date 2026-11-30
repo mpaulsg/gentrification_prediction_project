@@ -137,9 +137,9 @@ def normalize_neighborhood_name(name: str) -> str:
 
     replacements = {
         # Normalització barri "el Poble-Sec"
-        "el Poble Sec": "el Poble-Sec",
-        "el Poble Sec - AEI Parc Montjuïc": "el Poble-Sec",
-        "Parc de Montjuïc": "el Poble-Sec",
+        "el Poble Sec": "el Poble-sec",
+        "el Poble Sec - AEI Parc Montjuïc": "el Poble-sec",
+        "Parc de Montjuïc": "el Poble-sec",
 
         # Normalització barri "la Marina del Prat Vermell"
         "la Marina del Prat Vermell - AEI Zona Franca":
