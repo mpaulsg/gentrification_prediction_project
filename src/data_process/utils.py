@@ -1,7 +1,41 @@
 import pandas as pd
 import geopandas as gpd
 from shapely import wkt
+from pathlib import Path
 
+def load_csv(config: dict) -> pd.DataFrame:
+    """
+    Carrega un CSV segons la configuració definida al YAML i l'escriu en un 
+    DataFrame.
+    Args:
+        config (dict): Configuració carregada des del YAML. 
+    Returns:
+        df: Dataframe amb les dades carregades del CSV.
+    """
+
+    # Carrega del fitxer d'input
+    input_file = Path(config["input_file"])
+    if not input_file.exists():
+        raise FileNotFoundError(f"Fitxer no trobat: {input_file}")
+    csv_config = config.get("csv", {})
+
+    separator = csv_config.get("separator", ";")
+    encoding = csv_config.get("encoding", "cp1252")
+    null_values = csv_config.get( "null_values", ["-", "", "null"])
+
+    # Generació del dataframe inicial
+    df = pd.read_csv(input_file, sep=separator, encoding=encoding,
+                     na_values=null_values, dtype=str)
+
+    # Neteja general del DataFrame (eliminació de cometes i espais en blanc)
+    df.columns = (df.columns.str.strip().str.replace('"', '', regex=False)
+                    .str.replace("Territori", "Barri"))
+
+    # Print de control per a l'usuari sobre el fitxer carregat i les dimensions del DataFrame
+    print(f"[INFO] CSV carregat: {input_file}")
+    print(f"[INFO] Files: {df.shape[0]} | Columnes: {df.shape[1]}")
+
+    return df
 
 def detect_year_columns(df: pd.DataFrame) -> list:
     """
@@ -175,19 +209,16 @@ def keep_only_neighborhoods(
     barri_column: str = "Barri",
     neighborhoods_file: str = "src/config/Barris_Districtes_Barcelona.csv") -> pd.DataFrame:
 
-    neighborhoods_df = pd.read_csv(
-        neighborhoods_file,
-        encoding="utf-8"
-    )
+    # Obtenim els noms de barri vàlids a partir del .csv oficial
+    neighborhoods_df = pd.read_csv(neighborhoods_file, encoding="utf-8")
+    valid_neighborhoods = set(neighborhoods_df["nom_barri"])
 
-    valid_neighborhoods = set(
-        neighborhoods_df["nom_barri"]
-        .apply(normalize_neighborhood_name)
-    )
+    # Normalitzem els noms del DF que ha arribat com a input
+    df = df.copy()
 
-    filtered_df = df[
-        df[barri_column].isin(valid_neighborhoods)
-    ].copy()
+    df[barri_column] = (df[barri_column].apply(normalize_neighborhood_name))
+
+    filtered_df = df[df[barri_column].isin(valid_neighborhoods)].copy()
 
     return filtered_df
 

@@ -1,4 +1,4 @@
-input_file: data/raw/factors_socials/renda_llar
+input_file: data/raw/factors_urbanistics/Raw_MitjanaVentaBarris.csv
 output_file: data/processed/master_dataset.csv
 dictionary_file: data/raw/factors_comercials/Dict_dimensions.csv
 single_preprocessed_dir: data/processed

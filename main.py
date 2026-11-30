@@ -1,9 +1,6 @@
 from pathlib import Path
 import yaml
-
 import src.data_process as data_process
-import src.data_loading as data_loading
-import src.visualization_generation as visgen
 
 # FUNCIONS INICIALS
 def load_config(config_file):
@@ -31,7 +28,7 @@ def basic_preprocessing(config):
                             "separator": ";",
                             "encoding": "cp1252"}}
     
-    raw_df = data_loading.load_csv(input_config)
+    raw_df = data_process.utils.load_csv(input_config)
 
     raw_df = data_process.utils.remove_nulls(raw_df)
     raw_df = data_process.utils.wide_to_long(raw_df)
@@ -53,7 +50,7 @@ def public_works_processing(config):
                             "separator": ",",
                             "encoding": "utf-8-sig"}}
 
-    raw_df = data_loading.load_csv(input_config)
+    raw_df = data_process.utils.load_csv(input_config)
 
     clean_df = data_process.process_obres_espai_public(raw_df)
     TP_mask = (raw_df["tipusobra"]
