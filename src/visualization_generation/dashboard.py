@@ -186,10 +186,14 @@ fig2.update_xaxes(
     dtick=1
 )
 
-st.plotly_chart(
-    fig2,
-    use_container_width=True
-)
+# Fixem la mida i la col·locació del plot
+col1, col2, col3 = st.columns([3, 2, 1])
+
+with col1:
+    st.plotly_chart(
+        fig2,
+        use_container_width=True
+    )
 
 # --------------------------------------------------
 # Taula resum
