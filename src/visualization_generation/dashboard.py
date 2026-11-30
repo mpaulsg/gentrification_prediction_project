@@ -41,7 +41,7 @@ variables = [
     "Nombre_obres_TP",
     "Nombre_parcs",
     "PreuLloguer_m2",
-    "Preu_Venta_m2",
+    "PreuVenta_m2",
     "Nombre_vehicles"
 ]
 

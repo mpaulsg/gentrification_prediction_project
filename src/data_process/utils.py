@@ -178,24 +178,22 @@ def normalize_neighborhood_name(name: str) -> str:
         # Normalització barri "la Marina del Prat Vermell"
         "la Marina del Prat Vermell - AEI Zona Franca":
             "la Marina del Prat Vermell",
-        "Zona Franca":
-            "la Marina del Prat Vermell",
+        "Zona Franca": "la Marina del Prat Vermell",
 
         #Normalització barri "el Camp de l'Arpa del Clot"
-        "Camp de l'Arpa del Clot":
-            "el Camp de l'Arpa del Clot",
+        "Camp de l'Arpa del Clot": "el Camp de l'Arpa del Clot",
 
         # Normalització barri "la Vila de Gràcia"
-        "Vila de Gràcia":
-            "la Vila de Gràcia",
+        "Vila de Gràcia": "la Vila de Gràcia",
 
         # Normalització barri "el Barri Gòtic"
-        "el Gòtic":
-            "el Barri Gòtic",
+        "el Gòtic": "el Barri Gòtic",
 
         # Normalització barri "el Putxet i el Farró"
-        "el Putget i Farró":
-            "el Putxet i el Farró",
+        "el Putget i Farró": "el Putxet i el Farró",
+
+        # Normalització barri "Sant Andreu"
+        "Sant Andreu (Barri)": "Sant Andreu"
     }
 
     if name in replacements:
