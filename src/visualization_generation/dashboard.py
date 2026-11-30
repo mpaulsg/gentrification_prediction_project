@@ -2,6 +2,7 @@ import streamlit as st
 import geopandas as gpd
 import plotly.express as px
 import pandas as pd
+import plotly.graph_objects as go
 
 # Configuració de pàgina
 st.set_page_config(
@@ -36,7 +37,7 @@ variables = [
 ]
 
 # Definim hover_columns
-hover_columns = ["Any_datetime"] + variables
+hover_columns = ["Any"] + variables
 
 # Sidebar
 st.sidebar.header("Filtres")
@@ -46,28 +47,59 @@ variable = st.sidebar.selectbox(
     variables
 )
 
-any_disponibles = sorted(gdf["Any_datetime"].unique())
+any_disponibles = sorted(gdf["Any"].unique())
 
 any_seleccionat = st.sidebar.slider(
-    "Any_datetime",
+    "Any",
     min_value=int(min(any_disponibles)),
     max_value=int(max(any_disponibles)),
     value=int(max(any_disponibles))
 )
 
-# Filtrar dades
-gdf_filtrat = gdf[gdf["Any_datetime"] == any_seleccionat]
+# Filtrar dades per any
+gdf_filtrat = gdf[gdf["Any"] == any_seleccionat]
 
-# Mapa
+# Selecció de barri
+barri = st.selectbox(
+    "Selecciona un barri",
+    sorted(gdf["Barri"].unique())
+)
+
+# Geometria del barri seleccionat
+gdf_barri_seleccionat = gdf_filtrat[
+    gdf_filtrat["Barri"] == barri
+]
+
+# Mapa principal
+# Mapa principal
 fig = px.choropleth_map(
     gdf_filtrat,
     geojson=gdf_filtrat.geometry,
     locations=gdf_filtrat.index,
     color=variable,
-    opacity=0.75,
     hover_name="Barri",
-    hover_data=hover_columns
+    hover_data=hover_columns,
+    center={"lat": 41.3874, "lon": 2.1686},
+    zoom=10.5
 )
+
+# Ressaltar barri seleccionat
+for geom in gdf_barri_seleccionat.geometry:
+
+    if geom.geom_type == "Polygon":
+
+        x, y = geom.exterior.xy
+
+        fig.add_scattermap(
+            lon=list(x),
+            lat=list(y),
+            mode="lines",
+            line=dict(
+                color="black",
+                width=2
+            ),
+            showlegend=False
+        )
 
 fig.update_layout(
     margin=dict(l=0, r=0, t=0, b=0)
@@ -78,16 +110,10 @@ st.plotly_chart(
     use_container_width=True
 )
 
-# Selecció de barri
-barri = st.selectbox(
-    "Selecciona un barri",
-    sorted(gdf["Barri"].unique())
-)
-
 # Evolució temporal
 df_barri = (
     gdf[gdf["Barri"] == barri]
-    .sort_values("Any_datetime")
+    .sort_values("Any")
 )
 
 fig2 = px.line(
@@ -96,6 +122,11 @@ fig2 = px.line(
     y=variable,
     markers=True,
     title=f"Evolució temporal de {variable} a {barri}"
+)
+
+fig2.update_xaxes(
+    tickmode="linear",
+    dtick=1
 )
 
 st.plotly_chart(
@@ -108,6 +139,6 @@ st.subheader("Informació detallada")
 
 st.dataframe(
     df_barri[
-        ["Any_datetime"] + variables
+        ["Any"] + variables
     ]
 )
