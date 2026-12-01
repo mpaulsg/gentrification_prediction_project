@@ -1,6 +1,8 @@
 from pathlib import Path
 import yaml
+import subprocess
 import src.data_process as data_process
+from src.variables_analysis.heatmap_generation import run_correlation_analysis as heatmap_analysis
 
 # FUNCIONS INICIALS
 def load_config(config_file):
@@ -155,14 +157,18 @@ def run_visualization():
     """
     Inicia l'aplicació Streamlit de visualització.
     """
-
-    import subprocess
-
     subprocess.run(
         ["streamlit", "run", "src/visualization_generation/dashboard.py"],
         check=True
     )
 
+def run_correlation_analysis():
+    """
+    Inicia l'aplicació de visualització de correlacions.
+    """
+    config = load_config("src/config/preprocess_config.yaml")
+    dataset_path = config["variables_analysis_dataset"]
+    heatmap_analysis(dataset_path)
 
 def main():
     """
@@ -171,7 +177,8 @@ def main():
 
     functionalities = {
         "1": ("Preprocessing", run_preprocessing),
-        "2": ("Visualization Dashboard", run_visualization)
+        "2": ("Visualization Dashboard", run_visualization),
+        "3": ("Variables Correlation Analysis", run_correlation_analysis)
     }
 
     while True:

@@ -18,3 +18,5 @@ csv:
 filters:
   start_year: 2020
   end_year: 2023
+
+variables_analysis_dataset: data/processed/master_dataset.csv
