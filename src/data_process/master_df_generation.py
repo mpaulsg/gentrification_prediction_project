@@ -198,10 +198,6 @@ def generate_master_dataset(preprocess_config):
     # Forcem determinades columnes a enter
     master_df = convert_columns_to_int(master_df)
 
-    # Creem una columna datetime a partir de l'any
-    master_df["Any_datetime"] = pd.to_datetime(master_df["Any"]
-                                               .astype(str) + "-01-01")
-
     master_df = (master_df.sort_values(["Barri", "Any"]).reset_index(drop=True))
 
     print(f"Dataset final: {len(master_df)} files, "

@@ -54,7 +54,7 @@ hover_columns = ["Any"] + variables
 st.sidebar.header("Filtres")
 
 variable = st.sidebar.selectbox(
-    "Variable",
+    "Factor",
     variables
 )
 
