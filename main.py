@@ -2,7 +2,7 @@ from pathlib import Path
 import yaml
 import subprocess
 import src.data_process as data_process
-from src.variables_analysis.heatmap_generation import run_correlation_analysis as heatmap_analysis
+import src.variables_analysis as variables_analysis
 
 # FUNCIONS INICIALS
 def load_config(config_file):
@@ -113,21 +113,21 @@ def run_preprocessing():
     Funció que executa el preprocessat de dades segons la configuració especificada.
     """
 
-    preprocess_config = load_config("src/config/preprocess_config.yaml")
+    config = load_config("src/config/config.yaml")
 
-    processor_name = preprocess_config["processor"]
+    processor_name = config["processor"]
     processor = PROCESSORS.get(processor_name)
 
     if processor is None:
         raise ValueError(f"Unknown processor: {processor_name!r}")
 
-    clean_df, additional_outputs = processor(preprocess_config)
+    clean_df, additional_outputs = processor(config)
 
     # Guardem el dataset principal
-    clean_df.to_csv(preprocess_config["output_file"], index=False)
+    clean_df.to_csv(config["output_file"], index=False)
 
     print(f"Processed file saved to "
-          f"{preprocess_config['output_file']}")
+          f"{config['output_file']}")
     
 
     # Si estem generant el dataset mestre afegim la geometriad els barris per 
@@ -138,7 +138,7 @@ def run_preprocessing():
         geo_df = data_process.add_neighborhood_geometry(clean_df)
 
         # Generem el fitxer
-        geo_csv_output = (preprocess_config["output_file"].replace(".csv", 
+        geo_csv_output = (config["output_file"].replace(".csv", 
                                                                    "_geo.csv"))
 
         geo_df.to_csv(geo_csv_output, index=False)
@@ -166,9 +166,17 @@ def run_correlation_analysis():
     """
     Inicia l'aplicació de visualització de correlacions.
     """
-    config = load_config("src/config/preprocess_config.yaml")
+    config = load_config("src/config/config.yaml")
     dataset_path = config["variables_analysis_dataset"]
-    heatmap_analysis(dataset_path)
+    variables_analysis.run_analysis(dataset_path)
+
+def run_radar_analysis():
+    """
+    Inicia l'aplicació de visualització de radar.
+    """
+    config = load_config("src/config/config.yaml")
+    dataset_path = config["normlized_variables_analysis_dataset"]
+    variables_analysis.generate_radar_analysis(dataset_path)
 
 def main():
     """
@@ -178,7 +186,8 @@ def main():
     functionalities = {
         "1": ("Preprocessing", run_preprocessing),
         "2": ("Visualization Dashboard", run_visualization),
-        "3": ("Variables Correlation Analysis", run_correlation_analysis)
+        "3": ("Variables Correlation Analysis", run_correlation_analysis),
+        "4": ("Radar Analysis", run_radar_analysis),
     }
 
     while True:

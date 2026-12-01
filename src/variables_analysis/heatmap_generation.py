@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 import seaborn as sns
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 def normalize_variables(df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -93,7 +94,7 @@ def find_high_correlations(corr: pd.DataFrame, threshold: float = 0.75) -> pd.Da
     return high_corr
 
 
-def run_correlation_analysis(dataset_path: str) -> pd.DataFrame:
+def run_analysis(dataset_path: str) -> pd.DataFrame:
     """
     Executa l'anàlisi de correlacions sobre el dataset especificat
     a la configuració.
@@ -101,6 +102,14 @@ def run_correlation_analysis(dataset_path: str) -> pd.DataFrame:
 
     df = pd.read_csv(dataset_path)
     normalized_df = normalize_variables(df)
+    # Guardar dataset normalitzat
+    store_path = Path(dataset_path)
+    normalized_path = (
+        store_path.parent
+        / f"{store_path.stem}_normalized{store_path.suffix}"
+    )
+    normalized_df.to_csv(normalized_path, index=False)
+
     corr = generate_correlation_heatmap(normalized_df)
     high_corr = find_high_correlations(corr)
 
