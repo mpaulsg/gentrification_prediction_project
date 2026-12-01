@@ -82,7 +82,7 @@ def parks_processing(config):
                             "separator": ",",
                             "encoding": "utf-16",}}
 
-    raw_df = data_loading.load_csv(input_config)
+    raw_df = data_process.utils.load_csv(input_config)
     clean_df = data_process.process_parcs_jardins(raw_df)
 
     return clean_df, {}
