@@ -55,7 +55,8 @@ df_filtrat = (dataset[dataset["Any"] == any_seleccionat].copy())
 fig = px.choropleth_map(df_filtrat, geojson=df_filtrat.geometry,
                         locations=df_filtrat.index, color=variable,
                         hover_name="Barri", hover_data=hover_columns,
-                        center={ "lat": 41.3874, "lon": 2.1686}, zoom=10.5)
+                        center={ "lat": 41.3874, "lon": 2.1686}, zoom=10.5,
+                        color_continuous_scale="Viridis")
 
 # Resaltem amb negre el barri seleccionat
 df_barri_seleccionat = df_filtrat[df_filtrat["Barri"] == barri]

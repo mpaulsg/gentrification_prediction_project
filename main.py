@@ -178,6 +178,14 @@ def run_radar_analysis():
     dataset_path = config["variables_analysis_dataset"]
     variables_analysis.generate_radar_analysis(dataset_path)
 
+def run_growth_analysis():
+    """
+    Inicia l'aplicació de càlcul percentual de creixement de variables.
+    """
+    config = load_config("src/config/config.yaml")
+    dataset_path = config["variables_analysis_dataset"]
+    variables_analysis.analyze_factor(dataset_path)
+
 def main():
     """
     Punt d'entrada principal de l'aplicació.
@@ -187,7 +195,8 @@ def main():
         "1": ("Preprocessing", run_preprocessing),
         "2": ("Visualization Dashboard", run_visualization),
         "3": ("Variables Correlation Analysis", run_correlation_analysis),
-        "4": ("Radar Analysis", run_radar_analysis),
+        #"4": ("Radar Analysis", run_radar_analysis),
+        "5": ("Growth Analysis", run_growth_analysis)
     }
 
     while True:

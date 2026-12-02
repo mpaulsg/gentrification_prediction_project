@@ -1,2 +1,3 @@
 from .heatmap_generation import run_analysis
 from .generate_radar import generate_radar_analysis
+from .growth_computation import analyze_factor
