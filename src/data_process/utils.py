@@ -242,3 +242,34 @@ def export_geojson(df, output_file):
 
     # Exportem el fitxer
     geo_gdf.to_file(output_file, driver="GeoJSON", RFC7946=True)
+
+
+def normalize_variables(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Normalitza les variables de recompte per cada 1000 habitants.
+    Args:
+        df: DataFrame mestre.
+    Returns:
+        DataFrame amb les variables normalitzades afegides.
+    """
+    normalized_df = df.copy()
+    normalized_variables = {
+        "Nombre_espectadors_teatre": "Espectadors_1000hab",
+        "Nombre_hotels": "Hotels_1000hab",
+        "Nombre_instalacions_esportives": "Esport_1000hab",
+        "Nombre_restaurants": "Restaurants_1000hab",
+        "Nombre_immigrants": "Immigrants_1000hab",
+        "Nombre_Obres": "Obres_1000hab",
+        "Nombre_obres_TP": "Obres_TP_1000hab",
+        "Nombre_parcs": "Parcs_1000hab",
+        "Nombre_vehicles": "Vehicles_1000hab",
+    }
+
+    # Normalització de les variables per cada 1000 habitants
+    for original_col, new_col in normalized_variables.items():
+        normalized_df[new_col] = (normalized_df[original_col]
+            / normalized_df["Nombre_habitants"] * 1000)
+
+    normalized_df.drop(columns=normalized_variables.keys(), inplace=True)
+
+    return normalized_df

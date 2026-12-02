@@ -3,7 +3,7 @@
 from pathlib import Path
 import glob
 import pandas as pd
-from src.data_process.utils import keep_only_neighborhoods, normalize_neighborhood_name
+from src.data_process.utils import keep_only_neighborhoods, normalize_neighborhood_name, normalize_variables
 
 
 def validate_columns(df, file):
@@ -199,6 +199,9 @@ def generate_master_dataset(preprocess_config):
     master_df = convert_columns_to_int(master_df)
 
     master_df = (master_df.sort_values(["Barri", "Any"]).reset_index(drop=True))
+
+    # Normalitzem les columnes de recompte per cada 1000 habitants
+    master_df = normalize_variables(master_df)
 
     print(f"Dataset final: {len(master_df)} files, "
           f"{len(master_df.columns)} columnes")

@@ -20,4 +20,3 @@ filters:
   end_year: 2023
 
 variables_analysis_dataset: data/processed/master_dataset.csv
-normlized_variables_analysis_dataset: data/processed/master_dataset_normalized.csv

@@ -175,7 +175,7 @@ def run_radar_analysis():
     Inicia l'aplicació de visualització de radar.
     """
     config = load_config("src/config/config.yaml")
-    dataset_path = config["normlized_variables_analysis_dataset"]
+    dataset_path = config["variables_analysis_dataset"]
     variables_analysis.generate_radar_analysis(dataset_path)
 
 def main():
