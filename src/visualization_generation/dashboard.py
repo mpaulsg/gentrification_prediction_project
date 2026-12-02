@@ -13,26 +13,22 @@ dataset = gpd.read_file("data/processed/master_dataset_geo.geojson")
 
 # Generem una llista de les variables disponibles per a la visualització. 
 variables = [
-    "Nombre_espectadors_teatre",
-    "Nombre_hotels",
-    "Nombre_instalacions_esportives",
-    "Nombre_restaurants",
-    "Edat_mitjana",
-    "Sense_estudis_%",
-    "Estudis_basics_%",
     "Estudis_superiors_%",
-    "Nombre_immigrants",
+    "Espectadors_1000hab",
+    "Esport_1000hab",
+    "Restaurants_1000hab",
+    "Edat_mitjana",
+    "Immigrants_1000hab",
     "Nombre_habitants",
     "Renda_mitjana",
-    "Nombre_Obres",
-    "Nombre_obres_TP",
-    "Nombre_parcs",
+    "Obres_1000hab",
+    "Obres_TP_1000hab",
+    "Parcs_1000hab",
     "PreuLloguer_m2",
     "PreuVenta_m2",
-    "Nombre_vehicles"]
+    "Vehicles_1000hab"]
 
 hover_columns = ["Any"] + variables
-
 # Columna lateral amb els filtres per a la visualització
 st.sidebar.header("Filtres")
 
