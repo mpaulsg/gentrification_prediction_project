@@ -191,17 +191,17 @@ def generate_master_dataset(preprocess_config):
     # Apliquem winsorització al percentil 1%-99%
     master_df = cap_outliers(master_df)
 
-    # Limitem a dos valors decimals
+    # Normalitzem les columnes de recompte per cada 1000 habitants
+    master_df = normalize_variables(master_df)
+
+    # Limitem a cinc valors decimals
     numeric_columns = master_df.select_dtypes(include=["float64", "float32"]).columns
-    master_df[numeric_columns] = master_df[numeric_columns].round(2)
+    master_df[numeric_columns] = master_df[numeric_columns].round(5)
 
     # Forcem determinades columnes a enter
     master_df = convert_columns_to_int(master_df)
 
-    master_df = (master_df.sort_values(["Barri", "Any"]).reset_index(drop=True))
-
-    # Normalitzem les columnes de recompte per cada 1000 habitants
-    master_df = normalize_variables(master_df)
+    master_df = (master_df.sort_values(["Barri", "Any"]).reset_index(drop=True))    
 
     print(f"Dataset final: {len(master_df)} files, "
           f"{len(master_df.columns)} columnes")
