@@ -162,6 +162,4 @@ def execute_pca(dataset_path):
 
     show_variance_data(pca)
 
-    save_pca_dataset(standard_data_pca, delta_df)
-
-   
+    save_pca_dataset(standard_data_pca, delta_df)   
