@@ -8,17 +8,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 
-
-# ============================================================
-# CONFIGURACIÓ
-# ============================================================
-
-DATASET_PATH = "master_dataset.csv"
+# Variables
+DATASET_PATH = "data/processed/master_dataset.csv"
 
 ANALYSIS_YEAR = 2023
 
@@ -26,208 +21,147 @@ EXCLUDED_COLUMNS = [
     "Barri",
     "Any",
     "Any_datetime",
-    "geometria_wgs84",
+    "Sense_estudis_%", "Estudis_basics_%",
+    "Nombre_habitants",
+    "Renda_mitjana",
+    "Hotels_1000hab",
+    "Obres_1000hab", "Obres_TP_1000hab",
+    "Parcs_1000hab",
+    "Vehicles_1000hab"
 ]
 
-PCA_VARIANCE_THRESHOLD = 0.90
+PCA_VARIANCE_THRESHOLD = 0.85
 
+def compute_changes_2020_2023(df):
+    """
+    Calcula la variació de totes les variables entre 2020 i 2023
+    per a cada barri.
+    Args:
+        df (pd.DataFrame): Dataset complet.
+    Returns:
+        pd.DataFrame: Un registre per barri amb els increments entre 2020 i 2023
+    """
 
-# ============================================================
-# FUNCIONS
-# ============================================================
+    # Dades inicials i finals
+    df_2020 = ( df[df["Any"] == 2020].set_index("Barri"))
+    df_2023 = (df[df["Any"] == 2023].set_index("Barri"))
 
-def load_dataset(filepath):
-    """Carrega el dataset."""
+    # Variables a comparar
+    feature_columns = [col 
+                       for col in df.columns if col not in EXCLUDED_COLUMNS]
 
-    df = pd.read_csv(filepath)
+    # Diferència 2023 - 2020
+    delta_df = (df_2023[feature_columns] - df_2020[feature_columns])
 
-    print(f"Dataset carregat: {df.shape}")
-
-    return df
-
-
-def filter_year(df, year):
-    """Filtra el dataset per l'any seleccionat."""
-
-    df_year = df[df["Any"] == year].copy()
-
-    print(f"\nAny seleccionat: {year}")
-    print(f"Files: {len(df_year)}")
-
-    return df_year
-
-
-def prepare_features(df):
-    """Selecciona i prepara les variables numèriques."""
-
-    feature_columns = [
-        col
-        for col in df.columns
-        if col not in EXCLUDED_COLUMNS
-    ]
-
-    X = df[feature_columns].copy()
-
-    print(f"\nVariables utilitzades ({len(feature_columns)}):")
-    for col in feature_columns:
-        print(f" - {col}")
-
-    return X, feature_columns
-
-
-def fill_missing_values(X):
-    """Omple valors buits amb la mitjana."""
-
-    imputer = SimpleImputer(strategy="mean")
-
-    X_imputed = pd.DataFrame(
-        imputer.fit_transform(X),
-        columns=X.columns
-    )
-
-    return X_imputed
+    return delta_df
 
 
 def standardize_data(X):
-    """Estandarditza les variables."""
-
+    """
+    Estandarditza les variables.
+    Args:   
+        X (pd.DataFrame): Dataframe amb les variables numèriques.
+    """
     scaler = StandardScaler()
-
-    X_scaled = scaler.fit_transform(X)
-
-    return X_scaled
+    X_standard = scaler.fit_transform(X)
+    return X_standard
 
 
-def plot_correlation_matrix(X):
-    """Mostra la matriu de correlacions."""
+def perform_pca(standard_data):
+    """
+    Executa PCA conservant el percentatge de variància especificat.
+    Args:
+        standard_data (Array): Dataframe amb les variables estandarditzades.
+    """
 
-    plt.figure(figsize=(12, 10))
+    pca = PCA(n_components=PCA_VARIANCE_THRESHOLD, random_state=42)
 
-    sns.heatmap(
-        X.corr(),
-        cmap="coolwarm",
-        center=0
-    )
-
-    plt.title("Matriu de correlacions")
-    plt.tight_layout()
-    plt.show()
-
-
-def perform_pca(X_scaled):
-    """Executa PCA conservant el percentatge de variància especificat."""
-
-    pca = PCA(
-        n_components=PCA_VARIANCE_THRESHOLD,
-        random_state=42
-    )
-
-    X_pca = pca.fit_transform(X_scaled)
+    X_pca = pca.fit_transform(standard_data)
 
     return pca, X_pca
 
 
-def show_explained_variance(pca):
-    """Mostra informació de la variància explicada."""
+def show_variance_data(pca):
+    """
+    Mostra informació de la variància explicada. 
+    Args:
+        pca (PCA): Objecte PCA.
+    """
 
     explained_variance = pca.explained_variance_ratio_
 
-    print("\n=== PCA ===")
+    print("\n=== Variança per cada PCA ===")
 
     for i, variance in enumerate(explained_variance, start=1):
-        print(
-            f"PC{i}: {variance:.2%}"
-        )
+        print(f"PC{i}: {variance:.2%}")
 
-    print(
-        f"\nVariància acumulada: "
-        f"{explained_variance.sum():.2%}"
-    )
+    print(f"\nVariància acumulada: {explained_variance.sum():.2%}")
 
-    print(
-        f"Components generats: "
-        f"{len(explained_variance)}"
+    print(f"Components generats: {len(explained_variance)}"
     )
 
 
-def plot_cumulative_variance(X_scaled):
-    """Gràfic de variància acumulada."""
+def plot_cumulative_variance(standard_data):
+    """
+    Gràfic de variància acumulada.
+    Args:
+        standard_data (Array): Dataframe amb les variables estandarditzades.
+    """
 
     pca_full = PCA()
+    pca_full.fit(standard_data)
 
-    pca_full.fit(X_scaled)
+    cumulative_variance = np.cumsum(pca_full.explained_variance_ratio_)
 
-    cumulative_variance = np.cumsum(
-        pca_full.explained_variance_ratio_
-    )
-
+    # Generem la figura i guardem la imatge
     plt.figure(figsize=(8, 5))
 
-    plt.plot(
-        range(
-            1,
-            len(cumulative_variance) + 1
-        ),
-        cumulative_variance,
-        marker="o"
-    )
+    plt.plot(range(1, len(cumulative_variance) + 1), 
+             cumulative_variance, marker="o")
 
     plt.xlabel("Nombre de components")
     plt.ylabel("Variància acumulada")
 
-    plt.title(
-        "Variància explicada acumulada"
-    )
-
+    plt.title("Variància acumulada per PCA")
     plt.grid()
-
     plt.tight_layout()
-
-    plt.show()
-
-
-def plot_pca_projection(X_pca, df):
-    """Representació PC1-PC2."""
-
-    if X_pca.shape[1] < 2:
-        return
-
-    plt.figure(figsize=(10, 6))
-
-    plt.scatter(
-        X_pca[:, 0],
-        X_pca[:, 1],
-        alpha=0.7
-    )
-
-    for idx, barri in enumerate(df["Barri"]):
-        plt.annotate(
-            barri,
-            (
-                X_pca[idx, 0],
-                X_pca[idx, 1]
-            ),
-            fontsize=8
-        )
-
-    plt.xlabel("PC1")
-    plt.ylabel("PC2")
-
-    plt.title(
-        "Representació dels barris en l'espai PCA"
-    )
-
-    plt.tight_layout()
-
-    plt.show()
+    plt.savefig("data/kmeans/cumulative_variance.png")
 
 
-def save_pca_dataset(X_pca, df):
-    """Desa el dataset PCA per utilitzar-lo amb K-Means."""
+def save_pca_dataset(standard_df_pca, delta_df):
+    """
+    Desa el dataset PCA per utilitzar-lo amb K-Means.
+    Args:
+        standard_df_pca (np.ndarray): Matriu amb les components PCA.
+        delta_df (pd.DataFrame): Dataframe original amb els barris.
+    """
 
-    columns = [
-        f"PC{i+1}"
-        for i in range(X_pca.shape[1])
-    ]
+    # Convertim l'arrai de PCA a DataFrame i afegim la columna "Barri"
+    delta_df.reset_index(inplace=True)
+    columns = [f"PC{i+1}" for i in range(standard_df_pca.shape[1])]
+    pca_df = pd.DataFrame( standard_df_pca, columns=columns)
+
+    pca_df.insert(0, "Barri", delta_df["Barri"].values)
+
+    pca_df.to_csv( "data/kmeans/dataset_pca.csv", index=False)
+
+    print("\nDataset PCA guardat: data/kmeans/dataset_pca.csv")
+
+
+def execute_pca(dataset_path):
+
+    df = pd.read_csv(dataset_path)
+
+    delta_df = compute_changes_2020_2023(df)
+
+    standard_data = standardize_data(delta_df)
+
+    plot_cumulative_variance(standard_data)
+
+    pca, standard_data_pca = perform_pca(standard_data)
+
+    show_variance_data(pca)
+
+    save_pca_dataset(standard_data_pca, delta_df)
 
    

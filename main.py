@@ -3,6 +3,7 @@ import yaml
 import subprocess
 import src.data_process as data_process
 import src.variables_analysis as variables_analysis
+import src.kmeans_implementation as kmeans
 
 # FUNCIONS INICIALS
 def load_config(config_file):
@@ -170,6 +171,14 @@ def run_correlation_analysis():
     dataset_path = config["variables_analysis_dataset"]
     variables_analysis.run_analysis(dataset_path)
 
+def run_pca_execution():
+    """
+    Inicia l'execució de l'anàlisi PCA per a la reducció de dimensionalitat.
+    """
+    config = load_config("src/config/config.yaml")
+    dataset_path = config["output_file"]
+    kmeans.execute_pca(dataset_path)
+
 def main():
     """
     Punt d'entrada principal de l'aplicació.
@@ -179,6 +188,7 @@ def main():
         "1": ("Preprocessing", run_preprocessing),
         "2": ("Visualization Dashboard", run_visualization),
         "3": ("Variables Correlation Analysis", run_correlation_analysis),
+        "4": ("PCA Execution", run_pca_execution),
     
     }
 
