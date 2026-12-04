@@ -155,7 +155,7 @@ def save_generated_dataset(df):
     print(f"\nCSV desat a: {csv_output}")
 
     # GeoJSON
-    geojson_output = "data/kmeans/dataset_clusters1.geojson"
+    geojson_output = "data/kmeans/dataset_clusters.geojson"
     geo_df = df.copy()
     geo_df["geometry"] = geo_df["geometria_wgs84"].apply(wkt.loads)
     geo_gdf = gpd.GeoDataFrame(geo_df, geometry="geometry", crs="EPSG:4326")

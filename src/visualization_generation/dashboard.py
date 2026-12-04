@@ -2,58 +2,38 @@ import streamlit as st
 import geopandas as gpd
 import plotly.express as px
 
-# ============================================================
-# CONFIGURACIÓ
-# ============================================================
-
+# Configuració de la pàgina
 st.set_page_config(
     page_title="Anàlisi dels Barris de Barcelona",
     layout="wide"
 )
 
 st.title(
-    "Factors urbanístics, socials i comercials - Barcelona"
+    "Predicció de la gentrificació i els seus factors - Barcelona"
 )
 
-# ============================================================
-# DATASETS DISPONIBLES
-# ============================================================
-
+# Datasets disponibles per a la visualització
 DATASETS = {
     "Factors de gentrificació":
     "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/processed/master_dataset_geo.geojson",
 
     "Clusters de gentrificació 2020 a 2023":
-    "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/main/data/kmeans/dataset_clusters1.geojson"
+    "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/main/data/kmeans/dataset_clusters.geojson"
 }
 
-# ============================================================
-# CARREGA DE DADES
-# ============================================================
 
+# Càrrega de les dades
 @st.cache_data
 def load_dataset(url):
     return gpd.read_file(url)
 
-# ============================================================
-# SIDEBAR
-# ============================================================
 
+# Barra lateral amb filtres
 st.sidebar.header("Filtres")
+dataset_option = st.sidebar.selectbox("Dataset", list(DATASETS.keys()))
+dataset = load_dataset(DATASETS[dataset_option])
 
-dataset_option = st.sidebar.selectbox(
-    "Dataset",
-    list(DATASETS.keys())
-)
-
-dataset = load_dataset(
-    DATASETS[dataset_option]
-)
-
-# ============================================================
-# VARIABLES DISPONIBLES
-# ============================================================
-
+# Variables quan el dataset és de factors de gentrificació
 if dataset_option == "Factors de gentrificació":
 
     variables = [
@@ -70,223 +50,101 @@ if dataset_option == "Factors de gentrificació":
         "Parcs_1000hab",
         "PreuLloguer_m2",
         "PreuVenta_m2",
-        "Vehicles_1000hab"
-    ]
+        "Vehicles_1000hab"]
 
 else:
-
+    # Variables quan el dataset és Clusters de gentrificació
     variables = [
         "Cluster"
     ]
 
-# ============================================================
-# FILTRES
-# ============================================================
 
-variable = st.sidebar.selectbox(
-    "Variable",
-    variables
-)
+# Variables
+variable = st.sidebar.selectbox("Variable", variables)
 
-barri = st.sidebar.selectbox(
-    "Barri",
-    sorted(dataset["Barri"].unique())
-)
+barri = st.sidebar.selectbox("Barri", sorted(dataset["Barri"].unique()))
 
-# ============================================================
-# FILTRE TEMPORAL
-# ============================================================
 
+# Barra amb filtres d'any 
 if "Any" in dataset.columns:
+    any_disponibles = sorted(dataset["Any"].unique())
 
-    any_disponibles = sorted(
-        dataset["Any"].unique()
-    )
-
-    any_seleccionat = st.sidebar.slider(
-        "Any",
+    any_seleccionat = st.sidebar.slider("Any",
         min_value=int(min(any_disponibles)),
         max_value=int(max(any_disponibles)),
-        value=int(max(any_disponibles))
-    )
+        value=int(max(any_disponibles)))
 
-    df_filtrat = dataset[
-        dataset["Any"] == any_seleccionat
-    ].copy()
-
+    df_filtrat = dataset[dataset["Any"] == any_seleccionat].copy()
     hover_columns = ["Any"] + variables
 
 else:
-
     df_filtrat = dataset.copy()
-
     hover_columns = variables
 
-# ============================================================
-# MAPA COROPLÈTIC
-# ============================================================
 
-fig = px.choropleth_map(
-    df_filtrat,
-    geojson=df_filtrat.geometry,
-    locations=df_filtrat.index,
-    color=variable,
-    hover_name="Barri",
-    hover_data=hover_columns,
-    center={
-        "lat": 41.3874,
-        "lon": 2.1686
-    },
-    zoom=10.5,
-    color_continuous_scale="Viridis"
-)
+# Generem el mapa
+fig = px.choropleth_map(df_filtrat, geojson=df_filtrat.geometry, 
+                        locations=df_filtrat.index, color=variable, 
+                        hover_name="Barri", hover_data=hover_columns,
+                        center={"lat": 41.3874, "lon": 2.1686}, zoom=10.5,
+                        color_continuous_scale="Viridis")
 
-# ============================================================
-# RESALTAR BARRI SELECCIONAT
-# ============================================================
-
-df_barri_seleccionat = df_filtrat[
-    df_filtrat["Barri"] == barri
-]
+# Fem que el barri seleccionat resalti
+df_barri_seleccionat = df_filtrat[df_filtrat["Barri"] == barri]
 
 for geom in df_barri_seleccionat.geometry:
-
     if geom.geom_type == "Polygon":
-
         x, y = geom.exterior.xy
-
-        fig.add_scattermap(
-            lon=list(x),
-            lat=list(y),
-            mode="lines",
-            line=dict(
-                color="black",
-                width=2
-            ),
-            showlegend=False
-        )
+        fig.add_scattermap(lon=list(x), lat=list(y), mode="lines",
+                           line=dict(color="black", width=2), showlegend=False)
 
     elif geom.geom_type == "MultiPolygon":
-
         for poly in geom.geoms:
-
             x, y = poly.exterior.xy
-
-            fig.add_scattermap(
-                lon=list(x),
-                lat=list(y),
-                mode="lines",
-                line=dict(
-                    color="black",
-                    width=2
-                ),
-                showlegend=False
-            )
+            fig.add_scattermap(lon=list(x), lat=list(y), mode="lines",
+                               line=dict(color="black", width=2), 
+                               showlegend=False)
 
 fig.update_layout(
-    margin=dict(
-        l=0,
-        r=0,
-        t=0,
-        b=0
-    )
-)
+    margin=dict(l=0, r=0, t=0, b=0))
+st.plotly_chart(fig, use_container_width=True)
 
-st.plotly_chart(
-    fig,
-    use_container_width=True
-)
 
-# ============================================================
-# VISUALITZACIONS TEMPORALS
-# ============================================================
-
+# Visualitzacions addicionals segons el dataset seleccionat
 if "Any" in dataset.columns:
 
-    df_barri = (
-        dataset[
-            dataset["Barri"] == barri
-        ]
-        .sort_values("Any")
-    )
+    df_barri = (dataset[dataset["Barri"] == barri].sort_values("Any"))
 
-    fig2 = px.line(
-        df_barri,
-        x="Any",
-        y=variable,
-        markers=True,
-        title=(
-            f"Evolució temporal de "
-            f"{variable} a {barri}"
-        )
-    )
+    fig2 = px.line(df_barri, x="Any", y=variable, markers=True,
+                   title=(f"Evolució temporal de  {variable} a {barri}"))
 
-    fig2.update_xaxes(
-        tickmode="linear",
-        dtick=1
-    )
-
-    col1, col2, col3 = st.columns(
-        [3, 2, 1]
-    )
+    fig2.update_xaxes(tickmode="linear", dtick=1)
+    col1, col2, col3 = st.columns([3, 2, 1])
 
     with col1:
+        st.plotly_chart(fig2, use_container_width=True)
 
-        st.plotly_chart(
-            fig2,
-            use_container_width=True
-        )
-
-    st.subheader(
-        f"Variables corresponents a {barri}"
-    )
-
+    st.subheader(f"Variables corresponents a {barri}")
     st.dataframe(
-        df_barri[
-            ["Any"] + variables
-        ],
-        use_container_width=True
-    )
+        df_barri[["Any"] + variables], use_container_width=True)
 
-# ============================================================
-# VISTA DELS CLUSTERS
-# ============================================================
 
+# Cas dels clusters
 else:
 
-    df_barri = dataset[
-        dataset["Barri"] == barri
-    ]
+    df_barri = dataset[dataset["Barri"] == barri]
 
-    cluster_actual = int(
-        df_barri.iloc[0]["Cluster"]
-    )
+    cluster_actual = int(df_barri.iloc[0]["Cluster"])
 
-    st.subheader(
-        f"Informació del barri: {barri}"
-    )
+    st.subheader(f"Informació del barri: {barri}")
 
-    st.metric(
-        "Cluster assignat",
-        cluster_actual
-    )
+    st.metric("Cluster assignat", cluster_actual)
 
-    st.dataframe(
-        df_barri[
-            ["Barri", "Cluster"]
-        ],
-        use_container_width=True
-    )
+    st.dataframe(df_barri[["Barri", "Cluster"]], use_container_width=True)
 
-    st.subheader(
-        f"Altres barris del cluster {cluster_actual}"
-    )
+    st.subheader(f"Altres barris del cluster {cluster_actual}")
 
-    barris_cluster = dataset[
-        dataset["Cluster"] == cluster_actual
-    ][["Barri"]].sort_values("Barri")
+    barris_cluster = dataset[ dataset["Cluster"] == cluster_actual
+                             ][["Barri"]].sort_values("Barri")
 
-    st.dataframe(
-        barris_cluster,
-        use_container_width=True
-    )
+    st.dataframe(barris_cluster,  use_container_width=True)

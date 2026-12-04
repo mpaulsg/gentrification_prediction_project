@@ -184,7 +184,7 @@ def run_kmeans_execution():
     Inicia l'execució de l'anàlisi K-Means per a la segmentació de barris.
     """
     config = load_config("src/config/config.yaml")
-    dataset_path = config["output_file"]
+    dataset_path = config["pca_dataset"]
     kmeans.execute_kmeans(dataset_path)
 
 def main():
