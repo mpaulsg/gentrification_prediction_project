@@ -179,6 +179,14 @@ def run_pca_execution():
     dataset_path = config["output_file"]
     kmeans.execute_pca(dataset_path)
 
+def run_kmeans_execution():
+    """
+    Inicia l'execució de l'anàlisi K-Means per a la segmentació de barris.
+    """
+    config = load_config("src/config/config.yaml")
+    dataset_path = config["pca_dataset"]
+    kmeans.execute_kmeans(dataset_path)
+
 def main():
     """
     Punt d'entrada principal de l'aplicació.
@@ -189,7 +197,7 @@ def main():
         "2": ("Visualization Dashboard", run_visualization),
         "3": ("Variables Correlation Analysis", run_correlation_analysis),
         "4": ("PCA Execution", run_pca_execution),
-    
+        "5": ("K-Means Execution", run_kmeans_execution)
     }
 
     while True:

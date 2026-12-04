@@ -20,3 +20,4 @@ filters:
   end_year: 2023
 
 variables_analysis_dataset: data/processed/master_dataset.csv
+pca_dataset: data/kmeans/dataset_pca.csv

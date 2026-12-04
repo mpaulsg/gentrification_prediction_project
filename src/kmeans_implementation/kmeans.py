@@ -1,0 +1,200 @@
+"""
+kmeans_analysis.py
+
+Aplica K-Means sobre el dataset PCA.
+
+"""
+import pandas as pd
+import geopandas as gpd
+import matplotlib.pyplot as plt
+from shapely import wkt
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+# Variables
+MIN_K = 2
+MAX_K = 7
+
+
+def evaluate_k_values(X):
+    """
+    Calcula la inèrcia (Elbow) i el Silhouette Score per diferents valors de k.
+    Args:
+        X (pd.DataFrame)
+    Returns:
+        tuple
+    """
+
+    k_values = []
+    inertias = []
+    silhouettes = []
+
+    print("\n===== RESULTATS =====\n")
+
+    for k in range(MIN_K, MAX_K + 1):
+        model = KMeans(n_clusters=k, random_state=42, n_init=20)
+
+        labels = model.fit_predict(X)
+        inertia = model.inertia_
+        silhouette = silhouette_score(X, labels)        
+
+        k_values.append(k)
+        inertias.append(inertia)
+        silhouettes.append(silhouette)
+
+        print(
+            f"k={k:2d} | "
+            f"inertia={inertia:.2f} | "
+            f"silhouette={silhouette:.3f}"
+        )
+
+    return (k_values, inertias, silhouettes)
+
+
+def plot_elbow(k_values, inertias):
+    """
+    Mostra el gràfic Elbow Method.
+    """
+
+    plt.figure(figsize=(8, 5))
+    plt.plot(k_values, inertias, marker="o", linewidth=2)
+
+    plt.xlabel("Nombre de clústers (k)")
+    plt.ylabel("Inèrcia")
+
+    plt.title("Mètode del colze")
+    plt.xticks(k_values)
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig("data/kmeans/metode_colze.png")
+
+
+def plot_silhouette(k_values, silhouettes):
+    """
+    Mostra el gràfic de Silhouette.
+    """
+
+    plt.figure(figsize=(8, 5))
+    plt.plot(k_values, silhouettes, marker="o", linewidth=2, color="green")
+
+    plt.xlabel("Nombre de clústers (k)")
+    plt.ylabel("Silhouette Score")
+
+    plt.title("Silhouette Score")
+    plt.xticks(k_values)
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig("data/kmeans/silhouette_score.png")
+
+
+def apply_kmeans(df, k=4):
+    """
+    Aplica K-Means amb el valor de k seleccionat.
+    Args:
+        df (pd.DataFrame)
+        k (int)
+    Returns:
+        pd.DataFrame
+    """
+
+    X = df.drop(columns=["Barri"]) 
+
+    model = KMeans(n_clusters=k, random_state=42, n_init=20)
+
+    df_result = df.copy()
+    df_result["Cluster"] = (model.fit_predict(X))
+
+    return df_result
+
+def add_geometry(clusters_df):
+    """
+    Afegeix la geometria dels barris al dataset de clústers.
+    Args:
+        clusters_df (pd.DataFrame)
+    Returns:
+        pd.DataFrame
+    """
+    # Generem un DF amb la geometriad els barris i ens quedem les columnes que 
+    # ens interessen
+    geometry_df = pd.read_csv("data/raw/BarcelonaCiutat_Barris.csv", sep=",")
+    geometry_df = geometry_df[["nom_barri", "geometria_wgs84"]]
+    
+    # Fem un merge amb el dataset de clústers i eliminem la columna redundant
+    result_df = clusters_df.merge(geometry_df, left_on="Barri",
+                                  right_on="nom_barri", how="left")
+    result_df.drop(columns=["nom_barri"], inplace=True)
+
+    return result_df
+
+
+def show_cluster_summary(df):
+    """
+    Mostra el nombre de barris per clúster.
+    Args:
+        df (pd.DataFrame)
+    """
+
+    print("\n===== RESUM CLÚSTERS =====\n")
+
+    counts = (df["Cluster"].value_counts().sort_index())
+
+    for cluster, count in counts.items():
+
+        print(f"Cluster {cluster}: {count} barris")
+
+
+def save_generated_dataset(df):
+    """
+    Desa el resultat final en CSV i GeoJSON.
+    Args:
+        df (pd.DataFrame)
+    """
+    # CSV
+    csv_output = "data/kmeans/dataset_clusters.csv"
+    df.to_csv(csv_output, index=False)
+    print(f"\nCSV desat a: {csv_output}")
+
+    # GeoJSON
+    geojson_output = "data/kmeans/dataset_clusters.geojson"
+    geo_df = df.copy()
+    geo_df["geometry"] = geo_df["geometria_wgs84"].apply(wkt.loads)
+    geo_gdf = gpd.GeoDataFrame(geo_df, geometry="geometry", crs="EPSG:4326")
+    geo_gdf.to_file(geojson_output, driver="GeoJSON")
+
+    print(f"GeoJSON desat a: {geojson_output}")
+
+
+def execute_kmeans(dataset_path):
+
+    # Carregar dataset PCA i elimina els barris
+    df = pd.read_csv(dataset_path)
+    X = df.drop(columns=["Barri"]) 
+
+    # Elbow + Silhouette
+    (k_values, inertias, silhouettes) = evaluate_k_values(X)
+
+    # Gràfics
+    plot_elbow(k_values, inertias)
+
+    plot_silhouette(k_values, silhouettes)
+
+    # Decidir el millor k
+    print("\nRevisa els gràfics d'Elbow i Silhouette.")
+    user_input = input("\nIntrodueix el valor de k (Enter per utilitzar k=4): ")
+    if user_input.strip() == "":
+        optimal_k = 4
+    else:
+        optimal_k = int(user_input)
+
+
+    # Aplicar KMeans definitiu
+    clustered_df = apply_kmeans(df, optimal_k)
+
+    # Afegir la geometria dels barris
+    clustered_df = add_geometry(clustered_df)
+
+    # Resum clústers
+    show_cluster_summary(clustered_df)
+
+    # Guardar resultat
+    save_generated_dataset(clustered_df)
