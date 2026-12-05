@@ -13,7 +13,7 @@ from sklearn.metrics import silhouette_score
 
 # Variables
 MIN_K = 2
-MAX_K = 7
+MAX_K = 10
 
 
 def evaluate_k_values(X):
