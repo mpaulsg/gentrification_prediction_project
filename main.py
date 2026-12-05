@@ -3,7 +3,7 @@ import yaml
 import subprocess
 import src.data_process as data_process
 import src.variables_analysis as variables_analysis
-import src.kmeans_implementation as kmeans
+import src.kmeans_RF_implementation as kmeans
 
 # FUNCIONS INICIALS
 def load_config(config_file):
