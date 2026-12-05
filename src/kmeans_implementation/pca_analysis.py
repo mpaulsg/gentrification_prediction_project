@@ -53,6 +53,10 @@ def compute_changes_2020_2023(df):
     # Diferència 2023 - 2020
     delta_df = (df_2023[feature_columns] - df_2020[feature_columns])
 
+    # Girem el signe de Edat_mitjana on un increment és negatiu per a la 
+    # gentrificació
+    delta_df["Edat_mitjana"] = -delta_df["Edat_mitjana"]
+
     return delta_df
 
 
@@ -162,4 +166,6 @@ def execute_pca(dataset_path):
 
     show_variance_data(pca)
 
-    save_pca_dataset(standard_data_pca, delta_df)   
+    save_pca_dataset(standard_data_pca, delta_df)
+
+   
