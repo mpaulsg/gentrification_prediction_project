@@ -11,6 +11,7 @@ import seaborn as sns
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
+import joblib
 
 # Variables
 DATASET_PATH = "data/processed/master_dataset.csv"
@@ -68,7 +69,7 @@ def standardize_data(X):
     """
     scaler = StandardScaler()
     X_standard = scaler.fit_transform(X)
-    return X_standard
+    return scaler,X_standard
 
 
 def perform_pca(standard_data):
@@ -158,7 +159,7 @@ def execute_pca(dataset_path):
 
     delta_df = compute_changes_2020_2023(df)
 
-    standard_data = standardize_data(delta_df)
+    scaler, standard_data = standardize_data(delta_df)
 
     plot_cumulative_variance(standard_data)
 
@@ -167,5 +168,10 @@ def execute_pca(dataset_path):
     show_variance_data(pca)
 
     save_pca_dataset(standard_data_pca, delta_df)
+
+    # Guardem també els models
+    joblib.dump(scaler, "data/kmeans/models/scaler.pkl")
+    joblib.dump(pca, "data/kmeans/models/pca.pkl")
+    print("Models guardats")
 
    

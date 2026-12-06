@@ -4,11 +4,14 @@ import pandas as pd
 import numpy as np
 import geopandas as gpd
 from shapely import wkt
+import joblib
 
 from sklearn.linear_model import LinearRegression
-from sklearn.preprocessing import StandardScaler
-from sklearn.decomposition import PCA
+from sklearn.metrics import (accuracy_score, classification_report, confusion_matrix)
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.model_selection import cross_val_score
+
 
 
 # =====================================================
@@ -21,13 +24,13 @@ CLUSTERS_DATASET = "data/kmeans/dataset_clusters.csv"
 
 FEATURES = [
     "Edat_mitjana",
-    "Sense_estudis_%",
-    "Estudis_basics_%",
     "Estudis_superiors_%",
-    "Nombre_habitants",
-    "Renda_mitjana",
     "PreuLloguer_m2",
-    "PreuVenta_m2"
+    "PreuVenta_m2",
+    "Espectadors_1000hab",
+    "Esport_1000hab",
+    "Restaurants_1000hab",
+    "Immigrants_1000hab"
 ]
 
 
@@ -107,30 +110,41 @@ def calculate_increments(df, start_year, end_year):
 # PCA 2024
 # =====================================================
 
-def build_pca(train_increment, pred_increment):
+def transform_with_saved_models(pred_increment):
 
-    scaler = StandardScaler()
+    scaler = joblib.load(
+        "data/kmeans/models/scaler.pkl"
+    )
 
-    X_train = scaler.fit_transform(
-        train_increment[FEATURES]
+    pca = joblib.load(
+        "data/kmeans/models/pca.pkl"
+    )
+
+    pca_features = list(
+        scaler.feature_names_in_
     )
 
     X_pred = scaler.transform(
-        pred_increment[FEATURES]
+        pred_increment[pca_features]
     )
-
-    pca = PCA(n_components=5)
-
-    pca.fit(X_train)
 
     pred_pcs = pca.transform(X_pred)
 
+    n_components = pred_pcs.shape[1]
+
+    columns = [
+        f"PC{i+1}"
+        for i in range(n_components)
+    ]
+
     pred_pc_df = pd.DataFrame(
         pred_pcs,
-        columns=["PC1", "PC2", "PC3", "PC4", "PC5"]
+        columns=columns
     )
 
-    pred_pc_df["Barri"] = pred_increment["Barri"].values
+    pred_pc_df["Barri"] = (
+        pred_increment["Barri"].values
+    )
 
     return pred_pc_df
 
@@ -141,11 +155,14 @@ def build_pca(train_increment, pred_increment):
 
 def train_random_forest(clusters_df):
 
-    X_train = clusters_df[
-        ["PC1", "PC2", "PC3", "PC4", "PC5"]
+    pc_columns = [
+        c
+        for c in clusters_df.columns
+        if c.startswith("PC")
     ]
 
-    y_train = clusters_df["Cluster"]
+    X = clusters_df[pc_columns]
+    y = clusters_df["Cluster"]
 
     rf = RandomForestClassifier(
         n_estimators=500,
@@ -153,10 +170,24 @@ def train_random_forest(clusters_df):
         class_weight="balanced"
     )
 
-    rf.fit(X_train, y_train)
+    cv_scores = cross_val_score(
+        rf,
+        X,
+        y,
+        cv=5
+    )
+
+    print("\nCross Validation Accuracy")
+    print(cv_scores)
+
+    print(
+        f"\nMitjana CV: "
+        f"{cv_scores.mean():.3f}"
+    )
+
+    rf.fit(X, y)
 
     return rf
-
 
 # =====================================================
 # MAIN
@@ -179,6 +210,7 @@ def main():
     print("Predient valors 2024...")
 
     pred_2024 = predict_2024(df)
+    pred_2024.describe()
 
     pred_2024.to_csv(
         "valors_estimats_2024.csv",
@@ -218,13 +250,32 @@ def main():
     # PCA
     # -----------------------------------------
 
-    print("Calculant PCs del 2024...")
-
-    pred_pc_df = build_pca(
-        train_increment,
-        pred_increment
+    print(
+        "Transformant amb PCA original..."
     )
 
+    pred_pc_df = (
+        transform_with_saved_models(
+            pred_increment
+        )
+    )
+
+    pc_columns = [
+        c for c in pred_pc_df.columns
+        if c.startswith("PC")
+    ]
+
+    print("\nResum PCs 2024")
+    print(
+        pred_pc_df[pc_columns]
+        .describe()
+    )
+
+    print("\nResum PCs entrenament")
+    print(
+        clusters_df[pc_columns]
+        .describe()
+    )
     # -----------------------------------------
     # Random Forest
     # -----------------------------------------
@@ -235,10 +286,22 @@ def main():
         clusters_df
     )
 
+    pc_columns = [
+        c
+        for c in pred_pc_df.columns
+        if c.startswith("PC")
+    ]
+
+    X_pred = pred_pc_df[pc_columns]
+
     pred_pc_df["Cluster_2024"] = rf.predict(
-        pred_pc_df[
-            ["PC1", "PC2", "PC3", "PC4", "PC5"]
-        ]
+        X_pred
+    )
+
+    probs = rf.predict_proba(X_pred)
+
+    pred_pc_df["Confiança"] = (
+        probs.max(axis=1)
     )
 
     # -----------------------------------------
@@ -275,13 +338,7 @@ def main():
     # -----------------------------------------
 
     importance = pd.DataFrame({
-        "PC": [
-            "PC1",
-            "PC2",
-            "PC3",
-            "PC4",
-            "PC5"
-        ],
+        "PC": pc_columns,
         "Importance": rf.feature_importances_
     })
 
