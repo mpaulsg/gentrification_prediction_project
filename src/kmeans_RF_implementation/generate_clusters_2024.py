@@ -202,7 +202,7 @@ def main():
     )
 
     comparison_df["Canvi_cluster"] = (
-        comparison_df["Clusters_original"]
+        comparison_df["Cluster_original"]
         !=
         comparison_df["Cluster_2024"]
     ).astype(int)
