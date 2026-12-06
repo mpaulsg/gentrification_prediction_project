@@ -37,7 +37,7 @@ DATASETS = {
 # CÀRREGA DE DADES
 # =====================================================
 
-@st.cache_data
+
 def load_dataset(url):
 
     return gpd.read_file(url)
