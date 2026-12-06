@@ -6,16 +6,16 @@ import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
-from sklearn.cluster import KMeans
 from sklearn.ensemble import RandomForestClassifier
+
 
 # =====================================================
 # CONFIGURACIÓ
 # =====================================================
 
-INPUT_FILE = "master_dataset.csv"
+MASTER_DATASET = "data/processed/master_dataset.csv"
 
-N_CLUSTERS = 3
+CLUSTERS_DATASET = "data/kmeans/dataset_clusters.csv"
 
 FEATURES = [
     "Edat_mitjana",
@@ -28,8 +28,9 @@ FEATURES = [
     "PreuVenta_m2"
 ]
 
+
 # =====================================================
-# PREDICCIÓ 2024
+# PREDICCIÓ VARIABLES 2024
 # =====================================================
 
 def predict_2024(df):
@@ -49,7 +50,11 @@ def predict_2024(df):
 
         for variable in FEATURES:
 
-            values = subset.sort_values("Any")[variable].values
+            values = (
+                subset
+                .sort_values("Any")[variable]
+                .values
+            )
 
             if len(values) != 4:
                 continue
@@ -97,7 +102,7 @@ def calculate_increments(df, start_year, end_year):
 
 
 # =====================================================
-# PCA
+# PCA 2024
 # =====================================================
 
 def build_pca(train_increment, pred_increment):
@@ -114,58 +119,31 @@ def build_pca(train_increment, pred_increment):
 
     pca = PCA(n_components=5)
 
-    train_pcs = pca.fit_transform(X_train)
+    pca.fit(X_train)
 
     pred_pcs = pca.transform(X_pred)
-
-    train_pc_df = pd.DataFrame(
-        train_pcs,
-        columns=["PC1", "PC2", "PC3", "PC4", "PC5"]
-    )
 
     pred_pc_df = pd.DataFrame(
         pred_pcs,
         columns=["PC1", "PC2", "PC3", "PC4", "PC5"]
     )
 
-    train_pc_df["Barri"] = train_increment["Barri"].values
     pred_pc_df["Barri"] = pred_increment["Barri"].values
 
-    return train_pc_df, pred_pc_df
-
-
-# =====================================================
-# KMEANS
-# =====================================================
-
-def create_clusters(train_pc_df):
-
-    X = train_pc_df[
-        ["PC1", "PC2", "PC3", "PC4", "PC5"]
-    ]
-
-    kmeans = KMeans(
-        n_clusters=N_CLUSTERS,
-        random_state=42,
-        n_init=20
-    )
-
-    train_pc_df["cluster"] = kmeans.fit_predict(X)
-
-    return train_pc_df
+    return pred_pc_df
 
 
 # =====================================================
 # RANDOM FOREST
 # =====================================================
 
-def train_rf(train_pc_df):
+def train_random_forest(clusters_df):
 
-    X = train_pc_df[
+    X_train = clusters_df[
         ["PC1", "PC2", "PC3", "PC4", "PC5"]
     ]
 
-    y = train_pc_df["cluster"]
+    y_train = clusters_df["Cluster"]
 
     rf = RandomForestClassifier(
         n_estimators=500,
@@ -173,7 +151,7 @@ def train_rf(train_pc_df):
         class_weight="balanced"
     )
 
-    rf.fit(X, y)
+    rf.fit(X_train, y_train)
 
     return rf
 
@@ -184,15 +162,32 @@ def train_rf(train_pc_df):
 
 def main():
 
-    print("Llegint dades...")
+    print("Llegint master dataset...")
 
-    df = pd.read_csv(INPUT_FILE)
+    df = pd.read_csv(MASTER_DATASET)
+
+    print("Llegint clusters existents...")
+
+    clusters_df = pd.read_csv(CLUSTERS_DATASET)
+
+    # -----------------------------------------
+    # Predicció de variables per al 2024
+    # -----------------------------------------
 
     print("Predient valors 2024...")
 
     pred_2024 = predict_2024(df)
 
-    print("Calculant increments històrics...")
+    pred_2024.to_csv(
+        "valors_estimats_2024.csv",
+        index=False
+    )
+
+    # -----------------------------------------
+    # Increment històric
+    # -----------------------------------------
+
+    print("Calculant increment 2020-2023...")
 
     train_increment = calculate_increments(
         df,
@@ -200,7 +195,11 @@ def main():
         2023
     )
 
-    print("Calculant increments 2020-2024...")
+    # -----------------------------------------
+    # Increment projectat
+    # -----------------------------------------
+
+    print("Calculant increment 2020-2024...")
 
     extended_df = pd.concat(
         [df, pred_2024],
@@ -213,63 +212,109 @@ def main():
         2024
     )
 
-    print("Executant PCA...")
+    # -----------------------------------------
+    # PCA
+    # -----------------------------------------
 
-    train_pc_df, pred_pc_df = build_pca(
+    print("Calculant PCs del 2024...")
+
+    pred_pc_df = build_pca(
         train_increment,
         pred_increment
     )
 
-    print("Executant KMeans...")
-
-    train_pc_df = create_clusters(
-        train_pc_df
-    )
+    # -----------------------------------------
+    # Random Forest
+    # -----------------------------------------
 
     print("Entrenant Random Forest...")
 
-    rf = train_rf(train_pc_df)
+    rf = train_random_forest(
+        clusters_df
+    )
 
-    print("Classificant barris 2024...")
-
-    pred_pc_df["cluster_2024"] = rf.predict(
+    pred_pc_df["Cluster_2024"] = rf.predict(
         pred_pc_df[
             ["PC1", "PC2", "PC3", "PC4", "PC5"]
         ]
     )
 
+    # -----------------------------------------
+    # Dataset comparatiu
+    # -----------------------------------------
+
+    comparison_df = pred_pc_df.merge(
+        clusters_df[
+            [
+                "Barri",
+                "Cluster",
+                "geometria_wgs84"
+            ]
+        ],
+        on="Barri",
+        how="left"
+    )
+
+    comparison_df.rename(
+        columns={
+            "Cluster": "Cluster_2023"
+        },
+        inplace=True
+    )
+
+    comparison_df["Canvi_cluster"] = (
+        comparison_df["Cluster_2023"]
+        !=
+        comparison_df["Cluster_2024"]
+    ).astype(int)
+
+    # -----------------------------------------
+    # Importància de variables
+    # -----------------------------------------
+
     importance = pd.DataFrame({
-        "PC": ["PC1", "PC2", "PC3", "PC4", "PC5"],
+        "PC": [
+            "PC1",
+            "PC2",
+            "PC3",
+            "PC4",
+            "PC5"
+        ],
         "Importance": rf.feature_importances_
     })
 
     print("\nImportància components:")
     print(
         importance.sort_values(
-            "Importance",
+            by="Importance",
             ascending=False
         )
     )
 
-    train_pc_df.to_csv(
-        "clusters_2023.csv",
-        index=False
-    )
+    # -----------------------------------------
+    # Exportació
+    # -----------------------------------------
 
     pred_pc_df.to_csv(
-        "clusters_2024_predits.csv",
+        "data/rf/clusters_2024_predits.csv",
         index=False
     )
 
-    pred_2024.to_csv(
-        "valors_estimats_2024.csv",
+    comparison_df.to_csv(
+        "data/rf/comparacio_clusters_2023_2024.csv",
+        index=False
+    )
+
+    importance.to_csv(
+        "data/rf/importancia_components.csv",
         index=False
     )
 
     print("\nFitxers generats:")
     print(" - valors_estimats_2024.csv")
-    print(" - clusters_2023.csv")
     print(" - clusters_2024_predits.csv")
+    print(" - comparacio_clusters_2023_2024.csv")
+    print(" - importancia_components.csv")
 
 
 if __name__ == "__main__":

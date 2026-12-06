@@ -4,7 +4,7 @@ import plotly.express as px
 
 # Configuració de la pàgina
 st.set_page_config(
-    page_title="Anàlisi dels Barris de Barcelona",
+    page_title="Anàlisi de la gentrificació dels Barris de Barcelona",
     layout="wide"
 )
 
