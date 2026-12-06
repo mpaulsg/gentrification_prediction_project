@@ -70,8 +70,9 @@ if dataset_option == "Comparació clusters 2023-2024":
 
         base = row.drop(
             labels=[
-                "Cluster_20-23",
-                "Cluster_2024"
+                "Cluster_2023",
+                "Cluster_2024",
+                "Canvi_cluster"
             ],
             errors="ignore"
         ).to_dict()
@@ -86,6 +87,11 @@ if dataset_option == "Comparació clusters 2023-2024":
 
         rows.append(row_2023)
         rows.append(row_2024)
+
+    st.write(
+        dataset.groupby("Any")["Cluster"]
+        .value_counts()
+    )
 
     dataset = gpd.GeoDataFrame(
         rows,
