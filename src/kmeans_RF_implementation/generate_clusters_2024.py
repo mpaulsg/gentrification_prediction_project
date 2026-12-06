@@ -3,6 +3,7 @@
 import pandas as pd
 import geopandas as gpd
 import joblib
+
 from shapely import wkt
 
 
@@ -10,7 +11,9 @@ from shapely import wkt
 # CONFIGURACIÓ
 # =====================================================
 
-INPUT_2024 = "data/rf/variables_2024_rf.csv"
+MASTER_DATASET = "data/processed/master_dataset_rf.csv"
+
+PREDICTIONS_2024 = "data/rf/variables_2024_rf.csv"
 
 CLUSTERS_2023 = "data/kmeans/dataset_clusters.csv"
 
@@ -27,10 +30,16 @@ KMEANS_FILE = "data/kmeans/models/kmeans_model.pkl"
 
 def main():
 
-    print("Llegint dades 2024...")
+    print("Llegint dades originals...")
 
-    df_2024 = pd.read_csv(
-        INPUT_2024
+    master_df = pd.read_csv(
+        MASTER_DATASET
+    )
+
+    print("Llegint prediccions 2024...")
+
+    pred_2024 = pd.read_csv(
+        PREDICTIONS_2024
     )
 
     print("Carregant models...")
@@ -47,33 +56,69 @@ def main():
         KMEANS_FILE
     )
 
-    # -----------------------------------------
-    # Variables utilitzades al PCA
-    # -----------------------------------------
-
     pca_features = list(
         scaler.feature_names_in_
     )
 
-    print(
-        "\nVariables PCA:"
+    print("\nVariables PCA:")
+
+    print(pca_features)
+
+    # =================================================
+    # RECUPERAR DADES 2020
+    # =================================================
+
+    base_2020 = (
+        master_df[
+            master_df["Any"] == 2020
+        ][["Barri"] + pca_features]
+        .copy()
     )
 
-    print(
-        pca_features
+    # =================================================
+    # CALCULAR INCREMENTS 2020-2024
+    # =================================================
+
+    merged = pred_2024.merge(
+        base_2020,
+        on="Barri",
+        how="inner",
+        suffixes=("_2024", "_2020")
     )
 
-    # -----------------------------------------
-    # Escalat
-    # -----------------------------------------
+    increment_df = pd.DataFrame()
+
+    increment_df["Barri"] = (
+        merged["Barri"]
+    )
+
+    for feature in pca_features:
+
+        increment_df[feature] = (
+            merged[f"{feature}_2024"]
+            -
+            merged[f"{feature}_2020"]
+        )
+
+    print("\nResum increments:")
+
+    print(
+        increment_df[
+            pca_features
+        ].describe()
+    )
+
+    # =================================================
+    # SCALER ORIGINAL
+    # =================================================
 
     X_scaled = scaler.transform(
-        df_2024[pca_features]
+        increment_df[pca_features]
     )
 
-    # -----------------------------------------
-    # PCA original
-    # -----------------------------------------
+    # =================================================
+    # PCA ORIGINAL
+    # =================================================
 
     X_pca = pca.transform(
         X_scaled
@@ -86,48 +131,59 @@ def main():
         )
     ]
 
-    pc_df = pd.DataFrame(
+    pca_df = pd.DataFrame(
         X_pca,
         columns=pc_columns
     )
 
-    pc_df["Barri"] = (
-        df_2024["Barri"]
+    pca_df["Barri"] = (
+        increment_df["Barri"]
     )
 
-    # -----------------------------------------
-    # KMEANS original
-    # -----------------------------------------
+    # =================================================
+    # DIAGNÒSTIC PCA
+    # =================================================
 
-    pc_df["Cluster_2024"] = (
+    print("\nResum PCs 2024:")
+
+    print(
+        pca_df[
+            pc_columns
+        ].describe()
+    )
+
+    # =================================================
+    # KMEANS ORIGINAL
+    # =================================================
+
+    pca_df["Cluster_2024"] = (
         kmeans.predict(X_pca)
     )
 
-    print(
-        "\nDistribució de clusters 2024:"
-    )
+    print("\nDistribució clusters 2024:")
 
     print(
-        pc_df["Cluster_2024"]
-        .value_counts()
+        pca_df[
+            "Cluster_2024"
+        ].value_counts()
     )
 
-    # -----------------------------------------
-    # Dataset 2023
-    # -----------------------------------------
+    # =================================================
+    # DATASET CLUSTERS 2023
+    # =================================================
 
     clusters_df = pd.read_csv(
         CLUSTERS_2023
     )
 
-    # -----------------------------------------
-    # Comparació
-    # -----------------------------------------
+    # =================================================
+    # COMPARACIÓ
+    # =================================================
 
     comparison_df = (
         clusters_df
         .merge(
-            pc_df[
+            pca_df[
                 [
                     "Barri",
                     "Cluster_2024"
@@ -151,24 +207,25 @@ def main():
         comparison_df["Cluster_2024"]
     ).astype(int)
 
-    # -----------------------------------------
-    # Export CSV
-    # -----------------------------------------
+    # =================================================
+    # EXPORT CSV
+    # =================================================
 
     comparison_df.to_csv(
         "data/rf/comparacio_clusters_20-23_2024.csv",
         index=False
     )
 
-    # -----------------------------------------
-    # Export GEOJSON
-    # -----------------------------------------
+    # =================================================
+    # EXPORT GEOJSON
+    # =================================================
 
     if "geometria_wgs84" in comparison_df.columns:
 
         comparison_df["geometry"] = (
-            comparison_df["geometria_wgs84"]
-            .apply(wkt.loads)
+            comparison_df[
+                "geometria_wgs84"
+            ].apply(wkt.loads)
         )
 
         comparison_gdf = gpd.GeoDataFrame(
@@ -182,13 +239,24 @@ def main():
             driver="GeoJSON"
         )
 
-        print(
-            "\nGeoJSON generat."
-        )
+    # =================================================
+    # RESUM FINAL
+    # =================================================
+
+    print("\nCanvis de cluster:")
 
     print(
-        "\nFitxers generats:"
+        comparison_df[
+            "Canvi_cluster"
+        ].value_counts()
     )
+
+    print(
+        f"\nBarris que canvien: "
+        f"{comparison_df['Canvi_cluster'].sum()}"
+    )
+
+    print("\nFitxers generats:")
 
     print(
         "data/rf/comparacio_clusters_20-23_2024.csv"
@@ -196,11 +264,6 @@ def main():
 
     print(
         "data/rf/comparacio_clusters_20-23_2024.geojson"
-    )
-
-    print(
-        f"\nBarris que canvien de cluster: "
-        f"{comparison_df['Canvi_cluster'].sum()}"
     )
 
 
