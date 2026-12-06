@@ -55,6 +55,7 @@ dataset_option = st.sidebar.selectbox(
 )
 
 dataset = load_dataset(DATASETS[dataset_option])
+st.write(dataset.columns.tolist())
 
 
 # =====================================================
@@ -69,7 +70,7 @@ if dataset_option == "Comparació clusters 2023-2024":
 
         base = row.drop(
             labels=[
-                "Cluster_2023",
+                "Cluster_20-23",
                 "Cluster_2024"
             ],
             errors="ignore"
@@ -77,7 +78,7 @@ if dataset_option == "Comparació clusters 2023-2024":
 
         row_2023 = base.copy()
         row_2023["Any"] = 2023
-        row_2023["Cluster"] = row["Cluster_2023"]
+        row_2023["Cluster"] = row["Cluster_20-23"]
 
         row_2024 = base.copy()
         row_2024["Any"] = 2024
