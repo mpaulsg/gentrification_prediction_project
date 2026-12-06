@@ -29,7 +29,7 @@ DATASETS = {
         "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/main/data/kmeans/dataset_clusters_2020-2023.geojson",
 
     "Comparació clusters 2023-2024":
-        "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/rf/comparacio_clusters_20-23_2024.geojson"
+        "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/rf/comparacio_clusters_original_2024.geojson"
 }
 
 
@@ -67,7 +67,7 @@ if dataset_option == "Comparació clusters original-2024":
     # Comprovar distribució original
     st.subheader("Distribució original dels clusters")
 
-    st.write("Clusters 2023:")
+    st.write("Clusters original:")
     st.write(
         dataset["Cluster_original"]
         .value_counts(dropna=False)
