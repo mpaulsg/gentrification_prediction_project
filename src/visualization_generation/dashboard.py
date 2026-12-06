@@ -55,7 +55,6 @@ dataset_option = st.sidebar.selectbox(
 )
 
 dataset = load_dataset(DATASETS[dataset_option])
-st.write(dataset.columns.tolist())
 
 
 # =====================================================
@@ -63,23 +62,6 @@ st.write(dataset.columns.tolist())
 # =====================================================
 
 if dataset_option == "Comparació clusters original-2024":
-
-    # Comprovar distribució original
-    st.subheader("Distribució original dels clusters")
-
-    st.write("Clusters original:")
-    st.write(
-        dataset["Cluster_original"]
-        .value_counts(dropna=False)
-        .sort_index()
-    )
-
-    st.write("Clusters 2024:")
-    st.write(
-        dataset["Cluster_2024"]
-        .value_counts(dropna=False)
-        .sort_index()
-    )
 
     rows = []
 
@@ -185,39 +167,6 @@ else:
 
     hover_columns = variables
 
-
-# =====================================================
-# DEPURACIÓ DEL MAPA
-# =====================================================
-
-st.subheader("Depuració del mapa")
-
-st.write("Dataset seleccionat:", dataset_option)
-
-st.write("Variable seleccionada:", variable)
-
-st.write("Columnes disponibles:", df_filtrat.columns.tolist())
-
-st.write("Variables del hover:", hover_columns)
-
-st.write("Nombre de registres:", len(df_filtrat))
-
-# Comprovem si falten columnes
-columnes_necessaries = [
-    variable,
-    "Barri"
-] + hover_columns
-
-columnes_faltants = [
-    col for col in set(columnes_necessaries)
-    if col not in df_filtrat.columns
-]
-
-if columnes_faltants:
-    st.error(f"Columnes inexistents: {columnes_faltants}")
-
-else:
-    st.success("Totes les columnes necessàries existeixen.")
 
 # =====================================================
 # MAPA
