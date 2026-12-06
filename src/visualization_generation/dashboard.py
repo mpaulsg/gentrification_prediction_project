@@ -88,15 +88,14 @@ if dataset_option == "Comparació clusters 2023-2024":
         rows.append(row_2023)
         rows.append(row_2024)
 
-    st.write(
-        dataset.groupby("Any")["Cluster"]
-        .value_counts()
-    )
-
     dataset = gpd.GeoDataFrame(
         rows,
         geometry="geometry",
         crs=dataset.crs
+    )
+    st.write(
+            dataset.groupby("Any")["Cluster"]
+            .value_counts()
     )
 
 
