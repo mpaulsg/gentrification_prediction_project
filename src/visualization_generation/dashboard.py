@@ -29,7 +29,7 @@ DATASETS = {
         "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/main/data/kmeans/dataset_clusters.geojson",
 
     "Comparació clusters 2023-2024":
-        "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/rf/comparacio_clusters_2023_2024.csv"
+        "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/rf/comparacio_clusters_2023_2024.geojson"
 }
 
 
