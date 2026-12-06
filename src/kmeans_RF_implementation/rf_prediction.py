@@ -2,6 +2,8 @@
 
 import pandas as pd
 import numpy as np
+import geopandas as gpd
+from shapely import wkt
 
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
@@ -304,6 +306,22 @@ def main():
         "data/rf/comparacio_clusters_2023_2024.csv",
         index=False
     )
+    # Convertir WKT a geometria
+    comparison_df["geometry"] = (
+        comparison_df["geometria_wgs84"]
+        .apply(wkt.loads)
+    )
+    # Crear GeoDataFrame
+    comparison_gdf = gpd.GeoDataFrame(
+        comparison_df,
+        geometry="geometry",
+        crs="EPSG:4326"
+    )
+    # Export GeoJSON
+    comparison_gdf.to_file(
+        "data/rf/comparacio_clusters_2023_2024.geojson",
+        driver="GeoJSON"
+    )
 
     importance.to_csv(
         "data/rf/importancia_components.csv",
@@ -315,6 +333,7 @@ def main():
     print(" - clusters_2024_predits.csv")
     print(" - comparacio_clusters_2023_2024.csv")
     print(" - importancia_components.csv")
+    print(" - comparacio_clusters_2023_2024.geojson")
 
 
 if __name__ == "__main__":
