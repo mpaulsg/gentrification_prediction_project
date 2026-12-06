@@ -7,6 +7,7 @@ Aplica K-Means sobre el dataset PCA.
 import pandas as pd
 import geopandas as gpd
 import matplotlib.pyplot as plt
+import joblib
 from shapely import wkt
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
@@ -104,7 +105,7 @@ def apply_kmeans(df, k=4):
     df_result = df.copy()
     df_result["Cluster"] = (model.fit_predict(X))
 
-    return df_result
+    return model, df_result
 
 def add_geometry(clusters_df):
     """
@@ -150,12 +151,12 @@ def save_generated_dataset(df):
         df (pd.DataFrame)
     """
     # CSV
-    csv_output = "data/kmeans/dataset_clusters.csv"
+    csv_output = "data/kmeans/dataset_clusters_2020-2023.csv"
     df.to_csv(csv_output, index=False)
     print(f"\nCSV desat a: {csv_output}")
 
     # GeoJSON
-    geojson_output = "data/kmeans/dataset_clusters.geojson"
+    geojson_output = "data/kmeans/dataset_clusters_2020-2023.geojson"
     geo_df = df.copy()
     geo_df["geometry"] = geo_df["geometria_wgs84"].apply(wkt.loads)
     geo_gdf = gpd.GeoDataFrame(geo_df, geometry="geometry", crs="EPSG:4326")
@@ -188,7 +189,7 @@ def execute_kmeans(dataset_path):
 
 
     # Aplicar KMeans definitiu
-    clustered_df = apply_kmeans(df, optimal_k)
+    model,clustered_df = apply_kmeans(df, optimal_k)
 
     # Afegir la geometria dels barris
     clustered_df = add_geometry(clustered_df)
@@ -198,3 +199,6 @@ def execute_kmeans(dataset_path):
 
     # Guardar resultat
     save_generated_dataset(clustered_df)
+
+    # Guardem també el model
+    joblib.dump(model, "data/kmeans/models/kmeans_model.pkl")

@@ -181,6 +181,9 @@ def generate_master_dataset(preprocess_config):
     # Generació del dataset conjunt
     master_df = load_and_merge_datasets(processed_dir)
 
+    # Guardem el dataset complet abans de filtrar per anys
+    master_df.to_csv("data/processed/master_full_dataset.csv", index=False)
+
     # Filtrem el dataset final per quedar-nos amb les dades dels anys desitjats
     master_df = master_df[(master_df["Any"] >= start_year)
                             & (master_df["Any"] <= end_year)].copy()

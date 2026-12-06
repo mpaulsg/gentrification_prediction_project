@@ -14,9 +14,6 @@ from sklearn.decomposition import PCA
 import joblib
 
 # Variables
-DATASET_PATH = "data/processed/master_dataset.csv"
-
-ANALYSIS_YEAR = 2023
 
 EXCLUDED_COLUMNS = [
     "Barri",
