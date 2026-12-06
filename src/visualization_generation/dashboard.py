@@ -78,7 +78,7 @@ if dataset_option == "Comparació clusters 2023-2024":
 
         row_2023 = base.copy()
         row_2023["Any"] = 2023
-        row_2023["Cluster"] = row["Cluster_20-23"]
+        row_2023["Cluster"] = row["Cluster_2023"]
 
         row_2024 = base.copy()
         row_2024["Any"] = 2024
