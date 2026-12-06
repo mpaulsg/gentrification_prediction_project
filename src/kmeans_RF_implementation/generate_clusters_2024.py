@@ -196,13 +196,13 @@ def main():
 
     comparison_df.rename(
         columns={
-            "Cluster": "Cluster_20-23"
+            "Cluster": "Cluster_original"
         },
         inplace=True
     )
 
     comparison_df["Canvi_cluster"] = (
-        comparison_df["Cluster_20-23"]
+        comparison_df["Clusters_original"]
         !=
         comparison_df["Cluster_2024"]
     ).astype(int)
@@ -210,7 +210,7 @@ def main():
     # Posar els dos clusters junts
     cols = comparison_df.columns.tolist()
 
-    cols.remove("Cluster_20-23")
+    cols.remove("Cluster_original")
     cols.remove("Cluster_2024")
 
     # Inserir-los darrere de Barri
@@ -218,14 +218,14 @@ def main():
 
     new_cols = (
         cols[:idx_barri + 1]
-        + ["Cluster_20-23", "Cluster_2024"]
+        + ["Cluster_original", "Cluster_2024"]
         + cols[idx_barri + 1:]
     )
 
     comparison_df = comparison_df[new_cols]
 
     comparison_df.to_csv(
-        "data/rf/comparacio_clusters_20-23_2024.csv",
+        "data/rf/comparacio_clusters_original_2024.csv",
         index=False
     )
 
@@ -234,7 +234,7 @@ def main():
     # =================================================
 
     comparison_df.to_csv(
-        "data/rf/comparacio_clusters_20-23_2024.csv",
+        "data/rf/comparacio_clusters_original_2024.csv",
         index=False
     )
 
@@ -257,7 +257,7 @@ def main():
         )
 
         comparison_gdf.to_file(
-            "data/rf/comparacio_clusters_20-23_2024.geojson",
+            "data/rf/comparacio_clusters_original_2024.geojson",
             driver="GeoJSON"
         )
 
@@ -281,11 +281,11 @@ def main():
     print("\nFitxers generats:")
 
     print(
-        "data/rf/comparacio_clusters_20-23_2024.csv"
+        "data/rf/comparacio_clusters_original_2024.csv"
     )
 
     print(
-        "data/rf/comparacio_clusters_20-23_2024.geojson"
+        "data/rf/comparacio_clusters_original_2024.geojson"
     )
 
 

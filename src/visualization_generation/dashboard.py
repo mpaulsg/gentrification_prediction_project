@@ -62,14 +62,14 @@ st.write(dataset.columns.tolist())
 # TRANSFORMACIÓ DEL DATASET COMPARATIU
 # =====================================================
 
-if dataset_option == "Comparació clusters 2023-2024":
+if dataset_option == "Comparació clusters original-2024":
 
     # Comprovar distribució original
     st.subheader("Distribució original dels clusters")
 
     st.write("Clusters 2023:")
     st.write(
-        dataset["Cluster_2023"]
+        dataset["Cluster_original"]
         .value_counts(dropna=False)
         .sort_index()
     )
@@ -87,7 +87,7 @@ if dataset_option == "Comparació clusters 2023-2024":
 
         base = row.drop(
             labels=[
-                "Cluster_2023",
+                "Cluster_original",
                 "Cluster_2024",
                 "Canvi_cluster"
             ],
@@ -97,7 +97,7 @@ if dataset_option == "Comparació clusters 2023-2024":
         # Dades 2023
         row_2023 = base.copy()
         row_2023["Any"] = 2023
-        row_2023["Cluster"] = row["Cluster_2023"]
+        row_2023["Cluster"] = row["Cluster_original"]
 
         # Dades 2024
         row_2024 = base.copy()
@@ -112,17 +112,6 @@ if dataset_option == "Comparació clusters 2023-2024":
         geometry="geometry",
         crs=dataset.crs
     )
-
-    # Comprovació final
-    st.subheader("Distribució després de la transformació")
-
-    st.write(
-        dataset.groupby("Any")["Cluster"]
-        .value_counts(dropna=False)
-        .sort_index()
-    )
-
-
 # =====================================================
 # VARIABLES DISPONIBLES
 # =====================================================
