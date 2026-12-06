@@ -64,14 +64,22 @@ st.write(dataset.columns.tolist())
 
 if dataset_option == "Comparació clusters 2023-2024":
 
-    # Comprovar els valors originals
+    # Comprovar distribució original
     st.subheader("Distribució original dels clusters")
 
-    st.write("Clusters del període 2020-2023:")
-    st.write(dataset["Cluster_20-23"].value_counts().sort_index())
+    st.write("Clusters 2023:")
+    st.write(
+        dataset["Cluster_2023"]
+        .value_counts(dropna=False)
+        .sort_index()
+    )
 
-    st.write("Clusters del 2024:")
-    st.write(dataset["Cluster_2024"].value_counts().sort_index())
+    st.write("Clusters 2024:")
+    st.write(
+        dataset["Cluster_2024"]
+        .value_counts(dropna=False)
+        .sort_index()
+    )
 
     rows = []
 
@@ -79,19 +87,19 @@ if dataset_option == "Comparació clusters 2023-2024":
 
         base = row.drop(
             labels=[
-                "Cluster_20-23",
+                "Cluster_2023",
                 "Cluster_2024",
                 "Canvi_cluster"
             ],
             errors="ignore"
         ).to_dict()
 
-        # Període 2020-2023
+        # Dades 2023
         row_2023 = base.copy()
         row_2023["Any"] = 2023
-        row_2023["Cluster"] = row["Cluster_20-23"]
+        row_2023["Cluster"] = row["Cluster_2023"]
 
-        # Any 2024
+        # Dades 2024
         row_2024 = base.copy()
         row_2024["Any"] = 2024
         row_2024["Cluster"] = row["Cluster_2024"]
@@ -105,12 +113,12 @@ if dataset_option == "Comparació clusters 2023-2024":
         crs=dataset.crs
     )
 
-    # Comprovar la transformació
-    st.subheader("Distribució dels clusters després de la transformació")
+    # Comprovació final
+    st.subheader("Distribució després de la transformació")
 
     st.write(
         dataset.groupby("Any")["Cluster"]
-        .value_counts()
+        .value_counts(dropna=False)
         .sort_index()
     )
 
