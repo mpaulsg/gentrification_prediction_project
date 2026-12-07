@@ -26,7 +26,7 @@ DATASETS = {
         "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/processed/master_dataset_geo.geojson",
 
     "Clusters de gentrificació 2020 a 2023":
-        "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/main/data/kmeans/dataset_clusters_2020-2023.geojson",
+        "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/main/data/kmeans/dataset_clusters.geojson",
 
     "Comparació clusters original-2024":
         "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/rf/comparacio_clusters_original_2024.geojson"
