@@ -23,5 +23,5 @@ filters:
 # Resultats
 variables_analysis_dataset: data/processed/master_dataset.csv
 pca_dataset: data/kmeans/dataset_pca.csv
-clusters_2023: data/kmeans/dataset_clusters.csv
+clusters_2023: data/kmeans/dataset_clusters_2020-2023.csv
 predictions_2024: data/rf/variables_2024_rf.csv
