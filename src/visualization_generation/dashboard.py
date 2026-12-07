@@ -219,20 +219,6 @@ elif dataset_option == "Comparació clusters original-2024":
     st.dataframe(df_barri[["Barri", "Any", "Cluster"]], 
                  use_container_width=True)
 
-    fig_cluster = px.line(df_barri,
-                          x="Any",
-                          y="Cluster",
-                          markers=True,
-                          title=f"Comparació de cluster 2023-2024 a {barri}")
-
-    fig_cluster.update_xaxes(tickmode="linear", dtick=1)
-
-    st.plotly_chart(fig_cluster, use_container_width=True)
-
-    cluster_2023 = int(df_barri[df_barri["Any"] == 2023]["Cluster"].iloc[0])
-
-    cluster_2024 = int( df_barri[df_barri["Any"] == 2024]["Cluster"].iloc[0])
-
     col1, col2, col3 = st.columns(3)
 
     with col1:
