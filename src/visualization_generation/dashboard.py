@@ -130,6 +130,7 @@ if dataset_option in [
                                                 "2": "#FDE725",  # groc
                                                 "3": "#FF7F0E"   # taronja
     })
+    fig.update_layout(showlegend=False)
 
 else:
     fig = px.choropleth_map(df_filtrat,
