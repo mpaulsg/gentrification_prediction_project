@@ -37,7 +37,6 @@ FEATURES = [
     "PreuLloguer_m2",
     "PreuVenta_m2",
     "Espectadors_1000hab",
-    "Esport_1000hab",
     "Restaurants_1000hab",
     "Immigrants_1000hab"
 ]
@@ -357,7 +356,7 @@ def predict_2024(df):
 
     # Genreació d'un resum de les mètriques d'avaluaxió
     metrics_df = pd.DataFrame(metrics)
-    print("\nRESUM GLOBAL")
+    print("\nRESUM GLOBAL validació 2023")
     print(metrics_df)
     print( "\nR² mig:", metrics_df["R2"].mean())
 

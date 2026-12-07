@@ -25,6 +25,7 @@ EXCLUDED_COLUMNS = [
     "Hotels_1000hab",
     "Obres_1000hab", "Obres_TP_1000hab",
     "Parcs_1000hab",
+    "Esport_1000hab",
     "Vehicles_1000hab"
 ]
 
