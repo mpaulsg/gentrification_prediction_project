@@ -85,6 +85,15 @@ def generation_2024_clusters(master_dataset, predictions_2024, clusters_2023):
                                       != comparison_df["Cluster_2024"] 
                                       ).astype(int)
 
+    canvis = comparison_df[comparison_df["Cluster_original"] 
+                           != comparison_df["Cluster_2024"]]
+    print("\nBARRIS AMB CANVI DE CLÚSTER")
+    print("=" * 50)
+    for _, row in canvis.iterrows():
+        print(f"{row['Barri']}:  {row['Cluster_original']} -> "
+              f"{row['Cluster_2024']}")
+    print(f"\nTotal de canvis: {len(canvis)}")
+
     # Posar els dos clusters junts
     cols = comparison_df.columns.tolist()
     cols.remove("Cluster_original")
