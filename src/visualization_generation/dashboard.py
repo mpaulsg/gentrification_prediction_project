@@ -125,11 +125,10 @@ if dataset_option in [
                             hover_data=hover_columns,
                             center={"lat": 41.3874, "lon": 2.1686},
                             zoom=10.5,
-                            color_discrete_map={"0": "#C22020",  # vermell
-                                                "1": "#5EC962",  # verd
-                                                "2": "#FDE725",  # groc
-                                                "3": "#FF7F0E"   # taronja
-    })
+                            color_discrete_map={"0": "#C22020",
+                                                "1": "#FDE725",
+                                                "2": "#5EC962", 
+                                                "3": "#FF7F0E"})
     fig.update_layout(showlegend=False)
 
 else:
