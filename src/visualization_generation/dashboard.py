@@ -193,11 +193,19 @@ if dataset_option == "Factors de gentrificació":
 
 # Representació dels clústers obtinguts a partir de les dades 2020 a 2023
 elif dataset_option == "Clusters de gentrificació 2020 a 2023":
+    cluster_labels = {0: "Molt alta",
+                      3: "Alta",
+                      1: "Moderada",
+                      2: "Baixa"}
+
 
     df_barri = dataset[dataset["Barri"] == barri]
-    cluster_actual = int(df_barri.iloc[0]["Cluster"])
     st.subheader(f"Informació del barri: {barri}")
-    st.metric("Cluster assignat", cluster_actual)
+    cluster_actual = int(df_barri.iloc[0]["Cluster"])
+
+    nivell_gentrificacio = cluster_labels.get(cluster_actual, 
+                                              f"Cluster {cluster_actual}")
+    st.metric("Nivell de gentrificació", nivell_gentrificacio)
 
     st.dataframe(df_barri[["Barri", "Cluster"]], use_container_width=True)
 

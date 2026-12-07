@@ -15,6 +15,16 @@ from sklearn.metrics import silhouette_score
 # Variables
 MIN_K = 2
 MAX_K = 10
+SCALER = "data/kmeans/models/scaler.pkl"
+GENTRIFICATION_VARIABLES = [
+    "Edat_mitjana",
+    "Estudis_superiors_%",
+    "PreuLloguer_m2",
+    "PreuVenta_m2",
+    "Espectadors_1000hab",
+    "Restaurants_1000hab",
+    "Immigrants_1000hab",
+]
 
 
 def evaluate_k_values(X):
@@ -165,15 +175,66 @@ def save_generated_dataset(df):
     print(f"GeoJSON desat a: {geojson_output}")
 
 
-def execute_kmeans(dataset_path):
+def generate_gentrification_score(clustered_df, original_df_path):
+    """
+    Calcula un Gentrification Score per cada clúster.
+    Args:
+        clustered_df (pd.DataFrame): DataFrame amb Barri i Cluster.
+        original_df_path (str): Path al dataset original d'increments.
+    Returns:
+        pd.DataFrame
+    """
+    # Carreguem dataset original
+    df_original = pd.read_csv(original_df_path)
+    df_original = df_original[df_original["Any"] == 2023]
+
+    # Afegim el cluster de cada barri
+    df_original = df_original.merge(clustered_df[["Barri", "Cluster"]], 
+                                    on="Barri", how="inner")
+
+    # Ens quedem només les variables i el cluster
+    profile_df = (df_original.groupby("Cluster")[GENTRIFICATION_VARIABLES] 
+                  .mean().reset_index() )
+
+    # Recuperem l'scaler utilitzat abans del PCA
+    scaler = joblib.load(SCALER)
+    print(scaler.feature_names_in_)
+    scaled_values = scaler.transform(profile_df[GENTRIFICATION_VARIABLES])
+    scaled_df = pd.DataFrame(scaled_values, columns=GENTRIFICATION_VARIABLES)
+
+    # Score global del clúster
+    profile_df["GentrificationScore"] = (scaled_df.sum(axis=1))
+
+    # Ordenem de menys a més gentrificat
+    profile_df = profile_df.sort_values("GentrificationScore"
+                    ).reset_index(drop=True)
+
+    # Etiquetes interpretables
+    labels = ["Baixa", "Moderada", "Alta", "Molt alta"]
+
+    profile_df["Nivell_Gentrificacio"] = labels[:len(profile_df)]
+    output_file = ("data/kmeans/cluster_gentrification_scores.csv" )
+    profile_df.to_csv(output_file, index=False)
+
+    print(profile_df[
+        ["Cluster", "GentrificationScore", "Nivell_Gentrificacio"]])
+
+    print(f"\nResultats desats a: {output_file}")
+
+    return profile_df
+
+
+def execute_kmeans(pca_dataset_path, original_df_path):
     """
     Funicó que actua com a main de generació dels clústers.
         Args:
-            dataset_path(str): Path al dataset que conté els PCs generats.
+            pca_dataset_path(str): Path al dataset amb totes les variables 
+                postprocessades, dades entre 2020 i 2023.
+            original_df_path (str): Path al dataset original d'increments.
     """
 
     # Carregar dataset PCA i elimina els barris
-    df = pd.read_csv(dataset_path)
+    df = pd.read_csv(pca_dataset_path)
     X = df.drop(columns=["Barri"]) 
 
     # Elbow + Silhouette
@@ -204,6 +265,9 @@ def execute_kmeans(dataset_path):
 
     # Guardar resultat
     save_generated_dataset(clustered_df)
+
+    # Generem el gentrifiaction score
+    generate_gentrification_score(clustered_df, original_df_path)
 
     # Guardem també el model
     joblib.dump(model, "data/kmeans/models/kmeans_model.pkl")
