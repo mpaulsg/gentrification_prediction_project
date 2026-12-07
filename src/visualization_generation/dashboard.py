@@ -124,7 +124,12 @@ if dataset_option in [
                             hover_name="Barri",
                             hover_data=hover_columns,
                             center={"lat": 41.3874, "lon": 2.1686},
-                            zoom=10.5)
+                            zoom=10.5,
+                            color_discrete_map={"0": "#3B528B",  # blau
+                                                "1": "#5EC962",  # verd
+                                                "2": "#FDE725",  # groc
+                                                "3": "#FF7F0E"   # taronja
+    })
 
 else:
     fig = px.choropleth_map(df_filtrat,
