@@ -114,15 +114,28 @@ else:
 
 
 # Generació del mapa
-fig = px.choropleth_map(df_filtrat,
-                        geojson=df_filtrat.geometry,
-                        locations=df_filtrat.index,
-                        color=variable,
-                        hover_name="Barri",
-                        hover_data=hover_columns,
-                        center={"lat": 41.3874, "lon": 2.1686},
-                        zoom=10.5,
-                        color_continuous_scale="Viridis")
+if dataset_option in [
+    "Clusters de gentrificació 2020 a 2023",
+    "Comparació clusters original-2024"]:
+    fig = px.choropleth_map(df_filtrat,
+                            geojson=df_filtrat.geometry,
+                            locations=df_filtrat.index,
+                            color=df_filtrat["Cluster"].astype(str),
+                            hover_name="Barri",
+                            hover_data=hover_columns,
+                            center={"lat": 41.3874, "lon": 2.1686},
+                            zoom=10.5)
+
+else:
+    fig = px.choropleth_map(df_filtrat,
+                            geojson=df_filtrat.geometry,
+                            locations=df_filtrat.index,
+                            color=variable,
+                            hover_name="Barri",
+                            hover_data=hover_columns,
+                            center={"lat": 41.3874, "lon": 2.1686},
+                            zoom=10.5,
+                            color_continuous_scale="Viridis")
 
 
 # Marquem el barri seleccionat sobre el mapa
