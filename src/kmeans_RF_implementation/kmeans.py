@@ -166,6 +166,11 @@ def save_generated_dataset(df):
 
 
 def execute_kmeans(dataset_path):
+    """
+    Funicó que actua com a main de generació dels clústers.
+        Args:
+            dataset_path(str): Path al dataset que conté els PCs generats.
+    """
 
     # Carregar dataset PCA i elimina els barris
     df = pd.read_csv(dataset_path)

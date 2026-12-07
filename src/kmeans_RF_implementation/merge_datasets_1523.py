@@ -1,6 +1,4 @@
 import pandas as pd
-import glob
-import os
 
 
 INPUT_FILE = "data/processed/master_full_dataset.csv"
@@ -19,7 +17,7 @@ VARIABLES_INTERES = [
     "Nombre_habitants"
 ]
 
-def normalize_variables(df: pd.DataFrame) -> pd.DataFrame:
+def normalize_variables(df):
     """
     Normalitza les variables de recompte per cada 1000 habitants.
     Args:
@@ -76,7 +74,6 @@ def convert_columns_to_int(df):
     Converteix a enter les columnes definides a 'integer_columns'.
     Args:
         df (pd.DataFrame): Dataframe a modificar.
-
     Returns:
         pd.DataFrame: Dataframe amb les columnes especificades convertides a 
                         enter.
@@ -106,7 +103,7 @@ def convert_columns_to_int(df):
     return df
 
 
-def main():
+def generacio_dataset_20152023():
 
     df = pd.read_csv(INPUT_FILE, sep=",")
     # Omplim els valors nuls
@@ -125,46 +122,12 @@ def main():
 
     # Forcem determinades columnes a enter
     df = convert_columns_to_int(df)
-
     df = (df.sort_values(["Barri", "Any"]).reset_index(drop=True))
 
 
-    df.drop(
-        columns=[
-            "Sense_estudis_%",
-            "Estudis_basics_%",
-            "Hotels_1000hab",
-            "Nombre_habitants",
-            "Obres_1000hab",
-            "Obres_TP_1000hab",
-            "Parcs_1000hab",
-            "Vehicles_1000hab"
-        ],
-        inplace=True
-    )
+    df.drop(columns=["Sense_estudis_%", "Estudis_basics_%", 
+                     "Hotels_1000hab", "Nombre_habitants", "Obres_1000hab", 
+                     "Obres_TP_1000hab", "Parcs_1000hab", "Vehicles_1000hab"], 
+                     inplace=True)
 
-    df.to_csv(OUTPUT_FILE, index=False)
-
-    print(
-        f"\nDataset generat: {OUTPUT_FILE}"
-    )
-
-    print(
-        f"Files: {len(df)}"
-    )
-
-    print(
-        f"Columnes: {len(df.columns)}"
-    )
-
-    print(
-        "\nValors nuls per variable:"
-    )
-
-    print(
-        df.isnull().sum()
-    )
-
-
-if __name__ == "__main__":
-    main()
+    return df

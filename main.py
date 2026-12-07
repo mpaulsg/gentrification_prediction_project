@@ -187,6 +187,25 @@ def run_kmeans_execution():
     dataset_path = config["pca_dataset"]
     kmeans.execute_kmeans(dataset_path)
 
+def run_2024_variable_prediction():
+    """
+    Inicia l'execució de la predicció de variables pel 2024.
+    """
+    config = load_config("src/config/config.yaml")
+    full_dataset = config["full_dataset"]
+    kmeans.predticting_2024_variables(full_dataset)
+
+def run_2024_clusters_generation():
+    """
+    Inicia l'execució del càlcul dels clústers pel 2024.
+    """
+    config = load_config("src/config/config.yaml")
+    master_dataset = config["output_file"]
+    predictions_2024 = config["predictions_2024"]
+    clusters_2023 = config["clusters_2023"]
+    kmeans.generation_2024_clusters(master_dataset, predictions_2024, 
+                                    clusters_2023)
+
 def main():
     """
     Punt d'entrada principal de l'aplicació.
@@ -197,7 +216,9 @@ def main():
         "2": ("Visualization Dashboard", run_visualization),
         "3": ("Variables Correlation Analysis", run_correlation_analysis),
         "4": ("PCA Execution", run_pca_execution),
-        "5": ("K-Means Execution", run_kmeans_execution)
+        "5": ("K-Means Execution", run_kmeans_execution),
+        "6": ("Variables prediction for 2024", run_2024_variable_prediction),
+        "7": ("Cluster generation for 2024", run_2024_clusters_generation)
     }
 
     while True:

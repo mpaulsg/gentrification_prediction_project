@@ -151,6 +151,12 @@ def save_pca_dataset(standard_df_pca, delta_df):
 
 
 def execute_pca(dataset_path):
+    """
+    Funicó que actua com a main de l'execució de PCA.
+        Args:
+            dataset_path(str): Path al dataset que les variables preprocessades 
+                                entre 2020 i 2023.
+    """
 
     df = pd.read_csv(dataset_path)
 

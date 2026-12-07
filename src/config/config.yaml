@@ -1,4 +1,5 @@
 input_file: data/raw/factors_urbanistics/Raw_MitjanaLloguerBarris.csv
+full_dataset: data/processed/master_full_dataset.csv
 output_file: data/processed/master_dataset.csv
 dictionary_file: data/raw/factors_comercials/Dict_dimensions.csv
 single_preprocessed_dir: data/processed
@@ -19,5 +20,8 @@ filters:
   start_year: 2020
   end_year: 2023
 
+# Resultats
 variables_analysis_dataset: data/processed/master_dataset.csv
 pca_dataset: data/kmeans/dataset_pca.csv
+clusters_2023: data/kmeans/dataset_clusters.csv
+predictions_2024: data/rf/variables_2024_rf.csv
