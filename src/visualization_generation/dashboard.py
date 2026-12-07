@@ -219,6 +219,10 @@ elif dataset_option == "Comparació clusters original-2024":
     st.dataframe(df_barri[["Barri", "Any", "Cluster"]], 
                  use_container_width=True)
 
+    cluster_2023 = int(df_barri[df_barri["Any"] == 2023]["Cluster"].iloc[0])
+
+    cluster_2024 = int( df_barri[df_barri["Any"] == 2024]["Cluster"].iloc[0])
+
     col1, col2, col3 = st.columns(3)
 
     with col1:
