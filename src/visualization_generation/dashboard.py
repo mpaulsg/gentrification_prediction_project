@@ -219,30 +219,36 @@ elif dataset_option == "Clusters de gentrificació 2020 a 2023":
 # Generació mapa de la comparació dels clústers de 2023 - 2024
 elif dataset_option == "Comparació clusters original-2024":
 
-    df_barri = (dataset[dataset["Barri"] == barri].sort_values("Any"))
+    cluster_labels = {0: "Molt alta",
+                      3: "Alta",
+                      1: "Moderada",
+                      2: "Baixa"}
 
-    st.subheader(f"Evolució del cluster de {barri}")
+    df_barri = dataset[dataset["Barri"] == barri]
 
-    st.dataframe(df_barri[["Barri", "Any", "Cluster"]], 
-                 use_container_width=True)
+    st.subheader(f"Evolució del nivell de gentrificació de {barri}")
 
-    cluster_2023 = int(df_barri[df_barri["Any"] == 2023]["Cluster"].iloc[0])
+    cluster_2023 = int(df_barri["Cluster_original"].iloc[0])
+    cluster_2024 = int(df_barri["Cluster_2024"].iloc[0])
 
-    cluster_2024 = int( df_barri[df_barri["Any"] == 2024]["Cluster"].iloc[0])
+    label_2023 = cluster_labels.get(cluster_2023, f"Cluster {cluster_2023}")
 
-    col1, col2, col3 = st.columns(3)
+    label_2024 = cluster_labels.get(cluster_2024, f"Cluster {cluster_2024}")
+
+    col1, col2 = st.columns(2)
 
     with col1:
-        st.metric("Cluster 2023", cluster_2023)
+        st.metric("Nivell 2023", label_2023)
 
     with col2:
-        st.metric("Cluster 2024", cluster_2024)
+        st.metric("Nivell 2024", label_2024)
 
-    with col3:
-        st.metric("Canvi", cluster_2024 - cluster_2023)
+    st.dataframe(
+        df_barri[ ["Barri", "Cluster_original", "Cluster_2024", 
+                   "Canvi_cluster"]], use_container_width=True)
 
     if cluster_2023 != cluster_2024:
-        st.success("El barri canvia de cluster entre 2023 i 2024.")
+        st.success(f"El barri passa de '{label_2023}' a '{label_2024}'.")
 
     else:
-        st.info("El barri manté el mateix cluster entre 2023 i 2024.")
+        st.info( f"El barri manté un nivell de gentrificació '{label_2023}'.")
