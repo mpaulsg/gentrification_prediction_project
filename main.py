@@ -154,15 +154,6 @@ def run_preprocessing():
         output_df.to_csv(output_file, index=False)
         print(f"Filtered file saved to {output_file}")
 
-def run_visualization():
-    """
-    Inicia l'aplicació Streamlit de visualització.
-    """
-    subprocess.run(
-        ["streamlit", "run", "src/visualization_generation/dashboard.py"],
-        check=True
-    )
-
 def run_correlation_analysis():
     """
     Inicia l'aplicació de visualització de correlacions.
@@ -214,12 +205,11 @@ def main():
 
     functionalities = {
         "1": ("Preprocessing", run_preprocessing),
-        "2": ("Visualization Dashboard", run_visualization),
-        "3": ("Variables Correlation Analysis", run_correlation_analysis),
-        "4": ("PCA Execution", run_pca_execution),
-        "5": ("K-Means Execution", run_kmeans_execution),
-        "6": ("Variables prediction for 2024", run_2024_variable_prediction),
-        "7": ("Cluster generation for 2024", run_2024_clusters_generation)
+        "2": ("Variables Correlation Analysis", run_correlation_analysis),
+        "3": ("PCA Execution", run_pca_execution),
+        "4": ("K-Means Execution", run_kmeans_execution),
+        "5": ("Variables prediction for 2024", run_2024_variable_prediction),
+        "6": ("Cluster generation for 2024", run_2024_clusters_generation)
     }
 
     while True:
