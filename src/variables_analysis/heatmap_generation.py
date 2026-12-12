@@ -1,14 +1,21 @@
+"""
+heatmap_generation.py
+
+Generació de mapes de calor per visualitzar i analitzar la distribució de les 
+variables de gentrificació als barris de Barcelona.
+"""
+
 import pandas as pd
 import numpy as np
 import seaborn as sns
 import matplotlib.pyplot as plt
 
 
-def generate_correlation_heatmap(df: pd.DataFrame) -> pd.DataFrame:
+def generate_correlation_heatmap(df):
     """
     Genera el heatmap de correlacions.
     Args:
-        df: DataFrame normalitzat.
+        df (DF): DataFrame normalitzat.
     Returns:
         Matriu de correlacions.
     """
@@ -42,7 +49,7 @@ def generate_correlation_heatmap(df: pd.DataFrame) -> pd.DataFrame:
     return corr
 
 
-def find_high_correlations(corr: pd.DataFrame, threshold: float = 0.75) -> pd.DataFrame:
+def find_high_correlations(corr, threshold=0.75):
     """
     Retorna les parelles de variables amb una correlació superior al llindar.
     Args:
@@ -65,10 +72,13 @@ def find_high_correlations(corr: pd.DataFrame, threshold: float = 0.75) -> pd.Da
     return high_corr
 
 
-def run_analysis(dataset_path: str) -> pd.DataFrame:
+def run_analysis(dataset_path):
     """
     Executa l'anàlisi de correlacions sobre el dataset especificat
     a la configuració.
+    Args:
+        dataset_path (str): Ruta del fitxer que conté el dataset sobre el qual 
+                            es realitza l'anàlisi.
     """
 
     df = pd.read_csv(dataset_path)

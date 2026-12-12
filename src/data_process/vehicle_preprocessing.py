@@ -1,8 +1,15 @@
+"""
+vehicle_preprocessing.py
+
+Preprocessament de les dades relatives al nombre de vehicles censats en funció 
+dels barris de Barcelona.
+"""
+
 from pathlib import Path
 import pandas as pd
 
 
-def vehicle_processing(config: dict) -> pd.DataFrame:
+def vehicle_processing(config):
     """
     Genera un dataframe amb:
         Barri | Any | Nombre_vehicles

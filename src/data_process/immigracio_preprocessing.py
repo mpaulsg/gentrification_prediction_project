@@ -1,3 +1,10 @@
+"""
+immigracio_preprocessing.py
+
+Preprocessament de les dades relatives nombre d'immigrants dels barris de 
+Barcelona per preparar-les per a la seva posterior anàlisi.
+"""
+
 from pathlib import Path
 import pandas as pd
 
@@ -9,7 +16,7 @@ REQUIRED_COLUMNS = {
 }
 
 
-def immigration_processing(config: dict) -> pd.DataFrame:
+def immigration_processing(config):
     """
     Calcula el nombre total d'immigrants per barri i any.
     Args:

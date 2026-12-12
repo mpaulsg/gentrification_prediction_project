@@ -1,3 +1,10 @@
+"""
+restaurants_preprocessing.py
+
+Preprocessament de les dades relatives al nombre de restaurants dels barris de 
+Barcelona per preparar-les per a la seva posterior anàlisi.
+"""
+
 from pathlib import Path
 import pandas as pd
 from io import StringIO
@@ -12,13 +19,9 @@ REQUIRED_COLUMNS = {
 }
 
 
-def restaurants_processing(config: dict) -> pd.DataFrame:
+def restaurants_processing(config):
     """
     Calcula el nombre de restaurants per barri i any.
-
-    Per cada restaurant es genera una fila per cada any comprès entre
-    les dates de creació i modificació (ambdós inclosos). Finalment
-    es compta el nombre de restaurants per barri i any.
     Args:
         config (dict): Configuració carregada des del YAML.
     Returns:

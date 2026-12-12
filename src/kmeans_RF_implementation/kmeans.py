@@ -31,7 +31,7 @@ def evaluate_k_values(X):
     """
     Calcula la inèrcia (Elbow) i el Silhouette Score per diferents valors de k.
     Args:
-        X (pd.DataFrame)
+        X: DataFrame que conté els PC
     Returns:
         tuple
     """
@@ -65,6 +65,9 @@ def evaluate_k_values(X):
 def plot_elbow(k_values, inertias):
     """
     Mostra el gràfic Elbow Method.
+    Args:
+        k_values (list): Llista amb els nombres de clústers considerats.
+        inertias (list): Llista amb les inercies corresponents a cada valor de k
     """
 
     plt.figure(figsize=(8, 5))
@@ -83,6 +86,10 @@ def plot_elbow(k_values, inertias):
 def plot_silhouette(k_values, silhouettes):
     """
     Mostra el gràfic de Silhouette.
+    Args:
+        k_values (list): Llista amb els nombres de clústers considerats.
+        silhouettes (list): Llista amb els coeficients de Silhouette
+                            corresponents a cada valor de k.
     """
 
     plt.figure(figsize=(8, 5))
@@ -102,10 +109,10 @@ def apply_kmeans(df, k=4):
     """
     Aplica K-Means amb el valor de k seleccionat.
     Args:
-        df (pd.DataFrame)
-        k (int)
-    Returns:
-        pd.DataFrame
+        df (DF): Dataset amb les variables utilitzades
+                           per aplicar l'algorisme K-Means.
+        k (int): Nombre de clústers que es volen generar.
+                 Per defecte, k=4.
     """
 
     X = df.drop(columns=["Barri"]) 
@@ -121,7 +128,8 @@ def add_geometry(clusters_df):
     """
     Afegeix la geometria dels barris al dataset de clústers.
     Args:
-        clusters_df (pd.DataFrame)
+        clusters_df (DF): Dataset que conté el valor del clúster corresponent 
+            a cada barri.
     Returns:
         pd.DataFrame
     """
@@ -142,7 +150,7 @@ def show_cluster_summary(df):
     """
     Mostra el nombre de barris per clúster.
     Args:
-        df (pd.DataFrame)
+        df (DF): Dataset final amb tota la informació dels clústers generats.
     """
 
     print("\n===== RESUM CLÚSTERS =====\n")
@@ -158,7 +166,7 @@ def save_generated_dataset(df):
     """
     Desa el resultat final en CSV i GeoJSON.
     Args:
-        df (pd.DataFrame)
+        df (DF): Dataset final amb tota la informació dels clústers generats.
     """
     # CSV
     csv_output = "data/kmeans/dataset_clusters_2020-2023.csv"
@@ -179,7 +187,7 @@ def generate_gentrification_score(clustered_df, original_df_path):
     """
     Calcula un Gentrification Score per cada clúster.
     Args:
-        clustered_df (pd.DataFrame): DataFrame amb Barri i Cluster.
+        clustered_df (DF): DataFrame amb Barri i Cluster.
         original_df_path (str): Path al dataset original d'increments.
     Returns:
         pd.DataFrame

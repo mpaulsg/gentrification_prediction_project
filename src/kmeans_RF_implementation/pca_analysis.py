@@ -36,9 +36,7 @@ def compute_changes_2020_2023(df):
     Calcula la variació de totes les variables entre 2020 i 2023
     per a cada barri.
     Args:
-        df (pd.DataFrame): Dataset complet.
-    Returns:
-        pd.DataFrame: Un registre per barri amb els increments entre 2020 i 2023
+        df (DF): Dataset complet.
     """
 
     # Dades inicials i finals
@@ -63,7 +61,7 @@ def standardize_data(X):
     """
     Estandarditza les variables.
     Args:   
-        X (pd.DataFrame): Dataframe amb les variables numèriques.
+        X (DF): Dataframe amb les variables numèriques.
     """
     scaler = StandardScaler()
     X_standard = scaler.fit_transform(X)
@@ -136,7 +134,7 @@ def save_pca_dataset(standard_df_pca, delta_df):
     Desa el dataset PCA per utilitzar-lo amb K-Means.
     Args:
         standard_df_pca (np.ndarray): Matriu amb les components PCA.
-        delta_df (pd.DataFrame): Dataframe original amb els barris.
+        delta_df (DF): Dataframe original amb els barris.
     """
 
     # Convertim l'arrai de PCA a DataFrame i afegim la columna "Barri"

@@ -1,3 +1,10 @@
+"""
+teatre_preprocessing.py
+
+Preprocessament de les dades relatives al nombre d'espectadors d'obres de teatre
+en funció dels barris de Barcelona.
+"""
+
 from pathlib import Path
 import pandas as pd
 
@@ -11,7 +18,7 @@ REQUIRED_COLUMNS = {
 }
 
 
-def theatre_spectators_processing(config: dict) -> pd.DataFrame:
+def theatre_spectators_processing(config):
     """
     Calcula el nombre total d'espectadors de teatre
     per barri i any.

@@ -1,35 +1,18 @@
-# rf_predict_2024.py
+"""
+rf_predict_2024.py
+
+Predicció dels valors de les variables de gentrificació dels barris
+de Barcelona per a l'any 2024 mitjançant Random Forest Regressor.
+"""
 
 import pandas as pd
 import numpy as np
-
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import (
     r2_score,
     mean_absolute_error,
     root_mean_squared_error
 )
-
-INPUT_FILE = "data/processed/master_full_dataset.csv"
-
-
-VARIABLES_INTERES = [
-    "Edat_mitjana",
-    "Estudis_superiors_%",
-    "PreuLloguer_m2",
-    "PreuVenta_m2",
-    "Nombre_espectadors_teatre",
-    "Nombre_instalacions_esportives",
-    "Nombre_restaurants",
-    "Nombre_immigrants",
-    "Nombre_habitants"
-]
-
-
-# =====================================================
-# CONFIGURACIÓ
-# =====================================================
-
 
 FEATURES = [
     "Edat_mitjana",
@@ -48,9 +31,7 @@ def normalize_variables(df):
     """
     Normalitza les variables de recompte per cada 1000 habitants.
     Args:
-        df: DataFrame mestre.
-    Returns:
-        DataFrame amb les variables normalitzades afegides.
+        df (DF): DataFrame mestre.
     """
     normalized_df = df.copy()
     normalized_variables = {
@@ -79,8 +60,7 @@ def cap_outliers(df):
     """
     Limita els valors extrems de les variables numèriques als percentils 1 i 99.
     Args:
-        df (pd.DataFrame): Dataframe sobre el qual es vol aplicar la 
-                           limitació d'outliers.
+        df (DF): Dataframe sobre el qual es vol aplicar la limitació d'outliers.
     Returns:
         pd.DataFrame:Dataframe amb els valors extrems truncats.
     """
@@ -102,7 +82,7 @@ def convert_columns_to_int(df):
     """
     Converteix a enter les columnes definides a 'integer_columns'.
     Args:
-        df (pd.DataFrame): Dataframe a modificar.
+        df (DF): Dataframe a modificar.
     Returns:
         pd.DataFrame: Dataframe amb les columnes especificades convertides a 
                         enter.
@@ -138,7 +118,7 @@ def generacio_dataset_20152023(full_dataset):
     aplicant neteja, tractament d'outliers, normalització de variables i 
     selecció de columnes.
     Args:
-        df (pd.DataFrame): Dataframe amb totes les dades 2015.2023.
+        df (DF): Dataframe amb totes les dades 2015.2023.
     Returns:
         pd.DataFrame: Dataframe processat i llest per a l'anàlisi o la 
             construcció de models predictius.
@@ -184,7 +164,7 @@ def build_temporal_dataset(df, target_variable, train_until=2022):
     Genera un dataset temporal per predir el valor d'una variable l'any següent 
     a partir de les característiques de l'any actual de cada barri.
     Args:
-        df (pd.DataFrame): Dataframe a modificar.
+        df (DF): Dataframe a modificar.
     Returns:
         pd.DataFrame: Dataframe amb les columnes especificades.
     """
@@ -221,8 +201,8 @@ def build_test_dataset(df, target_variable):
     Construeix el conjunt de test utilitzant les dades de 2022 com a predictors 
     i el valor real de la variable objectiu el 2023 com a target.
     Args:
-        df (pd.DataFrame): Dataframe amb les dades històriques dels barris.
-    t   arget_variable (str): Nom de la variable que es vol predir.
+        df (DF): Dataframe amb les dades històriques dels barris.
+        target_variable (str): Nom de la variable que es vol predir.
     Returns:
         pd.DataFrame: Dataframe de test amb les features i la columna 'target'.
     """
@@ -256,7 +236,7 @@ def validate_variable(df, target_variable):
     Entrena i avalua un model Random Forest per predir una variable objectiu a 
     partir de les dades històriques dels barris.
     Args:
-        df (pd.DataFrame): Dataframe amb les dades històriques dels barris.
+        df (DF): Dataframe amb les dades històriques dels barris.
         target_variable (str): Nom de la variable que es vol predir.
     Returns:
         dict: Diccionari amb el nom de la variable i les mètriques
@@ -306,7 +286,7 @@ def train_final_model(df, target_variable):
     Entrena el model final de Random Forest utilitzant totes les dades 
     disponibles fins a 2023 per a una variable objectiu determinada.
     Args:
-        df (pd.DataFrame): Dataframe amb les dades històriques dels barris.
+        df (DF): Dataframe amb les dades històriques dels barris.
         target_variable (str): Nom de la variable que es vol predir.
     Returns:
         RandomForestRegressor: Model entrenat i preparat per generar
@@ -334,7 +314,7 @@ def predict_2024(df):
     Valida els models predictius, entrena els models finals i genera les 
     prediccions de les variables per a l'any 2024.
     Args:
-        df (pd.DataFrame): Dataframe amb les dades històriques dels barris.
+        df (DF): Dataframe amb les dades històriques dels barris.
     Returns:
         tuple:
             - pd.DataFrame: Dataframe amb les prediccions de totes les

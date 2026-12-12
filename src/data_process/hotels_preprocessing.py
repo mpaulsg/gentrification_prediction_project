@@ -1,3 +1,10 @@
+"""
+hotels_preprocessing.py
+
+Preprocessament de les dades relatives nombre d'hotels dels barris de Barcelona 
+per preparar-les per a la seva posterior anàlisi.
+"""
+
 from pathlib import Path
 from io import StringIO
 import pandas as pd
@@ -10,17 +17,11 @@ REQUIRED_COLUMNS = {
     "addresses_neighborhood_name",
 }
 
-def hotels_processing(config: dict) -> pd.DataFrame:
+def hotels_processing(config):
     """
     Calcula el nombre d'hotels per barri i any.
-
-    Per cada hotel es genera una fila per cada any comprès entre
-    les dates de creació i modificació (ambdós inclosos).
-    Finalment es compta el nombre d'hotels per barri i any.
-
     Args:
         config (dict): Configuració carregada des del YAML.
-
     Returns:
         pd.DataFrame: Dataframe amb les columnes
                       Barri, Any i Nombre_hotels.

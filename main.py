@@ -1,3 +1,11 @@
+"""
+main.py
+
+Fitxer principal del projecte que permet executar les diferents
+funcionalitats implementades.
+
+"""
+
 from pathlib import Path
 import yaml
 import subprocess

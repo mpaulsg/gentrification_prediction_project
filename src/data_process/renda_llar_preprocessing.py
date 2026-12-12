@@ -1,3 +1,10 @@
+"""
+renda_llar_preprocessing.py
+
+Preprocessament de les dades relatives a la renda familiar dels barris de 
+Barcelona per preparar-les per a la seva posterior anàlisi.
+"""
+
 from pathlib import Path
 import pandas as pd
 
@@ -10,7 +17,7 @@ REQUIRED_COLUMNS = {
 }
 
 
-def income_processing(config: dict) -> pd.DataFrame:
+def income_processing(config):
     """
     Calcula la renda familiar mitjana per barri i any.
     Args:

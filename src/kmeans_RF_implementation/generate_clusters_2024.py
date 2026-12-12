@@ -1,4 +1,10 @@
-# generate_clusters_2024.py
+"""
+generate_clusters_2024.py
+
+A partir de les prediccions generades pels factors pel 2024 i els models 
+guardats es generen els clústers pel 2024.
+
+"""
 
 import pandas as pd
 import geopandas as gpd

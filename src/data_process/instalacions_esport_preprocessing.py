@@ -1,3 +1,10 @@
+"""
+instalacions_esport_preprocessing.py
+
+Preprocessament de les dades relatives nombre d'instal·lacions esportives dels 
+barris de Barcelona per preparar-les per a la seva posterior anàlisi.
+"""
+
 from pathlib import Path
 from io import StringIO
 import pandas as pd
@@ -11,14 +18,9 @@ REQUIRED_COLUMNS = {
 }
 
 
-def sports_facilities_processing(config: dict) -> pd.DataFrame:
+def sports_facilities_processing(config):
     """
     Calcula el nombre d'instal·lacions esportives per barri i any.
-
-    Per cada instal·lació es genera una fila per cada any comprès entre
-    les dates de creació i modificació, ambdós inclosos. Finalment, es
-    compta el nombre d'instal·lacions úniques per barri i any i s'omplen
-    amb 0 les combinacions barri-any sense instal·lacions.
     Args:
         config (dict): Configuració carregada des del YAML.
     Returns:

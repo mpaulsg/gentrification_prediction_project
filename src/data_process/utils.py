@@ -1,9 +1,15 @@
+"""
+utils.py
+
+Conjunt de funcions auxiliars..
+"""
+
 import pandas as pd
 import geopandas as gpd
 from shapely import wkt
 from pathlib import Path
 
-def load_csv(config: dict) -> pd.DataFrame:
+def load_csv(config):
     """
     Carrega un CSV segons la configuració definida al YAML i l'escriu en un 
     DataFrame.
@@ -37,11 +43,11 @@ def load_csv(config: dict) -> pd.DataFrame:
 
     return df
 
-def detect_year_columns(df: pd.DataFrame) -> list:
+def detect_year_columns(df):
     """
     Detecta automàticament les columnes que representen anys.
     Args:
-        df (pandas.DataFrame): Dataframe a analitzar.
+        df (DF): Dataframe a analitzar.
     Returns:        
         list: Llista de columnes que representen anys.
     """
@@ -57,11 +63,11 @@ def detect_year_columns(df: pd.DataFrame) -> list:
     return sorted(year_columns)
 
 
-def filter_years(df: pd.DataFrame, start_year: int, end_year: int) -> pd.DataFrame:
+def filter_years(df, start_year, end_year):
     """
     Conserva únicament les columnes compreses entre start_year i end_year.
     Args:
-        df (pandas.DataFrame): Dataframe a filtrar.
+        df (DF): Dataframe a filtrar.
         start_year (int): Any inicial.
         end_year (int): Any final.
     Returns:
@@ -76,18 +82,15 @@ def filter_years(df: pd.DataFrame, start_year: int, end_year: int) -> pd.DataFra
     return df[non_year_columns + selected_years]
 
 
-def remove_nulls(df: pd.DataFrame, strategy: str = "any") -> pd.DataFrame:
+def remove_nulls(df, strategy = "any"):
     """
     Elimina files amb valors nuls.
-
     strategy='all'
         Elimina només files amb totes les dades numèriques nul·les.
-
     strategy='any'
         Elimina files amb almenys un nul.
-
     Args:
-        df (pandas.DataFrame): Dataframe a filtrar. 
+        df (DF): Dataframe a filtrar. 
         strategy (str): Estratègia per eliminar files amb valors nuls.
     Returns:
         df: Dataframe filtrat amb files amb valors nuls eliminats.  
@@ -104,11 +107,11 @@ def remove_nulls(df: pd.DataFrame, strategy: str = "any") -> pd.DataFrame:
         raise ValueError("strategy ha de ser 'all' o 'any'")
 
 
-def convert_numeric(df: pd.DataFrame) -> pd.DataFrame:
+def convert_numeric(df):
     """
     Converteix columnes d'any a float.
     Args:
-        df (pandas.DataFrame): Dataframe a convertir.
+        df (DF): Dataframe a convertir.
     Returns:
         df: Dataframe amb columnes d'any convertides a float.
     """
@@ -124,18 +127,16 @@ def convert_numeric(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def wide_to_long(df: pd.DataFrame, barri_column: str = "Barri") -> pd.DataFrame:
+def wide_to_long(df, barri_column = "Barri"):
     """
     Converteix el format del DataFrame, de tenir una columna per cada any a 
     tenir una columna any, una valor, i una fila per any.
-
     De:
         Barri | 2016 | 2017
     a:
         Barri | Any | Valor
-
     Args:
-        df (pandas.DataFrame): Dataframe a convertir.    
+        df (DF): Dataframe a convertir.    
     Returns:
         df: Dataframe amb format de tres columnes.
     """
@@ -159,9 +160,11 @@ def wide_to_long(df: pd.DataFrame, barri_column: str = "Barri") -> pd.DataFrame:
     return df
 
 
-def normalize_neighborhood_name(name: str) -> str:
+def normalize_neighborhood_name(name):
     """
     Normalitza variants dels noms dels barris.
+    Args:
+        name (str): Nom del barri
     """
 
     if pd.isna(name):
@@ -202,10 +205,21 @@ def normalize_neighborhood_name(name: str) -> str:
     return name
 
 
-def keep_only_neighborhoods(
-    df: pd.DataFrame,
-    barri_column: str = "Barri",
-    neighborhoods_file: str = "src/config/Barris_Districtes_Barcelona.csv") -> pd.DataFrame:
+def keep_only_neighborhoods(df, barri_column = "Barri",
+    neighborhoods_file = "src/config/Barris_Districtes_Barcelona.csv"):
+    """
+    Filtra el dataset per conservar únicament els registres corresponents als 
+    barris de Barcelona.
+    Args:
+        df (DF): Dataset que es vol filtrar.
+        barri_column (str): Nom de la columna que conté els noms dels barris.
+        neighborhoods_file (str): Ruta del fitxer CSV que conté la llista de 
+                                    barris de Barcelona.
+
+    Returns:
+        pd.DataFrame: Dataset filtrat amb els registres
+                      corresponents als barris de Barcelona.
+    """
 
     # Obtenim els noms de barri vàlids a partir del .csv oficial
     neighborhoods_df = pd.read_csv(neighborhoods_file, encoding="utf-8")
@@ -225,8 +239,8 @@ def export_geojson(df, output_file):
     """
     Exporta un dataframe amb geometries en format WKT a un fitxer GeoJSON.
     Args:
-        df (pd.DataFrame): Dataframe amb una columna "geometria_wgs84" amb les
-                            geometries dels barris en format WKT.
+        df (DF): Dataframe amb una columna "geometria_wgs84" amb les geometries 
+        dels barris en format WKT.
         output_file (str): Ruta del fitxer GeoJSON de sortida.
     """
 
@@ -244,11 +258,11 @@ def export_geojson(df, output_file):
     geo_gdf.to_file(output_file, driver="GeoJSON", RFC7946=True)
 
 
-def normalize_variables(df: pd.DataFrame) -> pd.DataFrame:
+def normalize_variables(df):
     """
     Normalitza les variables de recompte per cada 1000 habitants.
     Args:
-        df: DataFrame mestre.
+        df (DF): DataFrame mestre.
     Returns:
         DataFrame amb les variables normalitzades afegides.
     """

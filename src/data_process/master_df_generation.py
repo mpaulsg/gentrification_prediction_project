@@ -1,4 +1,9 @@
-# master_df_generation.py
+"""
+master_df_generation.py
+
+Generació del dataset principal a partir de la integració de les diferents 
+variables preprocessades dels barris de Barcelona.
+"""
 
 from pathlib import Path
 import glob
@@ -10,8 +15,7 @@ def validate_columns(df, file):
     """
     Funció que garanteix que tots els datasets tenen les columnes "Any i "Barri"
     Args:
-        df (pd.DataFrame): Dataframe a validar.
-
+        df (DF): Dataframe a validar.
         file (str):Ruta o nom del fitxer d'origen. S'utilitza per generar
             missatges d'error més descriptius.
 
@@ -29,7 +33,7 @@ def validate_duplicates(df, file):
     Comprova que el dataframe conté les columnes obligatòries
     necessàries per a la generació del dataset mestre.
     Args:
-        df (pd.DataFrame):Dataframe a validar.
+        df (DF):Dataframe a validar.
         file (str):Ruta o nom del fitxer d'origen. 
     """
 
@@ -52,8 +56,7 @@ def cap_outliers(df):
     """
     Limita els valors extrems de les variables numèriques als percentils 1 i 99.
     Args:
-        df (pd.DataFrame): Dataframe sobre el qual es vol aplicar la 
-                           limitació d'outliers.
+        df (DF): Dataframe sobre el qual es vol aplicar la limitació d'outliers.
     Returns:
         pd.DataFrame:Dataframe amb els valors extrems truncats.
     """
@@ -74,8 +77,7 @@ def convert_columns_to_int(df):
     """
     Converteix a enter les columnes definides a 'integer_columns'.
     Args:
-        df (pd.DataFrame): Dataframe a modificar.
-
+        df (DF): Dataframe a modificar.
     Returns:
         pd.DataFrame: Dataframe amb les columnes especificades convertides a 
                         enter.
@@ -171,6 +173,14 @@ def load_and_merge_datasets(processed_dir):
 
 
 def generate_master_dataset(preprocess_config):
+    """
+    Genera el dataset principal a partir de la integració dels diferents 
+    datasets preprocessats dels barris de Barcelona.
+    Args:
+        preprocess_config (dict): Diccionari de configuració que conté
+                                  les rutes i els paràmetres necessaris
+                                  per generar el dataset principal.
+    """
     # Path a la carpeta amb els datasets per paràmetre
     processed_dir = preprocess_config["single_preprocessed_dir"]
 

@@ -1,3 +1,10 @@
+"""
+poblacio_preprocessing.py
+
+Preprocessament de les dades relatives nombre d'habitants dels barris de 
+Barcelona per preparar-les per a la seva posterior anàlisi.
+"""
+
 from pathlib import Path
 import pandas as pd
 
@@ -9,7 +16,7 @@ REQUIRED_COLUMNS = {
 }
 
 
-def population_processing(config: dict) -> pd.DataFrame:
+def population_processing(config):
     """
     Calcula la població total per barri i any.
     Args:

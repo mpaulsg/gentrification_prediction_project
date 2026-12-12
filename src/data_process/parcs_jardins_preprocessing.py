@@ -1,11 +1,18 @@
+"""
+parcs_jardins_preprocessing.py
+
+Preprocessament de les dades relatives nombre de parcs i jardins dels 
+barris de Barcelona per preparar-les per a la seva posterior anàlisi.
+"""
+
 import pandas as pd
 
 
-def process_parcs_jardins(df: pd.DataFrame) -> pd.DataFrame:
+def process_parcs_jardins(df):
     """
     Genera un DataFrame amb el recompte acumulatiu de parcs per barri i any.
     Args:
-        df (pandas.DataFrame): Dataframe amb les dades de parcs i jardins.
+        df (DF): Dataframe amb les dades de parcs i jardins.
     Returns:
         df: Dataframe amb el recompte acumulatiu de parcs per barri i any.
     """

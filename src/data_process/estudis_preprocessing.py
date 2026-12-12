@@ -1,3 +1,10 @@
+"""
+estudis_preprocessing.py
+
+Preprocessament de les dades relatives al nivell d'estudis de la població dels 
+barris de Barcelona per preparar-les per a la seva posterior anàlisi.
+"""
+
 from pathlib import Path
 import pandas as pd
 
@@ -17,7 +24,7 @@ REQUIRED_COLUMNS = {
 }
 
 
-def education_processing(config: dict) -> pd.DataFrame:
+def education_processing(config):
     """
     Calcula el percentatge de població amb estudis universitaris,
     estudis superiors i sense estudis per barri i any.

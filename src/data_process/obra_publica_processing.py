@@ -1,12 +1,19 @@
+"""
+obra_publica_preprocessing.py
+
+Preprocessament de les dades relatives nombre d'obres públiques dels 
+barris de Barcelona per preparar-les per a la seva posterior anàlisi.
+"""
+
 import pandas as pd
 
 
-def process_obres_espai_public(df: pd.DataFrame) -> pd.DataFrame:
+def process_obres_espai_public(df):
     """
     Preprocessa el dataset d'obres d'espai públic, generant un DataFrame amb
     el nombre d'obres per barri i any.
     Args:
-        df (pandas.DataFrame): Dataframe original carregat des del CSV.
+        df (DF): Dataframe original carregat des del CSV.
     Returns:
         df: Dataframe amb el nombre d'obres per barri i any.
     """

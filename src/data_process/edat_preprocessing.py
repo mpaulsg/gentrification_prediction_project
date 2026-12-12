@@ -1,3 +1,10 @@
+"""
+edat_preprocessing.py
+
+Preprocessament de les dades relatives a l'edat de la població dels barris de 
+Barcelona per preparar-les per a la seva posterior anàlisi.
+"""
+
 from pathlib import Path
 import pandas as pd
 
@@ -85,8 +92,7 @@ def age_processing(config: dict) -> pd.DataFrame:
 
 
     return (
-        grouped.rename(
-            columns={"Nom_Barri": "Barri", "Valor": "Edat_mitjana"}
+        grouped.rename(columns={"Nom_Barri": "Barri", "Valor": "Edat_mitjana"}
         )[["Any", "Barri", "Edat_mitjana"]]
         .sort_values(["Barri", "Any"])
         .reset_index(drop=True)

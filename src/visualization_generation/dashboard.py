@@ -1,3 +1,11 @@
+"""
+dashboard.py
+
+Desenvolupament d'un dashboard interactiu amb Streamlit per visualitzar
+i analitzar les variables socioeconòmiques i els nivells de gentrificació
+dels barris de Barcelona.
+"""
+
 import streamlit as st
 import geopandas as gpd
 import pandas as pd
