@@ -229,7 +229,7 @@ elif dataset_option == "Comparació clusters original-2024":
 
     df_barri = (dataset[dataset["Barri"] == barri].sort_values("Any"))
 
-    st.subheader(f"Evolució del cluster de {barri}")
+    st.subheader(f"Evolució del clúster de {barri}")
 
     st.dataframe(df_barri[["Barri", "Any", "Cluster"]], 
                  use_container_width=True)
