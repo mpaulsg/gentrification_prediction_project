@@ -238,19 +238,32 @@ elif dataset_option == "Comparació clusters original-2024":
 
     cluster_2024 = int( df_barri[df_barri["Any"] == 2024]["Cluster"].iloc[0])
 
+    cluster_labels = {
+        0: "Molt alta",
+        3: "Alta",
+        1: "Moderada",
+        2: "Baixa"
+    }
+
+    nivell_2023 = cluster_labels.get(cluster_2023, "Desconegut")
+    nivell_2024 = cluster_labels.get(cluster_2024, "Desconegut")
+
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.metric("Cluster 2023", cluster_2023)
+        st.metric("Nivell de gentrificació 2020-2023", nivell_2023)
 
     with col2:
-        st.metric("Cluster 2024", cluster_2024)
+        st.metric("Nivell de gentrificació 2024", nivell_2024)
 
     with col3:
-        st.metric("Canvi", cluster_2024 - cluster_2023)
+        st.metric(
+            "Canvi",
+            "Sí" if cluster_2023 != cluster_2024 else "No"
+        )
 
     if cluster_2023 != cluster_2024:
-        st.success("El barri canvia de cluster entre 2023 i 2024.")
+        st.success("El barri canvia de cluster entre 2020-2023 i 2024.")
 
     else:
-        st.info("El barri manté el mateix cluster entre 2023 i 2024.")
+        st.info("El barri manté el mateix cluster entre 2020-2023 i 2024.")
