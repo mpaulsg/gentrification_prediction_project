@@ -46,7 +46,7 @@ dataset = load_dataset(DATASETS[dataset_option])
 
 
 # Transformació del dataset de comparació 
-if dataset_option == "Comparació clusters original-2024":
+if dataset_option == "Comparació clusters 2020-2023 i 2024":
 
     rows = []
 
@@ -124,7 +124,7 @@ else:
 # Generació del mapa
 if dataset_option in [
     "Clusters de gentrificació 2020 a 2023",
-    "Comparació clusters original-2024"]:
+    "Comparació clusters 2020-2023 i 2024"]:
     fig = px.choropleth_map(df_filtrat,
                             geojson=df_filtrat.geometry,
                             locations=df_filtrat.index,
