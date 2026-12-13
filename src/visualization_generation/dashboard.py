@@ -28,7 +28,7 @@ DATASETS = {
     "Clusters de gentrificació 2020 a 2023":
         "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/kmeans/dataset_clusters_2020-2023.geojson",
 
-    "Comparació clusters original-2024":
+    "Comparació clusters 2020-2023 i 2024":
         "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/rf/comparacio_clusters_original_2024.geojson"
 }
 
@@ -225,7 +225,7 @@ elif dataset_option == "Clusters de gentrificació 2020 a 2023":
 
 
 # Generació mapa de la comparació dels clústers de 2023 - 2024
-elif dataset_option == "Comparació clusters original-2024":
+elif dataset_option == "Comparació clusters 2020-2023 i 2024":
 
     df_barri = (dataset[dataset["Barri"] == barri].sort_values("Any"))
 
