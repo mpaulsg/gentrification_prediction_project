@@ -18,7 +18,7 @@ FEATURES = [
     "Edat_mitjana",
     "Estudis_superiors_%",
     "PreuLloguer_m2",
-    "PreuVenta_m2",
+    "PreuVenda_m2",
     "Espectadors_1000hab",
     "Restaurants_1000hab",
     "Immigrants_1000hab"

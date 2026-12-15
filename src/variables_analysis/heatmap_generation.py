@@ -32,7 +32,7 @@ def generate_correlation_heatmap(df):
         "Obres_TP_1000hab",
         "Parcs_1000hab",
         "PreuLloguer_m2",
-        "PreuVenta_m2",
+        "PreuVenda_m2",
         "Vehicles_1000hab",
     ]
 

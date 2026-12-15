@@ -90,7 +90,7 @@ if dataset_option == "Factors de gentrificació":
                  "Obres_TP_1000hab",
                  "Parcs_1000hab",
                  "PreuLloguer_m2",
-                 "PreuVenta_m2",
+                 "PreuVenda_m2",
                  "Vehicles_1000hab"]
 
 else:
