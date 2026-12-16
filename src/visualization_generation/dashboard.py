@@ -28,8 +28,8 @@ DATASETS = {
     "Clusters de gentrificació 2020 a 2023":
         "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/kmeans/dataset_clusters_2020-2023.geojson",
 
-    "Comparació clusters 2020-2023 i 2024":
-        "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/rf/comparacio_clusters_original_2024.geojson"
+    "Comparació clusters 2020-2023 i 2027":
+        "https://raw.githubusercontent.com/mpaulsg/gentrification_prediction_project/refs/heads/main/data/rf/comparacio_clusters_original_2027.geojson"
 }
 
 
@@ -46,14 +46,14 @@ dataset = load_dataset(DATASETS[dataset_option])
 
 
 # Transformació del dataset de comparació 
-if dataset_option == "Comparació clusters 2020-2023 i 2024":
+if dataset_option == "Comparació clusters 2020-2023 i 2027":
 
     rows = []
 
     # Iteració pel files
     for _, row in dataset.iterrows():
 
-        base = row.drop(labels=["Cluster_original", "Cluster_2024", 
+        base = row.drop(labels=["Cluster_original", "Cluster_2027", 
                                 "Canvi_cluster"],
                         errors="ignore").to_dict()
 
@@ -62,13 +62,13 @@ if dataset_option == "Comparació clusters 2020-2023 i 2024":
         row_2023["Any"] = 2023
         row_2023["Cluster"] = row["Cluster_original"]
 
-        # Dades 2024
-        row_2024 = base.copy()
-        row_2024["Any"] = 2024
-        row_2024["Cluster"] = row["Cluster_2024"]
+        # Dades 2027
+        row_2027 = base.copy()
+        row_2027["Any"] = 2027
+        row_2027["Cluster"] = row["Cluster_2027"]
 
         rows.append(row_2023)
-        rows.append(row_2024)
+        rows.append(row_2027)
 
     dataset = gpd.GeoDataFrame(rows, geometry="geometry", crs=dataset.crs)
 
@@ -124,7 +124,7 @@ else:
 # Generació del mapa
 if dataset_option in [
     "Clusters de gentrificació 2020 a 2023",
-    "Comparació clusters 2020-2023 i 2024"]:
+    "Comparació clusters 2020-2023 i 2027"]:
     fig = px.choropleth_map(df_filtrat,
                             geojson=df_filtrat.geometry,
                             locations=df_filtrat.index,
@@ -224,8 +224,8 @@ elif dataset_option == "Clusters de gentrificació 2020 a 2023":
     st.dataframe(barris_cluster, use_container_width=True)
 
 
-# Generació mapa de la comparació dels clústers de 2023 - 2024
-elif dataset_option == "Comparació clusters 2020-2023 i 2024":
+# Generació mapa de la comparació dels clústers de 2023 - 2027
+elif dataset_option == "Comparació clusters 2020-2023 i 2027":
 
     df_barri = (dataset[dataset["Barri"] == barri].sort_values("Any"))
 
@@ -236,7 +236,7 @@ elif dataset_option == "Comparació clusters 2020-2023 i 2024":
 
     cluster_2023 = int(df_barri[df_barri["Any"] == 2023]["Cluster"].iloc[0])
 
-    cluster_2024 = int( df_barri[df_barri["Any"] == 2024]["Cluster"].iloc[0])
+    cluster_2027 = int( df_barri[df_barri["Any"] == 2027]["Cluster"].iloc[0])
 
     cluster_labels = {
         0: "Molt alta",
@@ -246,7 +246,7 @@ elif dataset_option == "Comparació clusters 2020-2023 i 2024":
     }
 
     nivell_2023 = cluster_labels.get(cluster_2023, "Desconegut")
-    nivell_2024 = cluster_labels.get(cluster_2024, "Desconegut")
+    nivell_2027 = cluster_labels.get(cluster_2027, "Desconegut")
 
     col1, col2, col3 = st.columns(3)
 
@@ -254,16 +254,16 @@ elif dataset_option == "Comparació clusters 2020-2023 i 2024":
         st.metric("Nivell de gentrificació 2020-2023", nivell_2023)
 
     with col2:
-        st.metric("Nivell de gentrificació 2024", nivell_2024)
+        st.metric("Nivell de gentrificació 2024", nivell_2027)
 
     with col3:
         st.metric(
             "Canvi",
-            "Sí" if cluster_2023 != cluster_2024 else "No"
+            "Sí" if cluster_2023 != cluster_2027 else "No"
         )
 
-    if cluster_2023 != cluster_2024:
-        st.success("El barri canvia de cluster entre 2020-2023 i 2024.")
+    if cluster_2023 != cluster_2027:
+        st.success("El barri canvia de cluster entre 2020-2023 i 2027.")
 
     else:
-        st.info("El barri manté el mateix cluster entre 2020-2023 i 2024.")
+        st.info("El barri manté el mateix cluster entre 2020-2023 i 2027.")

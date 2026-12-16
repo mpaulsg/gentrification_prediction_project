@@ -1,12 +1,11 @@
 """
-rf_predict_2024.py
+rf_predict_2027.py
 
 Predicció dels valors de les variables de gentrificació dels barris
-de Barcelona per a l'any 2024 mitjançant Random Forest Regressor.
+de Barcelona per a l'any 2027 mitjançant Random Forest Regressor.
 """
 
 import pandas as pd
-import numpy as np
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import (
     r2_score,
@@ -309,72 +308,105 @@ def train_final_model(df, target_variable):
 
 
 # Generació de les variables pel 2024
-def predict_2024(df):
+def predict_until_year(df, target_year=2027):
     """
-    Valida els models predictius, entrena els models finals i genera les 
-    prediccions de les variables per a l'any 2024.
+    Genera prediccions anuals de les variables de gentrificació utilitzant 
+    Random Forest Regressor de manera recursiva.
     Args:
-        df (DF): Dataframe amb les dades històriques dels barris.
+        df (DF): Dataset històric dels barris.
+        target_year (int): Últim any que es vol predir.
     Returns:
         tuple:
-            - pd.DataFrame: Dataframe amb les prediccions de totes les
-              variables per barri per a l'any 2024.
-            - pd.DataFrame: Dataframe amb les mètriques de validació
-              (R², MAE i RMSE) de cada variable.
+            - pd.DataFrame: Prediccions anuals per barri.
+            - pd.DataFrame: Mètriques de validació.
     """
 
-    prediction_rows = []
     models = {}
-    print("\nVALIDACIÓ 2023")
-
     metrics = []
 
-    # Avaluació de la capacitat predictiva de cada variable
-    for variable in FEATURES:
-        # Entrenament d'un model RF per cada variable
-        metrics.append(validate_variable(df, variable))
-        models[variable] = (train_final_model(df, variable))
+    print("\nVALIDACIÓ 2023")
 
-    # Genreació d'un resum de les mètriques d'avaluaxió
+    # Validació i entrenament dels models
+    for variable in FEATURES:
+        metrics.append(validate_variable(df, variable))
+        models[variable] = train_final_model(df, variable)
+
     metrics_df = pd.DataFrame(metrics)
+
     print("\nRESUM GLOBAL validació 2023")
     print(metrics_df)
-    print( "\nR² mig:", metrics_df["R2"].mean())
+    print("\nR² mig:", metrics_df["R2"].mean())
 
-    # Dades pel 2023
-    data_2023 = (df[df["Any"] == 2023].copy())
+    # Dades inicials del 2023
+    current_data = df[df["Any"] == 2023].copy()
 
-    # Iteració per barris
-    for _, row in data_2023.iterrows():
+    all_predictions = []
 
-        pred_row = {"Barri": row["Barri"], "Any": 2024}
-        X_pred = pd.DataFrame([row[FEATURES]])
+    # Predicció recursiva fins a l'any indicat
+    for year in range(2024, target_year + 1):
 
-        # Aplicació del model predictiu per cada variable
-        for variable in FEATURES:
-            pred_row[variable] = (models[variable].predict(X_pred)[0])
+        print(f"\nGenerant prediccions per al {year}")
+        prediction_rows = []
 
-        prediction_rows.append(pred_row)
+        for _, row in current_data.iterrows():
 
-    return (pd.DataFrame(prediction_rows), metrics_df)
+            pred_row = {"Barri": row["Barri"], "Any": year}
+            X_pred = pd.DataFrame([row[FEATURES]])
 
+            # Predicció de totes les variables
+            for variable in FEATURES:
+                pred_row[variable] = (models[variable].predict(X_pred)[0])
+
+            prediction_rows.append(pred_row)
+
+        # Dataset amb les prediccions de l'any actual
+        predictions_year = pd.DataFrame(prediction_rows)
+
+        all_predictions.append(predictions_year)
+
+        # Les prediccions passen a ser les entrades
+        # de l'any següent
+        current_data = predictions_year.copy()
+
+    predictions_df = pd.concat(all_predictions, ignore_index=True)
+
+    return predictions_df, metrics_df
 
 # MAIN
-def predticting_2024_variables(full_dataset):
+def predicting_variables(full_dataset, target_year=2027):
     """
-    Funicó que actua com a main de la predicció de variables pel 2024.
+    Genera prediccions anuals de les variables de gentrificació
+    fins a l'any especificat.
+
     Args:
-        full_dataset(str): Path al dataset que conté totes les dades recollides.
+        full_dataset (str): Path al dataset històric.
+        target_year (int): Últim any de predicció.
     """
 
     print("Generem un dataset amb variables del 2015 al 2023")
+
     df = generacio_dataset_20152023(full_dataset)
 
-    predictions_2024, metrics_df = (predict_2024(df))
+    predictions, metrics_df = predict_until_year(
+        df,
+        target_year=target_year
+    )
 
-    predictions_2024.to_csv("data/rf/variables_2024_rf.csv", index=False)
-    metrics_df.to_csv("data/rf/rf_validation_metrics.csv", index=False)
+    # Guardem només les prediccions del 2027
+    predictions_2027 = predictions[
+        predictions["Any"] == target_year
+    ]
+
+    predictions_2027.to_csv(
+        f"data/rf/variables_{target_year}_rf.csv",
+        index=False
+    )
+
+    metrics_df.to_csv(
+        "data/rf/rf_validation_metrics.csv",
+        index=False
+    )
 
     print("\nFitxers generats:")
-    print("- data/rf/variables_2024_rf.csv")
+    print(f"- data/rf/variables_{target_year}_rf.csv")
     print("- data/rf/rf_validation_metrics.csv")
