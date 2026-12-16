@@ -195,16 +195,22 @@ def run_2027_variable_prediction():
     full_dataset = config["full_dataset"]
     kmeans.predicting_variables(full_dataset)
 
-def run_2027_clusters_generation():
+def run_clusters_generation():
     """
-    Inicia l'execució del càlcul dels clústers pel 2027.
+    Inicia l'execució del càlcul dels clústers per als anys 
+    2024, 2025, 2026 i 2027.
     """
     config = load_config("src/config/config.yaml")
+
     master_dataset = config["output_file"]
-    predictions_2027 = config["predictions_2027"]
     clusters_2023 = config["clusters_2023"]
-    kmeans.generation_2027_clusters(master_dataset, predictions_2027, 
-                                    clusters_2023)
+
+    for year in range(2024, 2028):
+        predictions = config[f"predictions_{year}"]
+        print(f"\nGenerant clústers per a l'any {year}")
+
+        kmeans.generation_pred_clusters(master_dataset, predictions,
+                                        clusters_2023, year)
 
 def main():
     """
@@ -217,7 +223,7 @@ def main():
         "3": ("PCA Execution", run_pca_execution),
         "4": ("K-Means Execution", run_kmeans_execution),
         "5": ("Variables prediction for 2027", run_2027_variable_prediction),
-        "6": ("Cluster generation for 2027", run_2027_clusters_generation)
+        "6": ("Cluster generation for 2027", run_clusters_generation)
     }
 
     while True:

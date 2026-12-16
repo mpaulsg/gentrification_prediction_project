@@ -376,8 +376,7 @@ def predict_until_year(df, target_year=2027):
 def predicting_variables(full_dataset, target_year=2027):
     """
     Genera prediccions anuals de les variables de gentrificació
-    fins a l'any especificat.
-
+    fins a l'any especificat i guarda un CSV per cada any.
     Args:
         full_dataset (str): Path al dataset històric.
         target_year (int): Últim any de predicció.
@@ -386,27 +385,16 @@ def predicting_variables(full_dataset, target_year=2027):
     print("Generem un dataset amb variables del 2015 al 2023")
 
     df = generacio_dataset_20152023(full_dataset)
+    predictions, metrics_df = predict_until_year(df, target_year=target_year)
 
-    predictions, metrics_df = predict_until_year(
-        df,
-        target_year=target_year
-    )
+    # Guardem les prediccions de cada any en un CSV diferent
+    for year in range(2024, target_year + 1):
 
-    # Guardem només les prediccions del 2027
-    predictions_2027 = predictions[
-        predictions["Any"] == target_year
-    ]
+        predictions_year = predictions[predictions["Any"] == year].copy()
+        output_path = f"data/rf/variables_{year}_rf.csv"
+        predictions_year.to_csv(output_path, index=False)
+        print(f"Fitxer generat: {output_path}")
 
-    predictions_2027.to_csv(
-        f"data/rf/variables_{target_year}_rf.csv",
-        index=False
-    )
-
-    metrics_df.to_csv(
-        "data/rf/rf_validation_metrics.csv",
-        index=False
-    )
-
-    print("\nFitxers generats:")
-    print(f"- data/rf/variables_{target_year}_rf.csv")
-    print("- data/rf/rf_validation_metrics.csv")
+    # Guardem les mètriques de validació
+    metrics_df.to_csv("data/rf/rf_validation_metrics.csv", index=False)
+    print("\nPrediccions generades correctament!")
