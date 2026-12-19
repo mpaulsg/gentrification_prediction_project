@@ -12,6 +12,7 @@ from shapely import wkt
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
+from src.kmeans_RF_implementation.pca_analysis import compute_changes_2020_2023
 
 # Variables
 MIN_K = 2
@@ -186,101 +187,80 @@ def save_generated_dataset(df):
 
 def generate_gentrification_score(clustered_df, original_df_path):
     """
-    Calcula un Gentrification Score per cada clúster a partir de l'evolució dels
-    indicadors entre 2020 i 2023.
+    Calcula el Gentrification Score de cada clúster utilitzant
+    els mateixos increments i escalador que el PCA.
+
     Args:
         clustered_df (pd.DataFrame):
-            DataFrame amb les columnes Barri i Cluster.
+            DataFrame amb Barri i Cluster.
+
         original_df_path (str):
-            Ruta al dataset original amb els valors anuals.
+            Ruta al dataset original amb dades anuals.
+
     Returns:
         pd.DataFrame:
-            Perfil dels clústers amb el Gentrification Score
-            i el nivell de gentrificació assignat.
+            Perfil dels clústers amb el Gentrification Score.
     """
 
-    # Carreguem el dataset original
+    # Carreguem les dades originals
     df_original = pd.read_csv(original_df_path)
 
-    # Seleccionem els anys 2020 i 2023
-    df_original = df_original[df_original["Any"].isin([2020, 2023])].copy()
+    # Calculem els mateixos increments que al PCA
+    delta_df = compute_changes_2020_2023(df_original)
 
-    # Comprovem que no hi hagi registres duplicats
-    if df_original.duplicated(["Barri", "Any"]).any():
-        raise ValueError("Hi ha registres duplicats per barri i any.")
+    # Recuperem l'escalador original
+    scaler = joblib.load(SCALER)
 
-    # Comprovem que cada barri tingui un únic clúster
-    if clustered_df["Barri"].duplicated().any():
-        raise ValueError("Cada barri ha de tenir un únic clúster assignat.")
+    # Utilitzem exactament les variables del PCA
+    feature_columns = list(scaler.feature_names_in_)
 
-    # Separem les dades dels dos anys
-    df_2020 = (df_original[df_original["Any"] == 2020]
-                            .set_index("Barri"))
+    # Estandarditzem els increments
+    scaled_values = scaler.transform(
+        delta_df[feature_columns]
+    )
 
-    df_2023 = (df_original[df_original["Any"] == 2023]
-                            .set_index("Barri"))
-
-    # Seleccionem els barris amb dades dels dos anys
-    common_barrios = df_2020.index.intersection(df_2023.index)
-
-    df_2020 = df_2020.loc[common_barrios]
-    df_2023 = df_2023.loc[common_barrios]
-
-    if len(common_barrios) == 0:
-        raise ValueError("No hi ha barris amb dades de 2020 i 2023.")
-
-    # Calculem els increments absoluts entre 2020 i 2023
-    increments = (df_2023[GENTRIFICATION_VARIABLES]
-                    - df_2020[GENTRIFICATION_VARIABLES])
-
-    # Invertim l'evolució de l'edat mitjana
-    # Una disminució de l'edat contribueix positivament al score
-    if "Edat_mitjana" in increments.columns:
-        increments["Edat_mitjana"] *= -1
-
-    # Comprovem que no hi hagi valors nuls
-    if increments.isna().any().any():
-        raise ValueError( "Hi ha increments amb valors nuls. "
-                            "Revisa les dades de 2020 i 2023." )
+    scaled_df = pd.DataFrame(
+        scaled_values,
+        columns=feature_columns,
+        index=delta_df.index
+    )
 
     # Recuperem el barri com a columna
-    increments = increments.reset_index()
+    scaled_df = scaled_df.reset_index()
 
-    # Afegim el clúster assignat a cada barri
-    increments = increments.merge(clustered_df[["Barri", "Cluster"]],
-                                on="Barri", how="inner", validate="one_to_one")
+    # Afegim els clústers
+    scaled_df = scaled_df.merge(
+        clustered_df[["Barri", "Cluster"]],
+        on="Barri",
+        how="inner",
+        validate="one_to_one"
+    )
 
-    if increments.empty:
-        raise ValueError("No hi ha barris coincidents amb els clústers.")
-
-    # Estandarditzem els increments de cada indicador
-    scaler = StandardScaler()
-
-    scaled_values = scaler.fit_transform(increments[GENTRIFICATION_VARIABLES])
-
-    scaled_df = pd.DataFrame(scaled_values, columns=GENTRIFICATION_VARIABLES,
-                             index=increments.index)
-
-    scaled_df["Cluster"] = increments["Cluster"]
-
-    # Calculem el perfil mitjà estandarditzat de cada clúster
-    profile_scaled = (scaled_df.groupby("Cluster")[GENTRIFICATION_VARIABLES]
-                                .mean().reset_index())
-
-    # Calculem també els increments mitjans originals
-    profile_df = ( increments.groupby("Cluster")[GENTRIFICATION_VARIABLES]
-                             .mean().reset_index())
+    # Calculem el perfil mitjà de cada clúster
+    profile_df = (
+        scaled_df.groupby("Cluster")[feature_columns]
+        .mean()
+        .reset_index()
+    )
 
     # Calculem el Gentrification Score
-    profile_df["GentrificationScore"] = (profile_scaled[GENTRIFICATION_VARIABLES]
-                                            .sum(axis=1))
+    profile_df["GentrificationScore"] = (
+        profile_df[feature_columns].sum(axis=1)
+    )
 
     # Ordenem els clústers segons el score
-    profile_df = (profile_df.sort_values("GentrificationScore")
-                            .reset_index(drop=True))
+    profile_df = (
+        profile_df.sort_values("GentrificationScore")
+        .reset_index(drop=True)
+    )
 
     # Assignem els nivells de gentrificació
     labels = ["Baixa", "Moderada", "Alta", "Molt alta"]
+
+    if len(profile_df) != 4:
+        raise ValueError(
+            "S'esperaven exactament quatre clústers."
+        )
 
     profile_df["Nivell_Gentrificacio"] = labels
 
@@ -289,7 +269,15 @@ def generate_gentrification_score(clustered_df, original_df_path):
 
     profile_df.to_csv(output_file, index=False)
 
-    print(profile_df[["Cluster", "GentrificationScore", "Nivell_Gentrificacio"]])
+    print(
+        profile_df[
+            [
+                "Cluster",
+                "GentrificationScore",
+                "Nivell_Gentrificacio"
+            ]
+        ]
+    )
 
     print(f"\nResultats desats a: {output_file}")
 
