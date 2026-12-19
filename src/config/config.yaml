@@ -7,7 +7,7 @@ single_preprocessed_dir: data/processed
 
 # Options: basic/public_works/parks/vehicles/age/studies/income
 #          restaurants/teatres/esport/hotels/immigracio/poblacio
-#          origen_processing/generate_master_dataset
+#          generate_master_dataset
 processor: generate_master_dataset
 
 csv:

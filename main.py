@@ -107,7 +107,6 @@ PROCESSORS  = {
     "age": data_process.age_processing,
     "studies": data_process.education_processing,
     "income": data_process.income_processing,
-    "origen_processing": data_process.population_origin_processing,
     "restaurants": data_process.restaurants_processing,
     "teatres": data_process.theatre_spectators_processing,
     "esport": data_process.theatre_spectators_processing,
