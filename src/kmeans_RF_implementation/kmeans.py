@@ -255,13 +255,12 @@ def generate_gentrification_score(clustered_df, original_df_path):
     )
 
     # Assignem els nivells de gentrificació
-    #labels = ["Baixa", "Moderada", "Alta", "Molt alta"]
-    labels = ["Baixa", "Moderada", "Alta"]
+    labels = ["Baixa", "Moderada", "Alta", "Molt alta"]
 
-    #if len(profile_df) != 4:
-    #    raise ValueError(
-    #        "S'esperaven exactament quatre clústers."
-    #    )
+    if len(profile_df) != 4:
+        raise ValueError(
+            "S'esperaven exactament quatre clústers."
+        )
 
     profile_df["Nivell_Gentrificacio"] = labels
 

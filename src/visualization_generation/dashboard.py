@@ -29,10 +29,8 @@ PREDICTION_URLS = {
     year: BASE_URL + f"data/rf/comparacio_clusters_original_{year}.geojson"
     for year in range(2024, 2028)}
 
-#CLUSTER_LABELS = {0: "Moderada", 3: "Alta", 1: "Baixa", 2: "Molt alta"}
-#CLUSTER_COLORS = {"0": "#C22020", "1": "#5EC962", "2": "#FDE725", "3": "#FF7F0E"}
-CLUSTER_LABELS = {0: "Moderada", 1: "Alta", 2: "Baixa"}
-CLUSTER_COLORS = {"1": "#C22020", "2": "#5EC962", "0": "#FDE725"}
+CLUSTER_LABELS = {0: "Moderada", 3: "Alta", 1: "Baixa", 2: "Molt alta"}
+CLUSTER_COLORS = {"2": "#C22020", "1": "#5EC962", "0": "#FDE725", "3": "#FF7F0E"}
 
 
 FACTOR_VARIABLES = [
