@@ -327,7 +327,7 @@ def execute_kmeans(pca_dataset_path, original_df_path):
     save_generated_dataset(clustered_df)
 
     # Generem el gentrifiaction score
-    #generate_gentrification_score(clustered_df, original_df_path)
+    generate_gentrification_score(clustered_df, original_df_path)
 
     # Guardem també el model
     joblib.dump(model, "data/kmeans/models/kmeans_model.pkl")
