@@ -67,8 +67,8 @@ def cap_outliers(df):
         if col == "Any":
             continue
 
-        lower = df[col].quantile(0.01)
-        upper = df[col].quantile(0.99)
+        lower = df[col].quantile(0.05)
+        upper = df[col].quantile(0.95)
         df[col] = df[col].clip(lower=lower, upper=upper)
 
     return df
