@@ -186,3 +186,34 @@ def generation_pred_clusters(master_dataset, predictions, clusters_original, yea
     print("\nFitxers generats:")
     print(csv_path)
     print(geojson_path)
+
+    # Ens guardem el registre de canvis de clúster per analitzar els resultats
+    txt_path = "data/rf/historic_canvis_clusters.txt"
+    # Sobreescrivim el fitxer en començar pel 2024
+    # i afegim els resultats dels anys següents
+    mode = "w" if year == 2024 else "a"
+
+    with open(txt_path, mode, encoding="utf-8") as file:
+
+        file.write(f"\n{'=' * 50}\n")
+        file.write(f"CANVIS DE CLÚSTER - ANY {year}\n")
+        file.write(f"{'=' * 50}\n\n")
+
+        file.write(f"Total de barris que canvien: {len(canvis)}\n\n")
+
+        if canvis.empty:
+            file.write("Cap barri canvia de clúster.\n")
+
+        else:
+            for _, row in canvis.iterrows():
+
+                cluster_original = int(row["Cluster_original"])
+                cluster_predicted = int(row[cluster_column])
+
+                file.write(
+                    f"{row['Barri']}: "
+                    f"Clúster {cluster_original} -> "
+                    f"Clúster {cluster_predicted}\n"
+                )
+
+    print(f"Registre de canvis actualitzat: {txt_path}")

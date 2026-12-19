@@ -1,4 +1,5 @@
-input_file: data/raw/factors_urbanistics/Raw_MitjanaLloguerBarris.csv
+input_file: data/raw/factors_socials/renda_llar
+population_folder: data/raw/factors_socials/poblacio
 full_dataset: data/processed/master_full_dataset.csv
 output_file: data/processed/master_dataset.csv
 dictionary_file: data/raw/factors_comercials/Dict_dimensions.csv
