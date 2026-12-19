@@ -1,731 +1,877 @@
 Any,Barri,Nombre_immigrants
-2015,Baró de Viver,110
-2016,Baró de Viver,84
-2017,Baró de Viver,92
-2018,Baró de Viver,113
-2019,Baró de Viver,148
-2020,Baró de Viver,66
-2021,Baró de Viver,122
-2022,Baró de Viver,119
-2023,Baró de Viver,114
-2024,Baró de Viver,167
-2015,Can Baró,402
-2016,Can Baró,374
-2017,Can Baró,473
-2018,Can Baró,464
-2019,Can Baró,517
-2020,Can Baró,313
-2021,Can Baró,409
-2022,Can Baró,635
-2023,Can Baró,553
-2024,Can Baró,613
-2015,Can Peguera,41
-2016,Can Peguera,69
-2017,Can Peguera,57
-2018,Can Peguera,55
-2019,Can Peguera,52
-2020,Can Peguera,24
-2021,Can Peguera,52
-2022,Can Peguera,46
-2023,Can Peguera,57
-2024,Can Peguera,47
-2015,Canyelles,162
-2016,Canyelles,129
-2017,Canyelles,140
-2018,Canyelles,170
-2019,Canyelles,176
-2020,Canyelles,104
-2021,Canyelles,134
-2022,Canyelles,213
-2023,Canyelles,208
-2024,Canyelles,222
-2015,Ciutat Meridiana,600
-2016,Ciutat Meridiana,626
-2017,Ciutat Meridiana,838
-2018,Ciutat Meridiana,765
-2019,Ciutat Meridiana,774
-2020,Ciutat Meridiana,526
-2021,Ciutat Meridiana,625
-2022,Ciutat Meridiana,777
-2023,Ciutat Meridiana,830
-2024,Ciutat Meridiana,844
-2015,Diagonal Mar i el Front Marítim del Poblenou,673
-2016,Diagonal Mar i el Front Marítim del Poblenou,665
-2017,Diagonal Mar i el Front Marítim del Poblenou,780
-2018,Diagonal Mar i el Front Marítim del Poblenou,629
-2019,Diagonal Mar i el Front Marítim del Poblenou,714
-2020,Diagonal Mar i el Front Marítim del Poblenou,528
-2021,Diagonal Mar i el Front Marítim del Poblenou,753
-2022,Diagonal Mar i el Front Marítim del Poblenou,937
-2023,Diagonal Mar i el Front Marítim del Poblenou,761
-2024,Diagonal Mar i el Front Marítim del Poblenou,833
-2015,Horta,988
-2016,Horta,969
-2017,Horta,1127
-2018,Horta,1506
-2019,Horta,1838
-2020,Horta,1123
-2021,Horta,1298
-2022,Horta,2702
-2023,Horta,3137
-2024,Horta,1949
-2015,Hostafrancs,1174
-2016,Hostafrancs,1023
-2017,Hostafrancs,1159
-2018,Hostafrancs,1291
-2019,Hostafrancs,1356
-2020,Hostafrancs,900
-2021,Hostafrancs,1168
-2022,Hostafrancs,1425
-2023,Hostafrancs,1430
-2024,Hostafrancs,1609
-2015,Montbau,222
-2016,Montbau,231
-2017,Montbau,256
-2018,Montbau,299
-2019,Montbau,334
-2020,Montbau,211
-2021,Montbau,263
-2022,Montbau,399
-2023,Montbau,392
-2024,Montbau,382
-2015,Navas,932
-2016,Navas,913
-2017,Navas,988
-2018,Navas,1017
-2019,Navas,1149
-2020,Navas,734
-2021,Navas,930
-2022,Navas,1262
-2023,Navas,1248
-2024,Navas,1299
-2015,Pedralbes,742
-2016,Pedralbes,739
-2017,Pedralbes,764
-2018,Pedralbes,651
-2019,Pedralbes,725
-2020,Pedralbes,510
-2021,Pedralbes,697
-2022,Pedralbes,1023
-2023,Pedralbes,926
-2024,Pedralbes,878
-2015,Porta,1004
-2016,Porta,1166
-2017,Porta,1398
-2018,Porta,1820
-2019,Porta,2323
-2020,Porta,1331
-2021,Porta,1564
-2022,Porta,2936
-2023,Porta,3630
-2024,Porta,2082
-2015,Provençals del Poblenou,939
-2016,Provençals del Poblenou,807
-2017,Provençals del Poblenou,972
-2018,Provençals del Poblenou,999
-2019,Provençals del Poblenou,1069
-2020,Provençals del Poblenou,733
-2021,Provençals del Poblenou,957
-2022,Provençals del Poblenou,1282
-2023,Provençals del Poblenou,1293
-2024,Provençals del Poblenou,1234
-2015,Sant Andreu,1811
-2016,Sant Andreu,1751
-2017,Sant Andreu,1965
-2018,Sant Andreu,1927
-2019,Sant Andreu,2240
-2020,Sant Andreu,1423
-2021,Sant Andreu,1790
-2022,Sant Andreu,2397
-2023,Sant Andreu,2485
-2024,Sant Andreu,2377
-2015,Sant Antoni,2301
-2016,Sant Antoni,2149
-2017,Sant Antoni,2500
-2018,Sant Antoni,2643
-2019,Sant Antoni,2971
-2020,Sant Antoni,1889
-2021,Sant Antoni,2626
-2022,Sant Antoni,3210
-2023,Sant Antoni,3145
-2024,Sant Antoni,3186
-2015,Sant Genís dels Agudells,268
-2016,Sant Genís dels Agudells,335
-2017,Sant Genís dels Agudells,379
-2018,Sant Genís dels Agudells,458
-2019,Sant Genís dels Agudells,444
-2020,Sant Genís dels Agudells,275
-2021,Sant Genís dels Agudells,380
-2022,Sant Genís dels Agudells,475
-2023,Sant Genís dels Agudells,588
-2024,Sant Genís dels Agudells,585
-2015,Sant Gervasi - Galvany,2268
-2016,Sant Gervasi - Galvany,2269
-2017,Sant Gervasi - Galvany,2434
-2018,Sant Gervasi - Galvany,2343
-2019,Sant Gervasi - Galvany,2337
-2020,Sant Gervasi - Galvany,1679
-2021,Sant Gervasi - Galvany,2621
-2022,Sant Gervasi - Galvany,3240
-2023,Sant Gervasi - Galvany,3228
-2024,Sant Gervasi - Galvany,3108
-2015,Sant Gervasi - la Bonanova,1217
-2016,Sant Gervasi - la Bonanova,1123
-2017,Sant Gervasi - la Bonanova,1181
-2018,Sant Gervasi - la Bonanova,1323
-2019,Sant Gervasi - la Bonanova,1504
-2020,Sant Gervasi - la Bonanova,890
-2021,Sant Gervasi - la Bonanova,1305
-2022,Sant Gervasi - la Bonanova,1888
-2023,Sant Gervasi - la Bonanova,1773
-2024,Sant Gervasi - la Bonanova,1514
-2015,Sant Martí de Provençals,959
-2016,Sant Martí de Provençals,1037
-2017,Sant Martí de Provençals,1073
-2018,Sant Martí de Provençals,1084
-2019,Sant Martí de Provençals,1192
-2020,Sant Martí de Provençals,850
-2021,Sant Martí de Provençals,1084
-2022,Sant Martí de Provençals,1450
-2023,Sant Martí de Provençals,1494
-2024,Sant Martí de Provençals,1593
-2015,"Sant Pere, Santa Caterina i la Ribera",2552
-2016,"Sant Pere, Santa Caterina i la Ribera",2378
-2017,"Sant Pere, Santa Caterina i la Ribera",2765
-2018,"Sant Pere, Santa Caterina i la Ribera",2833
-2019,"Sant Pere, Santa Caterina i la Ribera",3000
-2020,"Sant Pere, Santa Caterina i la Ribera",2063
-2021,"Sant Pere, Santa Caterina i la Ribera",2601
-2022,"Sant Pere, Santa Caterina i la Ribera",2914
-2023,"Sant Pere, Santa Caterina i la Ribera",3001
-2024,"Sant Pere, Santa Caterina i la Ribera",2863
-2015,Sants,2509
-2016,Sants,2322
-2017,Sants,2839
-2018,Sants,3230
-2019,Sants,4249
-2020,Sants,2502
-2021,Sants,3097
-2022,Sants,4790
-2023,Sants,5592
-2024,Sants,3796
-2015,Sants - Badal,1476
-2016,Sants - Badal,1366
-2017,Sants - Badal,1476
-2018,Sants - Badal,1646
-2019,Sants - Badal,2009
-2020,Sants - Badal,1256
-2021,Sants - Badal,1528
-2022,Sants - Badal,2154
-2023,Sants - Badal,2128
-2024,Sants - Badal,2117
-2015,Sarrià,1187
-2016,Sarrià,1131
-2017,Sarrià,1208
-2018,Sarrià,1211
-2019,Sarrià,1263
-2020,Sarrià,829
-2021,Sarrià,1233
-2022,Sarrià,1541
-2023,Sarrià,1452
-2024,Sarrià,1287
-2015,Torre Baró,141
-2016,Torre Baró,125
-2017,Torre Baró,95
-2018,Torre Baró,106
-2019,Torre Baró,155
-2020,Torre Baró,108
-2021,Torre Baró,114
-2022,Torre Baró,155
-2023,Torre Baró,142
-2024,Torre Baró,150
-2015,Vallbona,73
-2016,Vallbona,65
-2017,Vallbona,69
-2018,Vallbona,63
-2019,Vallbona,82
-2020,Vallbona,48
-2021,Vallbona,79
-2022,Vallbona,86
-2023,Vallbona,66
-2024,Vallbona,83
-2015,Vallcarca i els Penitents,666
-2016,Vallcarca i els Penitents,691
-2017,Vallcarca i els Penitents,779
-2018,Vallcarca i els Penitents,726
-2019,Vallcarca i els Penitents,861
-2020,Vallcarca i els Penitents,614
-2021,Vallcarca i els Penitents,742
-2022,Vallcarca i els Penitents,1044
-2023,Vallcarca i els Penitents,1020
-2024,Vallcarca i els Penitents,961
-2015,"Vallvidrera, el Tibidabo i les Planes",237
-2016,"Vallvidrera, el Tibidabo i les Planes",152
-2017,"Vallvidrera, el Tibidabo i les Planes",187
-2018,"Vallvidrera, el Tibidabo i les Planes",142
-2019,"Vallvidrera, el Tibidabo i les Planes",173
-2020,"Vallvidrera, el Tibidabo i les Planes",134
-2021,"Vallvidrera, el Tibidabo i les Planes",182
-2022,"Vallvidrera, el Tibidabo i les Planes",210
-2023,"Vallvidrera, el Tibidabo i les Planes",253
-2024,"Vallvidrera, el Tibidabo i les Planes",257
-2015,Verdun,594
-2016,Verdun,576
-2017,Verdun,666
-2018,Verdun,719
-2019,Verdun,774
-2020,Verdun,535
-2021,Verdun,618
-2022,Verdun,882
-2023,Verdun,986
-2024,Verdun,878
-2015,Vilapicina i la Torre Llobeta,1005
-2016,Vilapicina i la Torre Llobeta,956
-2017,Vilapicina i la Torre Llobeta,1056
-2018,Vilapicina i la Torre Llobeta,1198
-2019,Vilapicina i la Torre Llobeta,1361
-2020,Vilapicina i la Torre Llobeta,829
-2021,Vilapicina i la Torre Llobeta,1074
-2022,Vilapicina i la Torre Llobeta,1500
-2023,Vilapicina i la Torre Llobeta,1492
-2024,Vilapicina i la Torre Llobeta,1444
-2015,el Baix Guinardó,1205
-2016,el Baix Guinardó,1060
-2017,el Baix Guinardó,1285
-2018,el Baix Guinardó,1268
-2019,el Baix Guinardó,1407
-2020,el Baix Guinardó,949
-2021,el Baix Guinardó,1272
-2022,el Baix Guinardó,1671
-2023,el Baix Guinardó,1721
-2024,el Baix Guinardó,1665
-2015,el Barri Gòtic,2202
-2016,el Barri Gòtic,2198
-2017,el Barri Gòtic,2687
-2018,el Barri Gòtic,3452
-2019,el Barri Gòtic,4725
-2020,el Barri Gòtic,2772
-2021,el Barri Gòtic,3334
-2022,el Barri Gòtic,5279
-2023,el Barri Gòtic,5715
-2024,el Barri Gòtic,4077
-2015,el Besòs i el Maresme,1576
-2016,el Besòs i el Maresme,1578
-2017,el Besòs i el Maresme,2018
-2018,el Besòs i el Maresme,2256
-2019,el Besòs i el Maresme,2748
-2020,el Besòs i el Maresme,1761
-2021,el Besòs i el Maresme,2454
-2022,el Besòs i el Maresme,3728
-2023,el Besòs i el Maresme,4531
-2024,el Besòs i el Maresme,2897
-2015,el Bon Pastor,579
-2016,el Bon Pastor,484
-2017,el Bon Pastor,658
-2018,el Bon Pastor,778
-2019,el Bon Pastor,1019
-2020,el Bon Pastor,732
-2021,el Bon Pastor,786
-2022,el Bon Pastor,1628
-2023,el Bon Pastor,2017
-2024,el Bon Pastor,1133
-2015,el Camp d'en Grassot i Gràcia Nova,1643
-2016,el Camp d'en Grassot i Gràcia Nova,1505
-2017,el Camp d'en Grassot i Gràcia Nova,1791
-2018,el Camp d'en Grassot i Gràcia Nova,1961
-2019,el Camp d'en Grassot i Gràcia Nova,2203
-2020,el Camp d'en Grassot i Gràcia Nova,1414
-2021,el Camp d'en Grassot i Gràcia Nova,1953
-2022,el Camp d'en Grassot i Gràcia Nova,2602
-2023,el Camp d'en Grassot i Gràcia Nova,2877
-2024,el Camp d'en Grassot i Gràcia Nova,2379
-2015,el Camp de l'Arpa del Clot,1946
-2016,el Camp de l'Arpa del Clot,1888
-2017,el Camp de l'Arpa del Clot,2201
-2018,el Camp de l'Arpa del Clot,2357
-2019,el Camp de l'Arpa del Clot,2572
-2020,el Camp de l'Arpa del Clot,1746
-2021,el Camp de l'Arpa del Clot,2198
-2022,el Camp de l'Arpa del Clot,2783
-2023,el Camp de l'Arpa del Clot,2829
-2024,el Camp de l'Arpa del Clot,2961
-2015,el Carmel,1165
-2016,el Carmel,1153
-2017,el Carmel,1414
-2018,el Carmel,1515
-2019,el Carmel,1779
-2020,el Carmel,1230
-2021,el Carmel,1348
-2022,el Carmel,1969
-2023,el Carmel,2085
-2024,el Carmel,2083
-2015,el Clot,1214
-2016,el Clot,1159
-2017,el Clot,1302
-2018,el Clot,1346
-2019,el Clot,1452
-2020,el Clot,1037
-2021,el Clot,1290
-2022,el Clot,1599
-2023,el Clot,1558
-2024,el Clot,1610
-2015,el Coll,372
-2016,el Coll,332
-2017,el Coll,372
-2018,el Coll,363
-2019,el Coll,457
-2020,el Coll,331
-2021,el Coll,395
-2022,el Coll,516
-2023,el Coll,555
-2024,el Coll,521
-2015,el Congrés i els Indians,567
-2016,el Congrés i els Indians,550
-2017,el Congrés i els Indians,603
-2018,el Congrés i els Indians,758
-2019,el Congrés i els Indians,764
-2020,el Congrés i els Indians,459
-2021,el Congrés i els Indians,536
-2022,el Congrés i els Indians,846
-2023,el Congrés i els Indians,897
-2024,el Congrés i els Indians,823
-2015,el Fort Pienc,2004
-2016,el Fort Pienc,1996
-2017,el Fort Pienc,2237
-2018,el Fort Pienc,2423
-2019,el Fort Pienc,3094
-2020,el Fort Pienc,1876
-2021,el Fort Pienc,2740
-2022,el Fort Pienc,3911
-2023,el Fort Pienc,4454
-2024,el Fort Pienc,3533
-2015,el Guinardó,1663
-2016,el Guinardó,1626
-2017,el Guinardó,1837
-2018,el Guinardó,1803
-2019,el Guinardó,2021
-2020,el Guinardó,1257
-2021,el Guinardó,1729
-2022,el Guinardó,2402
-2023,el Guinardó,2321
-2024,el Guinardó,2442
-2015,el Parc i la Llacuna del Poblenou,891
-2016,el Parc i la Llacuna del Poblenou,856
-2017,el Parc i la Llacuna del Poblenou,960
-2018,el Parc i la Llacuna del Poblenou,968
-2019,el Parc i la Llacuna del Poblenou,1034
-2020,el Parc i la Llacuna del Poblenou,697
-2021,el Parc i la Llacuna del Poblenou,1147
-2022,el Parc i la Llacuna del Poblenou,1338
-2023,el Parc i la Llacuna del Poblenou,1446
-2024,el Parc i la Llacuna del Poblenou,1395
-2015,el Poble-sec,2894
-2016,el Poble-sec,2731
-2017,el Poble-sec,3088
-2018,el Poble-sec,3330
-2019,el Poble-sec,3547
-2020,el Poble-sec,2300
-2021,el Poble-sec,2840
-2022,el Poble-sec,3539
-2023,el Poble-sec,3564
-2024,el Poble-sec,4204
-2015,el Poblenou,1604
-2016,el Poblenou,1622
-2017,el Poblenou,1765
-2018,el Poblenou,1668
-2019,el Poblenou,1956
-2020,el Poblenou,1373
-2021,el Poblenou,1920
-2022,el Poblenou,2272
-2023,el Poblenou,2330
-2024,el Poblenou,2136
-2015,el Putxet i el Farró,1459
-2016,el Putxet i el Farró,1271
-2017,el Putxet i el Farró,1515
-2018,el Putxet i el Farró,1477
-2019,el Putxet i el Farró,1736
-2020,el Putxet i el Farró,1067
-2021,el Putxet i el Farró,1584
-2022,el Putxet i el Farró,1994
-2023,el Putxet i el Farró,1896
-2024,el Putxet i el Farró,1747
-2015,el Raval,5331
-2016,el Raval,4972
-2017,el Raval,5389
-2018,el Raval,5693
-2019,el Raval,5962
-2020,el Raval,3995
-2021,el Raval,4776
-2022,el Raval,5863
-2023,el Raval,6441
-2024,el Raval,7838
-2015,el Turó de la Peira,760
-2016,el Turó de la Peira,716
-2017,el Turó de la Peira,878
-2018,el Turó de la Peira,858
-2019,el Turó de la Peira,1105
-2020,el Turó de la Peira,627
-2021,el Turó de la Peira,797
-2022,el Turó de la Peira,1207
-2023,el Turó de la Peira,1242
-2024,el Turó de la Peira,1245
-2015,l'Antiga Esquerra de l'Eixample,2938
-2016,l'Antiga Esquerra de l'Eixample,2911
-2017,l'Antiga Esquerra de l'Eixample,3465
-2018,l'Antiga Esquerra de l'Eixample,3616
-2019,l'Antiga Esquerra de l'Eixample,3980
-2020,l'Antiga Esquerra de l'Eixample,2602
-2021,l'Antiga Esquerra de l'Eixample,3926
-2022,l'Antiga Esquerra de l'Eixample,4537
-2023,l'Antiga Esquerra de l'Eixample,4349
-2024,l'Antiga Esquerra de l'Eixample,4076
-2015,la Barceloneta,1554
-2016,la Barceloneta,1548
-2017,la Barceloneta,1759
-2018,la Barceloneta,1681
-2019,la Barceloneta,1938
-2020,la Barceloneta,1313
-2021,la Barceloneta,1551
-2022,la Barceloneta,1878
-2023,la Barceloneta,1873
-2024,la Barceloneta,1881
-2015,la Bordeta,939
-2016,la Bordeta,887
-2017,la Bordeta,945
-2018,la Bordeta,1130
-2019,la Bordeta,1080
-2020,la Bordeta,762
-2021,la Bordeta,978
-2022,la Bordeta,1451
-2023,la Bordeta,1618
-2024,la Bordeta,1899
-2015,la Clota,28
-2016,la Clota,23
-2017,la Clota,39
-2018,la Clota,34
-2019,la Clota,34
-2020,la Clota,22
-2021,la Clota,22
-2022,la Clota,32
-2023,la Clota,45
-2024,la Clota,92
-2015,la Dreta de l'Eixample,2970
-2016,la Dreta de l'Eixample,2943
-2017,la Dreta de l'Eixample,3198
-2018,la Dreta de l'Eixample,3272
-2019,la Dreta de l'Eixample,3763
-2020,la Dreta de l'Eixample,2879
-2021,la Dreta de l'Eixample,3927
-2022,la Dreta de l'Eixample,4098
-2023,la Dreta de l'Eixample,4244
-2024,la Dreta de l'Eixample,4179
-2015,la Font d'en Fargues,230
-2016,la Font d'en Fargues,202
-2017,la Font d'en Fargues,283
-2018,la Font d'en Fargues,291
-2019,la Font d'en Fargues,319
-2020,la Font d'en Fargues,184
-2021,la Font d'en Fargues,302
-2022,la Font d'en Fargues,355
-2023,la Font d'en Fargues,353
-2024,la Font d'en Fargues,380
-2015,la Font de la Guatlla,762
-2016,la Font de la Guatlla,600
-2017,la Font de la Guatlla,646
-2018,la Font de la Guatlla,699
-2019,la Font de la Guatlla,779
-2020,la Font de la Guatlla,476
-2021,la Font de la Guatlla,816
-2022,la Font de la Guatlla,931
-2023,la Font de la Guatlla,963
-2024,la Font de la Guatlla,990
-2015,la Guineueta,435
-2016,la Guineueta,464
-2017,la Guineueta,494
-2018,la Guineueta,479
-2019,la Guineueta,539
-2020,la Guineueta,334
-2021,la Guineueta,394
-2022,la Guineueta,685
-2023,la Guineueta,598
-2024,la Guineueta,680
-2015,la Marina de Port,1365
-2016,la Marina de Port,1301
-2017,la Marina de Port,1499
-2018,la Marina de Port,1700
-2019,la Marina de Port,1761
-2020,la Marina de Port,1040
-2021,la Marina de Port,1351
-2022,la Marina de Port,1871
-2023,la Marina de Port,1971
-2024,la Marina de Port,2222
-2015,la Marina del Prat Vermell,61
-2016,la Marina del Prat Vermell,35
-2017,la Marina del Prat Vermell,32
-2018,la Marina del Prat Vermell,53
-2019,la Marina del Prat Vermell,59
-2020,la Marina del Prat Vermell,32
-2021,la Marina del Prat Vermell,52
-2022,la Marina del Prat Vermell,130
-2023,la Marina del Prat Vermell,229
-2024,la Marina del Prat Vermell,249
-2015,la Maternitat i Sant Ramon,1340
-2016,la Maternitat i Sant Ramon,1210
-2017,la Maternitat i Sant Ramon,1335
-2018,la Maternitat i Sant Ramon,1383
-2019,la Maternitat i Sant Ramon,1586
-2020,la Maternitat i Sant Ramon,1036
-2021,la Maternitat i Sant Ramon,1547
-2022,la Maternitat i Sant Ramon,2059
-2023,la Maternitat i Sant Ramon,1803
-2024,la Maternitat i Sant Ramon,1718
-2015,la Nova Esquerra de l'Eixample,3546
-2016,la Nova Esquerra de l'Eixample,3486
-2017,la Nova Esquerra de l'Eixample,4064
-2018,la Nova Esquerra de l'Eixample,3912
-2019,la Nova Esquerra de l'Eixample,4352
-2020,la Nova Esquerra de l'Eixample,2878
-2021,la Nova Esquerra de l'Eixample,4049
-2022,la Nova Esquerra de l'Eixample,4812
-2023,la Nova Esquerra de l'Eixample,4647
-2024,la Nova Esquerra de l'Eixample,4696
-2015,la Prosperitat,1061
-2016,la Prosperitat,1099
-2017,la Prosperitat,1209
-2018,la Prosperitat,1270
-2019,la Prosperitat,1386
-2020,la Prosperitat,865
-2021,la Prosperitat,987
-2022,la Prosperitat,1502
-2023,la Prosperitat,1604
-2024,la Prosperitat,1681
-2015,la Sagrada Família,3266
-2016,la Sagrada Família,3157
-2017,la Sagrada Família,3594
-2018,la Sagrada Família,3810
-2019,la Sagrada Família,4106
-2020,la Sagrada Família,2806
-2021,la Sagrada Família,3856
-2022,la Sagrada Família,4805
-2023,la Sagrada Família,4921
-2024,la Sagrada Família,4603
-2015,la Sagrera,1176
-2016,la Sagrera,1181
-2017,la Sagrera,1354
-2018,la Sagrera,1367
-2019,la Sagrera,1475
-2020,la Sagrera,1041
-2021,la Sagrera,1354
-2022,la Sagrera,1843
-2023,la Sagrera,1880
-2024,la Sagrera,1852
-2015,la Salut,554
-2016,la Salut,609
-2017,la Salut,732
-2018,la Salut,681
-2019,la Salut,676
-2020,la Salut,520
-2021,la Salut,608
-2022,la Salut,886
-2023,la Salut,827
-2024,la Salut,942
-2015,la Teixonera,420
-2016,la Teixonera,536
-2017,la Teixonera,512
-2018,la Teixonera,546
-2019,la Teixonera,708
-2020,la Teixonera,484
-2021,la Teixonera,574
-2022,la Teixonera,757
-2023,la Teixonera,832
-2024,la Teixonera,820
-2015,la Trinitat Nova,380
-2016,la Trinitat Nova,345
-2017,la Trinitat Nova,458
-2018,la Trinitat Nova,545
-2019,la Trinitat Nova,496
-2020,la Trinitat Nova,326
-2021,la Trinitat Nova,357
-2022,la Trinitat Nova,574
-2023,la Trinitat Nova,525
-2024,la Trinitat Nova,597
-2015,la Trinitat Vella,694
-2016,la Trinitat Vella,545
-2017,la Trinitat Vella,675
-2018,la Trinitat Vella,726
-2019,la Trinitat Vella,718
-2020,la Trinitat Vella,480
-2021,la Trinitat Vella,549
-2022,la Trinitat Vella,719
-2023,la Trinitat Vella,934
-2024,la Trinitat Vella,900
-2015,la Vall d'Hebron,184
-2016,la Vall d'Hebron,211
-2017,la Vall d'Hebron,187
-2018,la Vall d'Hebron,210
-2019,la Vall d'Hebron,229
-2020,la Vall d'Hebron,169
-2021,la Vall d'Hebron,182
-2022,la Vall d'Hebron,236
-2023,la Vall d'Hebron,223
-2024,la Vall d'Hebron,249
-2015,la Verneda i la Pau,1093
-2016,la Verneda i la Pau,1007
-2017,la Verneda i la Pau,1240
-2018,la Verneda i la Pau,1149
-2019,la Verneda i la Pau,1246
-2020,la Verneda i la Pau,841
-2021,la Verneda i la Pau,1239
-2022,la Verneda i la Pau,1828
-2023,la Verneda i la Pau,2101
-2024,la Verneda i la Pau,2194
-2015,la Vila Olímpica del Poblenou,484
-2016,la Vila Olímpica del Poblenou,391
-2017,la Vila Olímpica del Poblenou,410
-2018,la Vila Olímpica del Poblenou,425
-2019,la Vila Olímpica del Poblenou,440
-2020,la Vila Olímpica del Poblenou,335
-2021,la Vila Olímpica del Poblenou,509
-2022,la Vila Olímpica del Poblenou,507
-2023,la Vila Olímpica del Poblenou,503
-2024,la Vila Olímpica del Poblenou,431
-2015,la Vila de Gràcia,3502
-2016,la Vila de Gràcia,3055
-2017,la Vila de Gràcia,3587
-2018,la Vila de Gràcia,3480
-2019,la Vila de Gràcia,3934
-2020,la Vila de Gràcia,2585
-2021,la Vila de Gràcia,3732
-2022,la Vila de Gràcia,4380
-2023,la Vila de Gràcia,4364
-2024,la Vila de Gràcia,4226
-2015,les Corts,2121
-2016,les Corts,2047
-2017,les Corts,2276
-2018,les Corts,2409
-2019,les Corts,2597
-2020,les Corts,1591
-2021,les Corts,2294
-2022,les Corts,2935
-2023,les Corts,3079
-2024,les Corts,2816
-2015,les Roquetes,842
-2016,les Roquetes,852
-2017,les Roquetes,917
-2018,les Roquetes,1010
-2019,les Roquetes,1060
-2020,les Roquetes,665
-2021,les Roquetes,779
-2022,les Roquetes,1318
-2023,les Roquetes,1294
-2024,les Roquetes,1360
-2015,les Tres Torres,709
-2016,les Tres Torres,612
-2017,les Tres Torres,702
-2018,les Tres Torres,728
-2019,les Tres Torres,687
-2020,les Tres Torres,495
-2021,les Tres Torres,661
-2022,les Tres Torres,884
-2023,les Tres Torres,739
-2024,les Tres Torres,799
+2015,Baró de Viver,2239
+2016,Baró de Viver,2257
+2017,Baró de Viver,2257
+2018,Baró de Viver,2222
+2019,Baró de Viver,2252
+2020,Baró de Viver,2259
+2021,Baró de Viver,2250
+2022,Baró de Viver,2233
+2023,Baró de Viver,2210
+2024,Baró de Viver,2207
+2025,Baró de Viver,2208
+2026,Baró de Viver,2202
+2015,Can Baró,7956
+2016,Can Baró,8105
+2017,Can Baró,8099
+2018,Can Baró,8142
+2019,Can Baró,8166
+2020,Can Baró,8150
+2021,Can Baró,8129
+2022,Can Baró,8125
+2023,Can Baró,8062
+2024,Can Baró,8147
+2025,Can Baró,8180
+2026,Can Baró,8136
+2015,Can Peguera,2129
+2016,Can Peguera,2109
+2017,Can Peguera,2107
+2018,Can Peguera,2075
+2019,Can Peguera,2056
+2020,Can Peguera,2029
+2021,Can Peguera,1981
+2022,Can Peguera,1978
+2023,Can Peguera,1984
+2024,Can Peguera,1978
+2025,Can Peguera,1951
+2026,Can Peguera,1921
+2015,Canyelles,6700
+2016,Canyelles,6649
+2017,Canyelles,6584
+2018,Canyelles,6586
+2019,Canyelles,6506
+2020,Canyelles,6448
+2021,Canyelles,6405
+2022,Canyelles,6346
+2023,Canyelles,6293
+2024,Canyelles,6241
+2025,Canyelles,6241
+2026,Canyelles,6307
+2015,Ciutat Meridiana,7458
+2016,Ciutat Meridiana,7388
+2017,Ciutat Meridiana,7488
+2018,Ciutat Meridiana,7489
+2019,Ciutat Meridiana,7509
+2020,Ciutat Meridiana,7543
+2021,Ciutat Meridiana,7530
+2022,Ciutat Meridiana,7507
+2023,Ciutat Meridiana,7573
+2024,Ciutat Meridiana,7729
+2025,Ciutat Meridiana,7912
+2026,Ciutat Meridiana,8066
+2015,Diagonal Mar i el Front Marítim del Poblenou,12153
+2016,Diagonal Mar i el Front Marítim del Poblenou,12139
+2017,Diagonal Mar i el Front Marítim del Poblenou,12198
+2018,Diagonal Mar i el Front Marítim del Poblenou,12077
+2019,Diagonal Mar i el Front Marítim del Poblenou,12058
+2020,Diagonal Mar i el Front Marítim del Poblenou,11894
+2021,Diagonal Mar i el Front Marítim del Poblenou,11885
+2022,Diagonal Mar i el Front Marítim del Poblenou,11805
+2023,Diagonal Mar i el Front Marítim del Poblenou,11598
+2024,Diagonal Mar i el Front Marítim del Poblenou,11539
+2025,Diagonal Mar i el Front Marítim del Poblenou,11593
+2026,Diagonal Mar i el Front Marítim del Poblenou,11579
+2015,Horta,24266
+2016,Horta,24301
+2017,Horta,24296
+2018,Horta,24260
+2019,Horta,24217
+2020,Horta,24317
+2021,Horta,23978
+2022,Horta,23973
+2023,Horta,24161
+2024,Horta,24370
+2025,Horta,24658
+2026,Horta,24789
+2015,Hostafrancs,13306
+2016,Hostafrancs,13395
+2017,Hostafrancs,13301
+2018,Hostafrancs,13192
+2019,Hostafrancs,13183
+2020,Hostafrancs,13129
+2021,Hostafrancs,12974
+2022,Hostafrancs,12842
+2023,Hostafrancs,12823
+2024,Hostafrancs,12839
+2025,Hostafrancs,12875
+2026,Hostafrancs,12855
+2015,Montbau,4589
+2016,Montbau,4614
+2017,Montbau,4605
+2018,Montbau,4560
+2019,Montbau,4555
+2020,Montbau,4525
+2021,Montbau,4450
+2022,Montbau,4368
+2023,Montbau,4387
+2024,Montbau,4409
+2025,Montbau,4382
+2026,Montbau,4412
+2015,Navas,19514
+2016,Navas,19594
+2017,Navas,19519
+2018,Navas,19441
+2019,Navas,19421
+2020,Navas,19406
+2021,Navas,19200
+2022,Navas,19107
+2023,Navas,19066
+2024,Navas,19200
+2025,Navas,19356
+2026,Navas,19146
+2015,Pedralbes,10879
+2016,Pedralbes,10944
+2017,Pedralbes,10999
+2018,Pedralbes,10873
+2019,Pedralbes,10806
+2020,Pedralbes,10708
+2021,Pedralbes,10569
+2022,Pedralbes,10574
+2023,Pedralbes,10698
+2024,Pedralbes,10865
+2025,Pedralbes,10993
+2026,Pedralbes,10918
+2015,Porta,21291
+2016,Porta,21515
+2017,Porta,21590
+2018,Porta,21663
+2019,Porta,21650
+2020,Porta,21592
+2021,Porta,21334
+2022,Porta,21263
+2023,Porta,21596
+2024,Porta,22076
+2025,Porta,22158
+2026,Porta,22300
+2015,Provençals del Poblenou,18270
+2016,Provençals del Poblenou,18372
+2017,Provençals del Poblenou,18396
+2018,Provençals del Poblenou,18419
+2019,Provençals del Poblenou,18668
+2020,Provençals del Poblenou,18680
+2021,Provençals del Poblenou,18514
+2022,Provençals del Poblenou,18520
+2023,Provençals del Poblenou,18345
+2024,Provençals del Poblenou,18375
+2025,Provençals del Poblenou,18558
+2026,Provençals del Poblenou,18582
+2015,Sant Andreu,53192
+2016,Sant Andreu,53443
+2017,Sant Andreu,53600
+2018,Sant Andreu,53941
+2019,Sant Andreu,54002
+2020,Sant Andreu,53955
+2021,Sant Andreu,53546
+2022,Sant Andreu,53115
+2023,Sant Andreu,52931
+2024,Sant Andreu,53052
+2025,Sant Andreu,53090
+2026,Sant Andreu,53392
+2015,Sant Antoni,33096
+2016,Sant Antoni,33160
+2017,Sant Antoni,33074
+2018,Sant Antoni,32781
+2019,Sant Antoni,32745
+2020,Sant Antoni,32620
+2021,Sant Antoni,32370
+2022,Sant Antoni,32135
+2023,Sant Antoni,31844
+2024,Sant Antoni,31910
+2025,Sant Antoni,32129
+2026,Sant Antoni,31949
+2015,Sant Genís dels Agudells,6121
+2016,Sant Genís dels Agudells,6076
+2017,Sant Genís dels Agudells,6093
+2018,Sant Genís dels Agudells,6158
+2019,Sant Genís dels Agudells,6212
+2020,Sant Genís dels Agudells,6214
+2021,Sant Genís dels Agudells,6174
+2022,Sant Genís dels Agudells,6111
+2023,Sant Genís dels Agudells,6115
+2024,Sant Genís dels Agudells,6272
+2025,Sant Genís dels Agudells,6311
+2026,Sant Genís dels Agudells,6316
+2015,Sant Gervasi - Galvany,44096
+2016,Sant Gervasi - Galvany,44479
+2017,Sant Gervasi - Galvany,44822
+2018,Sant Gervasi - Galvany,44751
+2019,Sant Gervasi - Galvany,44734
+2020,Sant Gervasi - Galvany,44510
+2021,Sant Gervasi - Galvany,43798
+2022,Sant Gervasi - Galvany,43677
+2023,Sant Gervasi - Galvany,43523
+2024,Sant Gervasi - Galvany,43570
+2025,Sant Gervasi - Galvany,44144
+2026,Sant Gervasi - Galvany,43812
+2015,Sant Gervasi - la Bonanova,23868
+2016,Sant Gervasi - la Bonanova,24145
+2017,Sant Gervasi - la Bonanova,24125
+2018,Sant Gervasi - la Bonanova,24136
+2019,Sant Gervasi - la Bonanova,24148
+2020,Sant Gervasi - la Bonanova,24056
+2021,Sant Gervasi - la Bonanova,23777
+2022,Sant Gervasi - la Bonanova,23611
+2023,Sant Gervasi - la Bonanova,23590
+2024,Sant Gervasi - la Bonanova,23772
+2025,Sant Gervasi - la Bonanova,23866
+2026,Sant Gervasi - la Bonanova,23837
+2015,Sant Martí de Provençals,23652
+2016,Sant Martí de Provençals,23658
+2017,Sant Martí de Provençals,23528
+2018,Sant Martí de Provençals,23347
+2019,Sant Martí de Provençals,23183
+2020,Sant Martí de Provençals,22960
+2021,Sant Martí de Provençals,22854
+2022,Sant Martí de Provençals,22599
+2023,Sant Martí de Provençals,22499
+2024,Sant Martí de Provençals,22505
+2025,Sant Martí de Provençals,22589
+2026,Sant Martí de Provençals,22511
+2015,"Sant Pere, Santa Caterina i la Ribera",17867
+2016,"Sant Pere, Santa Caterina i la Ribera",17830
+2017,"Sant Pere, Santa Caterina i la Ribera",17973
+2018,"Sant Pere, Santa Caterina i la Ribera",17589
+2019,"Sant Pere, Santa Caterina i la Ribera",17877
+2020,"Sant Pere, Santa Caterina i la Ribera",17706
+2021,"Sant Pere, Santa Caterina i la Ribera",17513
+2022,"Sant Pere, Santa Caterina i la Ribera",17433
+2023,"Sant Pere, Santa Caterina i la Ribera",16909
+2024,"Sant Pere, Santa Caterina i la Ribera",17091
+2025,"Sant Pere, Santa Caterina i la Ribera",17188
+2026,"Sant Pere, Santa Caterina i la Ribera",16809
+2015,Sants,35693
+2016,Sants,35769
+2017,Sants,35950
+2018,Sants,35762
+2019,Sants,35701
+2020,Sants,35621
+2021,Sants,35323
+2022,Sants,35124
+2023,Sants,35261
+2024,Sants,35801
+2025,Sants,36115
+2026,Sants,35847
+2015,Sants - Badal,20713
+2016,Sants - Badal,20630
+2017,Sants - Badal,20558
+2018,Sants - Badal,20477
+2019,Sants - Badal,20576
+2020,Sants - Badal,20583
+2021,Sants - Badal,20508
+2022,Sants - Badal,20104
+2023,Sants - Badal,19956
+2024,Sants - Badal,20173
+2025,Sants - Badal,20274
+2026,Sants - Badal,20203
+2015,Sarrià,23502
+2016,Sarrià,23609
+2017,Sarrià,23750
+2018,Sarrià,23613
+2019,Sarrià,23506
+2020,Sarrià,23564
+2021,Sarrià,23042
+2022,Sarrià,22985
+2023,Sarrià,22921
+2024,Sarrià,22945
+2025,Sarrià,23050
+2026,Sarrià,22828
+2015,Torre Baró,2329
+2016,Torre Baró,2376
+2017,Torre Baró,2389
+2018,Torre Baró,2397
+2019,Torre Baró,2411
+2020,Torre Baró,2380
+2021,Torre Baró,2357
+2022,Torre Baró,2364
+2023,Torre Baró,2393
+2024,Torre Baró,2487
+2025,Torre Baró,2593
+2026,Torre Baró,2624
+2015,Vallbona,1191
+2016,Vallbona,1211
+2017,Vallbona,1222
+2018,Vallbona,1223
+2019,Vallbona,1212
+2020,Vallbona,1210
+2021,Vallbona,1180
+2022,Vallbona,1204
+2023,Vallbona,1185
+2024,Vallbona,1201
+2025,Vallbona,1197
+2026,Vallbona,1210
+2015,Vallcarca i els Penitents,14344
+2016,Vallcarca i els Penitents,14440
+2017,Vallcarca i els Penitents,14527
+2018,Vallcarca i els Penitents,14590
+2019,Vallcarca i els Penitents,14635
+2020,Vallcarca i els Penitents,14738
+2021,Vallcarca i els Penitents,14643
+2022,Vallcarca i els Penitents,14470
+2023,Vallcarca i els Penitents,14471
+2024,Vallcarca i els Penitents,14542
+2025,Vallcarca i els Penitents,14624
+2026,Vallcarca i els Penitents,14564
+2015,"Vallvidrera, el Tibidabo i les Planes",4393
+2016,"Vallvidrera, el Tibidabo i les Planes",4429
+2017,"Vallvidrera, el Tibidabo i les Planes",4444
+2018,"Vallvidrera, el Tibidabo i les Planes",4477
+2019,"Vallvidrera, el Tibidabo i les Planes",4475
+2020,"Vallvidrera, el Tibidabo i les Planes",4450
+2021,"Vallvidrera, el Tibidabo i les Planes",4517
+2022,"Vallvidrera, el Tibidabo i les Planes",4566
+2023,"Vallvidrera, el Tibidabo i les Planes",4554
+2024,"Vallvidrera, el Tibidabo i les Planes",4590
+2025,"Vallvidrera, el Tibidabo i les Planes",4618
+2026,"Vallvidrera, el Tibidabo i les Planes",4524
+2015,Verdun,10270
+2016,Verdun,10233
+2017,Verdun,10216
+2018,Verdun,10171
+2019,Verdun,10026
+2020,Verdun,10057
+2021,Verdun,10004
+2022,Verdun,9910
+2023,Verdun,9925
+2024,Verdun,10168
+2025,Verdun,10371
+2026,Verdun,10405
+2015,Vilapicina i la Torre Llobeta,22693
+2016,Vilapicina i la Torre Llobeta,22708
+2017,Vilapicina i la Torre Llobeta,22656
+2018,Vilapicina i la Torre Llobeta,22584
+2019,Vilapicina i la Torre Llobeta,22463
+2020,Vilapicina i la Torre Llobeta,22445
+2021,Vilapicina i la Torre Llobeta,22220
+2022,Vilapicina i la Torre Llobeta,22203
+2023,Vilapicina i la Torre Llobeta,22011
+2024,Vilapicina i la Torre Llobeta,22133
+2025,Vilapicina i la Torre Llobeta,22248
+2026,Vilapicina i la Torre Llobeta,22215
+2015,el Baix Guinardó,23115
+2016,el Baix Guinardó,23164
+2017,el Baix Guinardó,23221
+2018,el Baix Guinardó,23169
+2019,el Baix Guinardó,23203
+2020,el Baix Guinardó,23196
+2021,el Baix Guinardó,22756
+2022,el Baix Guinardó,22520
+2023,el Baix Guinardó,22385
+2024,el Baix Guinardó,22596
+2025,el Baix Guinardó,22654
+2026,el Baix Guinardó,22496
+2015,el Barri Gòtic,12141
+2016,el Barri Gòtic,12171
+2017,el Barri Gòtic,12136
+2018,el Barri Gòtic,11880
+2019,el Barri Gòtic,12211
+2020,el Barri Gòtic,12151
+2021,el Barri Gòtic,12211
+2022,el Barri Gòtic,12267
+2023,el Barri Gòtic,12234
+2024,el Barri Gòtic,12604
+2025,el Barri Gòtic,12977
+2026,el Barri Gòtic,12654
+2015,el Besòs i el Maresme,17669
+2016,el Besòs i el Maresme,17565
+2017,el Besòs i el Maresme,17458
+2018,el Besòs i el Maresme,17500
+2019,el Besòs i el Maresme,17524
+2020,el Besòs i el Maresme,17371
+2021,el Besòs i el Maresme,17476
+2022,el Besòs i el Maresme,17659
+2023,el Besòs i el Maresme,17857
+2024,el Besòs i el Maresme,18399
+2025,el Besòs i el Maresme,18664
+2026,el Besòs i el Maresme,18774
+2015,el Bon Pastor,11089
+2016,el Bon Pastor,11113
+2017,el Bon Pastor,11047
+2018,el Bon Pastor,11012
+2019,el Bon Pastor,11000
+2020,el Bon Pastor,10975
+2021,el Bon Pastor,10887
+2022,el Bon Pastor,10809
+2023,el Bon Pastor,10810
+2024,el Bon Pastor,11097
+2025,el Bon Pastor,11214
+2026,el Bon Pastor,11263
+2015,el Camp d'en Grassot i Gràcia Nova,31426
+2016,el Camp d'en Grassot i Gràcia Nova,31682
+2017,el Camp d'en Grassot i Gràcia Nova,31602
+2018,el Camp d'en Grassot i Gràcia Nova,31591
+2019,el Camp d'en Grassot i Gràcia Nova,31692
+2020,el Camp d'en Grassot i Gràcia Nova,31642
+2021,el Camp d'en Grassot i Gràcia Nova,31381
+2022,el Camp d'en Grassot i Gràcia Nova,30993
+2023,el Camp d'en Grassot i Gràcia Nova,30726
+2024,el Camp d'en Grassot i Gràcia Nova,31011
+2025,el Camp d'en Grassot i Gràcia Nova,31198
+2026,el Camp d'en Grassot i Gràcia Nova,31119
+2015,el Camp de l'Arpa del Clot,33790
+2016,el Camp de l'Arpa del Clot,33761
+2017,el Camp de l'Arpa del Clot,33568
+2018,el Camp de l'Arpa del Clot,33476
+2019,el Camp de l'Arpa del Clot,33630
+2020,el Camp de l'Arpa del Clot,33391
+2021,el Camp de l'Arpa del Clot,33004
+2022,el Camp de l'Arpa del Clot,32745
+2023,el Camp de l'Arpa del Clot,32419
+2024,el Camp de l'Arpa del Clot,32643
+2025,el Camp de l'Arpa del Clot,32977
+2026,el Camp de l'Arpa del Clot,32856
+2015,el Carmel,28038
+2016,el Carmel,27913
+2017,el Carmel,27806
+2018,el Carmel,27688
+2019,el Carmel,27524
+2020,el Carmel,27347
+2021,el Carmel,27194
+2022,el Carmel,26936
+2023,el Carmel,26797
+2024,el Carmel,26917
+2025,el Carmel,27068
+2026,el Carmel,27200
+2015,el Clot,24195
+2016,el Clot,24165
+2017,el Clot,24150
+2018,el Clot,24036
+2019,el Clot,23999
+2020,el Clot,23742
+2021,el Clot,23497
+2022,el Clot,23217
+2023,el Clot,23168
+2024,el Clot,23205
+2025,el Clot,23252
+2026,el Clot,23145
+2015,el Coll,6657
+2016,el Coll,6699
+2017,el Coll,6701
+2018,el Coll,6689
+2019,el Coll,6696
+2020,el Coll,6633
+2021,el Coll,6647
+2022,el Coll,6605
+2023,el Coll,6598
+2024,el Coll,6646
+2025,el Coll,6720
+2026,el Coll,6695
+2015,el Congrés i els Indians,12505
+2016,el Congrés i els Indians,12527
+2017,el Congrés i els Indians,12546
+2018,el Congrés i els Indians,12553
+2019,el Congrés i els Indians,12677
+2020,el Congrés i els Indians,12714
+2021,el Congrés i els Indians,12543
+2022,el Congrés i els Indians,12544
+2023,el Congrés i els Indians,12602
+2024,el Congrés i els Indians,12734
+2025,el Congrés i els Indians,12934
+2026,el Congrés i els Indians,12945
+2015,el Fort Pienc,27624
+2016,el Fort Pienc,27723
+2017,el Fort Pienc,27644
+2018,el Fort Pienc,27420
+2019,el Fort Pienc,27497
+2020,el Fort Pienc,27464
+2021,el Fort Pienc,27233
+2022,el Fort Pienc,27253
+2023,el Fort Pienc,26984
+2024,el Fort Pienc,27325
+2025,el Fort Pienc,27648
+2026,el Fort Pienc,27733
+2015,el Guinardó,32159
+2016,el Guinardó,32486
+2017,el Guinardó,32613
+2018,el Guinardó,32733
+2019,el Guinardó,32704
+2020,el Guinardó,32716
+2021,el Guinardó,32387
+2022,el Guinardó,32259
+2023,el Guinardó,32246
+2024,el Guinardó,32361
+2025,el Guinardó,32816
+2026,el Guinardó,32929
+2015,el Parc i la Llacuna del Poblenou,12914
+2016,el Parc i la Llacuna del Poblenou,12998
+2017,el Parc i la Llacuna del Poblenou,13172
+2018,el Parc i la Llacuna del Poblenou,13325
+2019,el Parc i la Llacuna del Poblenou,13551
+2020,el Parc i la Llacuna del Poblenou,13698
+2021,el Parc i la Llacuna del Poblenou,13664
+2022,el Parc i la Llacuna del Poblenou,13708
+2023,el Parc i la Llacuna del Poblenou,13922
+2024,el Parc i la Llacuna del Poblenou,14189
+2025,el Parc i la Llacuna del Poblenou,14396
+2026,el Parc i la Llacuna del Poblenou,14369
+2015,el Poble-sec,31380
+2016,el Poble-sec,31383
+2017,el Poble-sec,31308
+2018,el Poble-sec,30882
+2019,el Poble-sec,31009
+2020,el Poble-sec,30663
+2021,el Poble-sec,30601
+2022,el Poble-sec,30263
+2023,el Poble-sec,29908
+2024,el Poble-sec,29929
+2025,el Poble-sec,30343
+2026,el Poble-sec,30180
+2015,el Poblenou,30325
+2016,el Poblenou,30562
+2017,el Poblenou,30714
+2018,el Poblenou,30764
+2019,el Poblenou,30676
+2020,el Poblenou,30743
+2021,el Poblenou,30705
+2022,el Poblenou,30433
+2023,el Poblenou,30148
+2024,el Poblenou,30175
+2025,el Poblenou,30268
+2026,el Poblenou,30119
+2015,el Putxet i el Farró,27080
+2016,el Putxet i el Farró,27358
+2017,el Putxet i el Farró,27442
+2018,el Putxet i el Farró,27441
+2019,el Putxet i el Farró,27461
+2020,el Putxet i el Farró,27708
+2021,el Putxet i el Farró,27358
+2022,el Putxet i el Farró,27175
+2023,el Putxet i el Farró,26992
+2024,el Putxet i el Farró,27040
+2025,el Putxet i el Farró,27320
+2026,el Putxet i el Farró,27258
+2015,el Raval,28567
+2016,el Raval,28536
+2017,el Raval,28713
+2018,el Raval,28514
+2019,el Raval,28519
+2020,el Raval,28092
+2021,el Raval,28251
+2022,el Raval,27767
+2023,el Raval,27424
+2024,el Raval,28007
+2025,el Raval,29030
+2026,el Raval,28864
+2015,el Turó de la Peira,12375
+2016,el Turó de la Peira,12413
+2017,el Turó de la Peira,12392
+2018,el Turó de la Peira,12344
+2019,el Turó de la Peira,12338
+2020,el Turó de la Peira,12434
+2021,el Turó de la Peira,12311
+2022,el Turó de la Peira,12359
+2023,el Turó de la Peira,12472
+2024,el Turó de la Peira,12758
+2025,el Turó de la Peira,13029
+2026,el Turó de la Peira,13042
+2015,l'Antiga Esquerra de l'Eixample,37206
+2016,l'Antiga Esquerra de l'Eixample,37271
+2017,l'Antiga Esquerra de l'Eixample,37218
+2018,l'Antiga Esquerra de l'Eixample,37053
+2019,l'Antiga Esquerra de l'Eixample,36943
+2020,l'Antiga Esquerra de l'Eixample,36590
+2021,l'Antiga Esquerra de l'Eixample,36343
+2022,l'Antiga Esquerra de l'Eixample,36071
+2023,l'Antiga Esquerra de l'Eixample,35644
+2024,l'Antiga Esquerra de l'Eixample,35954
+2025,l'Antiga Esquerra de l'Eixample,36187
+2026,l'Antiga Esquerra de l'Eixample,35846
+2015,la Barceloneta,12396
+2016,la Barceloneta,12466
+2017,la Barceloneta,12290
+2018,la Barceloneta,12006
+2019,la Barceloneta,12038
+2020,la Barceloneta,11802
+2021,la Barceloneta,11705
+2022,la Barceloneta,11230
+2023,la Barceloneta,11018
+2024,la Barceloneta,11041
+2025,la Barceloneta,11107
+2026,la Barceloneta,10948
+2015,la Bordeta,16577
+2016,la Bordeta,16651
+2017,la Bordeta,16583
+2018,la Bordeta,16824
+2019,la Bordeta,17099
+2020,la Bordeta,17120
+2021,la Bordeta,17007
+2022,la Bordeta,16986
+2023,la Bordeta,16986
+2024,la Bordeta,17115
+2025,la Bordeta,17317
+2026,la Bordeta,17428
+2015,la Clota,455
+2016,la Clota,516
+2017,la Clota,550
+2018,la Clota,582
+2019,la Clota,601
+2020,la Clota,614
+2021,la Clota,609
+2022,la Clota,588
+2023,la Clota,608
+2024,la Clota,741
+2025,la Clota,923
+2026,la Clota,973
+2015,la Dreta de l'Eixample,39594
+2016,la Dreta de l'Eixample,39582
+2017,la Dreta de l'Eixample,39630
+2018,la Dreta de l'Eixample,39097
+2019,la Dreta de l'Eixample,39020
+2020,la Dreta de l'Eixample,38818
+2021,la Dreta de l'Eixample,38254
+2022,la Dreta de l'Eixample,38391
+2023,la Dreta de l'Eixample,37888
+2024,la Dreta de l'Eixample,38148
+2025,la Dreta de l'Eixample,38470
+2026,la Dreta de l'Eixample,38172
+2015,la Font d'en Fargues,9042
+2016,la Font d'en Fargues,9060
+2017,la Font d'en Fargues,9010
+2018,la Font d'en Fargues,9028
+2019,la Font d'en Fargues,9063
+2020,la Font d'en Fargues,9006
+2021,la Font d'en Fargues,8943
+2022,la Font d'en Fargues,8994
+2023,la Font d'en Fargues,9092
+2024,la Font d'en Fargues,9139
+2025,la Font d'en Fargues,9132
+2026,la Font d'en Fargues,9092
+2015,la Font de la Guatlla,9024
+2016,la Font de la Guatlla,8951
+2017,la Font de la Guatlla,8955
+2018,la Font de la Guatlla,8874
+2019,la Font de la Guatlla,8796
+2020,la Font de la Guatlla,8747
+2021,la Font de la Guatlla,8561
+2022,la Font de la Guatlla,8541
+2023,la Font de la Guatlla,8477
+2024,la Font de la Guatlla,8552
+2025,la Font de la Guatlla,8582
+2026,la Font de la Guatlla,8511
+2015,la Guineueta,14180
+2016,la Guineueta,14104
+2017,la Guineueta,14196
+2018,la Guineueta,14181
+2019,la Guineueta,14085
+2020,la Guineueta,13977
+2021,la Guineueta,13748
+2022,la Guineueta,13646
+2023,la Guineueta,13649
+2024,la Guineueta,13679
+2025,la Guineueta,13772
+2026,la Guineueta,13669
+2015,la Marina de Port,26674
+2016,la Marina de Port,26766
+2017,la Marina de Port,26739
+2018,la Marina de Port,26582
+2019,la Marina de Port,26425
+2020,la Marina de Port,26418
+2021,la Marina de Port,26159
+2022,la Marina de Port,25788
+2023,la Marina de Port,25552
+2024,la Marina de Port,25559
+2025,la Marina de Port,25599
+2026,la Marina de Port,25510
+2015,la Marina del Prat Vermell,1028
+2016,la Marina del Prat Vermell,1062
+2017,la Marina del Prat Vermell,1060
+2018,la Marina del Prat Vermell,1059
+2019,la Marina del Prat Vermell,1072
+2020,la Marina del Prat Vermell,1067
+2021,la Marina del Prat Vermell,1170
+2022,la Marina del Prat Vermell,1313
+2023,la Marina del Prat Vermell,1449
+2024,la Marina del Prat Vermell,1607
+2025,la Marina del Prat Vermell,2315
+2026,la Marina del Prat Vermell,2526
+2015,la Maternitat i Sant Ramon,21915
+2016,la Maternitat i Sant Ramon,21970
+2017,la Maternitat i Sant Ramon,21926
+2018,la Maternitat i Sant Ramon,21862
+2019,la Maternitat i Sant Ramon,21708
+2020,la Maternitat i Sant Ramon,21534
+2021,la Maternitat i Sant Ramon,21254
+2022,la Maternitat i Sant Ramon,21081
+2023,la Maternitat i Sant Ramon,21038
+2024,la Maternitat i Sant Ramon,21026
+2025,la Maternitat i Sant Ramon,21121
+2026,la Maternitat i Sant Ramon,21038
+2015,la Nova Esquerra de l'Eixample,51107
+2016,la Nova Esquerra de l'Eixample,51118
+2017,la Nova Esquerra de l'Eixample,51078
+2018,la Nova Esquerra de l'Eixample,50805
+2019,la Nova Esquerra de l'Eixample,50680
+2020,la Nova Esquerra de l'Eixample,50256
+2021,la Nova Esquerra de l'Eixample,49583
+2022,la Nova Esquerra de l'Eixample,49339
+2023,la Nova Esquerra de l'Eixample,48932
+2024,la Nova Esquerra de l'Eixample,49094
+2025,la Nova Esquerra de l'Eixample,49508
+2026,la Nova Esquerra de l'Eixample,49500
+2015,la Prosperitat,22796
+2016,la Prosperitat,22863
+2017,la Prosperitat,22760
+2018,la Prosperitat,22614
+2019,la Prosperitat,22702
+2020,la Prosperitat,22625
+2021,la Prosperitat,22377
+2022,la Prosperitat,22118
+2023,la Prosperitat,22049
+2024,la Prosperitat,22317
+2025,la Prosperitat,22563
+2026,la Prosperitat,22676
+2015,la Sagrada Família,44913
+2016,la Sagrada Família,44907
+2017,la Sagrada Família,44680
+2018,la Sagrada Família,44327
+2019,la Sagrada Família,44084
+2020,la Sagrada Família,43875
+2021,la Sagrada Família,43493
+2022,la Sagrada Família,43079
+2023,la Sagrada Família,42752
+2024,la Sagrada Família,42959
+2025,la Sagrada Família,43345
+2026,la Sagrada Família,43047
+2015,la Sagrera,25883
+2016,la Sagrera,25927
+2017,la Sagrera,26054
+2018,la Sagrera,26053
+2019,la Sagrera,25965
+2020,la Sagrera,25787
+2021,la Sagrera,25703
+2022,la Sagrera,25574
+2023,la Sagrera,25487
+2024,la Sagrera,25580
+2025,la Sagrera,25651
+2026,la Sagrera,25885
+2015,la Salut,12307
+2016,la Salut,12202
+2017,la Salut,12187
+2018,la Salut,12147
+2019,la Salut,12199
+2020,la Salut,12175
+2021,la Salut,12075
+2022,la Salut,12031
+2023,la Salut,12017
+2024,la Salut,11998
+2025,la Salut,12157
+2026,la Salut,12110
+2015,la Teixonera,10226
+2016,la Teixonera,10130
+2017,la Teixonera,10278
+2018,la Teixonera,10258
+2019,la Teixonera,10222
+2020,la Teixonera,10149
+2021,la Teixonera,10241
+2022,la Teixonera,10176
+2023,la Teixonera,10139
+2024,la Teixonera,10272
+2025,la Teixonera,10249
+2026,la Teixonera,10241
+2015,la Trinitat Nova,6092
+2016,la Trinitat Nova,6029
+2017,la Trinitat Nova,5959
+2018,la Trinitat Nova,5894
+2019,la Trinitat Nova,5941
+2020,la Trinitat Nova,5875
+2021,la Trinitat Nova,5853
+2022,la Trinitat Nova,5801
+2023,la Trinitat Nova,5863
+2024,la Trinitat Nova,5897
+2025,la Trinitat Nova,6053
+2026,la Trinitat Nova,6122
+2015,la Trinitat Vella,7358
+2016,la Trinitat Vella,7356
+2017,la Trinitat Vella,7315
+2018,la Trinitat Vella,7272
+2019,la Trinitat Vella,7282
+2020,la Trinitat Vella,7256
+2021,la Trinitat Vella,7293
+2022,la Trinitat Vella,7357
+2023,la Trinitat Vella,7382
+2024,la Trinitat Vella,7596
+2025,la Trinitat Vella,7851
+2026,la Trinitat Vella,7906
+2015,la Vall d'Hebron,5114
+2016,la Vall d'Hebron,5324
+2017,la Vall d'Hebron,5373
+2018,la Vall d'Hebron,5318
+2019,la Vall d'Hebron,5380
+2020,la Vall d'Hebron,5410
+2021,la Vall d'Hebron,5420
+2022,la Vall d'Hebron,5383
+2023,la Vall d'Hebron,5350
+2024,la Vall d'Hebron,5322
+2025,la Vall d'Hebron,5395
+2026,la Vall d'Hebron,5411
+2015,la Verneda i la Pau,26046
+2016,la Verneda i la Pau,25940
+2017,la Verneda i la Pau,25746
+2018,la Verneda i la Pau,25564
+2019,la Verneda i la Pau,25358
+2020,la Verneda i la Pau,25106
+2021,la Verneda i la Pau,24886
+2022,la Verneda i la Pau,24941
+2023,la Verneda i la Pau,24800
+2024,la Verneda i la Pau,25023
+2025,la Verneda i la Pau,25191
+2026,la Verneda i la Pau,25131
+2015,la Vila Olímpica del Poblenou,8778
+2016,la Vila Olímpica del Poblenou,8811
+2017,la Vila Olímpica del Poblenou,8781
+2018,la Vila Olímpica del Poblenou,8679
+2019,la Vila Olímpica del Poblenou,8639
+2020,la Vila Olímpica del Poblenou,8636
+2021,la Vila Olímpica del Poblenou,8596
+2022,la Vila Olímpica del Poblenou,8585
+2023,la Vila Olímpica del Poblenou,8431
+2024,la Vila Olímpica del Poblenou,8398
+2025,la Vila Olímpica del Poblenou,8370
+2026,la Vila Olímpica del Poblenou,8291
+2015,la Vila de Gràcia,45791
+2016,la Vila de Gràcia,45914
+2017,la Vila de Gràcia,45801
+2018,la Vila de Gràcia,45289
+2019,la Vila de Gràcia,45450
+2020,la Vila de Gràcia,45247
+2021,la Vila de Gràcia,44700
+2022,la Vila de Gràcia,44164
+2023,la Vila de Gràcia,43687
+2024,la Vila de Gràcia,44090
+2025,la Vila de Gràcia,44433
+2026,la Vila de Gràcia,44136
+2015,les Corts,42705
+2016,les Corts,42642
+2017,les Corts,42532
+2018,les Corts,42423
+2019,les Corts,42392
+2020,les Corts,42148
+2021,les Corts,41404
+2022,les Corts,41302
+2023,les Corts,40914
+2024,les Corts,40959
+2025,les Corts,41061
+2026,les Corts,40809
+2015,les Roquetes,12626
+2016,les Roquetes,12573
+2017,les Roquetes,12566
+2018,les Roquetes,12496
+2019,les Roquetes,12611
+2020,les Roquetes,12580
+2021,les Roquetes,12684
+2022,les Roquetes,12577
+2023,les Roquetes,12509
+2024,les Roquetes,12612
+2025,les Roquetes,12756
+2026,les Roquetes,12870
+2015,les Tres Torres,15790
+2016,les Tres Torres,15793
+2017,les Tres Torres,15940
+2018,les Tres Torres,15950
+2019,les Tres Torres,15857
+2020,les Tres Torres,15743
+2021,les Tres Torres,15419
+2022,les Tres Torres,15138
+2023,les Tres Torres,15137
+2024,les Tres Torres,15158
+2025,les Tres Torres,15108
+2026,les Tres Torres,15050

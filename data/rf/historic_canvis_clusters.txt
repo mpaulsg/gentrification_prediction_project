@@ -5,15 +5,16 @@ CANVIS DE CLÚSTER - ANY 2024
 
 Total de barris que canvien: 1
 
-el Fort Pienc: Clúster 0 -> Clúster 1
+l'Antiga Esquerra de l'Eixample: Clúster 1 -> Clúster 2
 
 ==================================================
 CANVIS DE CLÚSTER - ANY 2025
 ==================================================
 
-Total de barris que canvien: 1
+Total de barris que canvien: 2
 
-el Fort Pienc: Clúster 0 -> Clúster 1
+el Raval: Clúster 2 -> Clúster 1
+l'Antiga Esquerra de l'Eixample: Clúster 1 -> Clúster 2
 
 ==================================================
 CANVIS DE CLÚSTER - ANY 2026
@@ -21,16 +22,14 @@ CANVIS DE CLÚSTER - ANY 2026
 
 Total de barris que canvien: 2
 
-el Fort Pienc: Clúster 0 -> Clúster 1
-la Nova Esquerra de l'Eixample: Clúster 1 -> Clúster 0
+el Raval: Clúster 2 -> Clúster 1
+l'Antiga Esquerra de l'Eixample: Clúster 1 -> Clúster 2
 
 ==================================================
 CANVIS DE CLÚSTER - ANY 2027
 ==================================================
 
-Total de barris que canvien: 4
+Total de barris que canvien: 2
 
-el Fort Pienc: Clúster 0 -> Clúster 1
-la Barceloneta: Clúster 1 -> Clúster 0
-la Marina del Prat Vermell: Clúster 2 -> Clúster 0
-la Nova Esquerra de l'Eixample: Clúster 1 -> Clúster 0
+el Bon Pastor: Clúster 1 -> Clúster 3
+l'Antiga Esquerra de l'Eixample: Clúster 1 -> Clúster 2

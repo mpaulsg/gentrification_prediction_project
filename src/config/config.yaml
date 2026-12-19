@@ -1,4 +1,4 @@
-input_file: data/raw/factors_socials/renda_llar
+input_file: data/raw/factors_socials/poblacio_origen
 population_folder: data/raw/factors_socials/poblacio
 full_dataset: data/processed/master_full_dataset.csv
 output_file: data/processed/master_dataset.csv
@@ -7,7 +7,7 @@ single_preprocessed_dir: data/processed
 
 # Options: basic/public_works/parks/vehicles/age/studies/income
 #          restaurants/teatres/esport/hotels/immigracio/poblacio
-#          generate_master_dataset
+#          origen_processing/generate_master_dataset
 processor: generate_master_dataset
 
 csv:
