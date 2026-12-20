@@ -126,6 +126,86 @@ def apply_kmeans(df, k=4):
 
     return model, df_result
 
+
+def analyze_centroids(model, df):
+    """
+    Analitza els centroides dels clústers en l'espai PCA.
+    Args:
+        model (KMeans): Model K-Means entrenat.
+        df (DF): Dataset utilitzat per entrenar el model.
+    Returns:
+        pd.DataFrame: Centroides de cada clúster.
+    """
+
+    # Noms de les components principals
+    feature_columns = [col for col in df.columns
+                            if col not in ["Barri", "Cluster"]]
+
+    # Obtenim els centroides
+    centroids_df = pd.DataFrame(model.cluster_centers_, columns=feature_columns)
+
+    # Afegim el número de clúster
+    centroids_df.insert(0, "Cluster", range(model.n_clusters))
+
+    # Desem els resultats
+    output_file = "data/kmeans/cluster_centroids.csv"
+    centroids_df.to_csv(output_file, index=False)
+
+    return centroids_df
+
+
+def plot_cluster_centroids(model, clustered_df):
+    """
+    Representa els barris i els centroides dels clústers sobre les dues primeres
+    components principals.
+    Args:
+        model (KMeans): Model K-Means entrenat.
+        clustered_df (DF): Dataset amb les components principals i la columna 
+                            Cluster.
+    """
+
+    # Recuperem les components principals
+    feature_columns = [ col for col in clustered_df.columns
+                        if col not in ["Barri", "Cluster", "geometria_wgs84"]]
+
+    pc1, pc2 = feature_columns[:2]
+    plt.figure(figsize=(9, 7))
+
+    # Representem els barris de cada clúster
+    for cluster in sorted(clustered_df["Cluster"].unique()):
+
+        # Agrupem per clústers
+        subset = clustered_df[ clustered_df["Cluster"] == cluster]
+
+        plt.scatter(subset[pc1], subset[pc2], label=f"Clúster {cluster}", 
+                    alpha=0.6, s=45)
+
+    # Representem els centroides
+    centroids = model.cluster_centers_
+
+    plt.scatter(
+        centroids[:, 0],
+        centroids[:, 1],
+        marker="X",
+        s=250,
+        c="black",
+        edgecolors="white",
+        linewidths=1.5,
+        label="Centroides",
+        zorder=10
+    )
+
+    plt.xlabel(pc1)
+    plt.ylabel(pc2)
+    plt.title("Representació dels clústers i els seus centroides")
+    plt.legend()
+    plt.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig("data/kmeans/cluster_centroids.png", dpi=300)
+
+    plt.close()
+
+
 def add_geometry(clusters_df):
     """
     Afegeix la geometria dels barris al dataset de clústers.
@@ -164,6 +244,47 @@ def show_cluster_summary(df):
         print(f"Cluster {cluster}: {count} barris")
 
 
+def plot_cluster_sizes(df):
+    """
+    Genera un gràfic de barres amb el nombre de barris
+    que pertanyen a cada clúster.
+    Args:
+        df (DF): Dataset amb la columna Cluster.
+    """
+
+    # Calculem el nombre de barris per clúster
+    cluster_sizes = (df["Cluster"].value_counts().sort_index())
+
+    # Generem el gràfic
+    plt.figure(figsize=(8, 5))
+
+    bars = plt.bar(cluster_sizes.index.astype(str), cluster_sizes.values,
+                    color="steelblue")
+
+    # Afegim el nombre de barris sobre cada barra
+    for bar in bars:
+        height = bar.get_height()
+
+        plt.text(bar.get_x() + bar.get_width() / 2,
+            height,
+            str(int(height)),
+            ha="center",
+            va="bottom")
+
+    plt.xlabel("Clúster")
+    plt.ylabel("Nombre de barris")
+    plt.title("Mida dels clústers")
+    plt.tight_layout()
+
+    # Desem el gràfic
+    output_file = "data/kmeans/cluster_sizes.png"
+
+    plt.savefig(output_file, dpi=300)
+    plt.close()
+
+    print(f"\nGràfic de mida dels clústers desat a: {output_file}")
+
+
 def save_generated_dataset(df):
     """
     Desa el resultat final en CSV i GeoJSON.
@@ -189,17 +310,11 @@ def generate_gentrification_score(clustered_df, original_df_path):
     """
     Calcula el Gentrification Score de cada clúster utilitzant
     els mateixos increments i escalador que el PCA.
-
     Args:
-        clustered_df (pd.DataFrame):
-            DataFrame amb Barri i Cluster.
-
-        original_df_path (str):
-            Ruta al dataset original amb dades anuals.
-
+        clustered_df (DF): DataFrame amb Barri i Cluster.
+        original_df_path (str): Ruta al dataset original amb dades anuals.
     Returns:
-        pd.DataFrame:
-            Perfil dels clústers amb el Gentrification Score.
+        pd.DataFrame: Perfil dels clústers amb el Gentrification Score.
     """
 
     # Carreguem les dades originals
@@ -215,52 +330,34 @@ def generate_gentrification_score(clustered_df, original_df_path):
     feature_columns = list(scaler.feature_names_in_)
 
     # Estandarditzem els increments
-    scaled_values = scaler.transform(
-        delta_df[feature_columns]
-    )
+    scaled_values = scaler.transform(delta_df[feature_columns])
 
-    scaled_df = pd.DataFrame(
-        scaled_values,
-        columns=feature_columns,
-        index=delta_df.index
-    )
+    scaled_df = pd.DataFrame(scaled_values, columns=feature_columns,
+                                index=delta_df.index)
 
     # Recuperem el barri com a columna
     scaled_df = scaled_df.reset_index()
 
     # Afegim els clústers
-    scaled_df = scaled_df.merge(
-        clustered_df[["Barri", "Cluster"]],
-        on="Barri",
-        how="inner",
-        validate="one_to_one"
-    )
+    scaled_df = scaled_df.merge(clustered_df[["Barri", "Cluster"]],
+                                on="Barri", how="inner", validate="one_to_one")
 
     # Calculem el perfil mitjà de cada clúster
-    profile_df = (
-        scaled_df.groupby("Cluster")[feature_columns]
-        .mean()
-        .reset_index()
-    )
+    profile_df = (scaled_df.groupby("Cluster")[feature_columns]
+                            .mean().reset_index())
 
     # Calculem el Gentrification Score
-    profile_df["GentrificationScore"] = (
-        profile_df[feature_columns].sum(axis=1)
-    )
+    profile_df["GentrificationScore"] = (profile_df[feature_columns].sum(axis=1))
 
     # Ordenem els clústers segons el score
-    profile_df = (
-        profile_df.sort_values("GentrificationScore")
-        .reset_index(drop=True)
-    )
+    profile_df = (profile_df.sort_values("GentrificationScore")
+                            .reset_index(drop=True))
 
     # Assignem els nivells de gentrificació
     labels = ["Baixa", "Moderada", "Alta", "Molt alta"]
 
     if len(profile_df) != 4:
-        raise ValueError(
-            "S'esperaven exactament quatre clústers."
-        )
+        raise ValueError("S'esperaven exactament quatre clústers.")
 
     profile_df["Nivell_Gentrificacio"] = labels
 
@@ -268,16 +365,7 @@ def generate_gentrification_score(clustered_df, original_df_path):
     output_file = "data/kmeans/cluster_gentrification_scores.csv"
 
     profile_df.to_csv(output_file, index=False)
-
-    print(
-        profile_df[
-            [
-                "Cluster",
-                "GentrificationScore",
-                "Nivell_Gentrificacio"
-            ]
-        ]
-    )
+    print(profile_df[["Cluster", "GentrificationScore", "Nivell_Gentrificacio"]])
 
     print(f"\nResultats desats a: {output_file}")
 
@@ -293,41 +381,51 @@ def execute_kmeans(pca_dataset_path, original_df_path):
             original_df_path (str): Path al dataset original d'increments.
     """
 
-    # Carregar dataset PCA i elimina els barris
+
+    # Carregar dataset PCA
     df = pd.read_csv(pca_dataset_path)
-    X = df.drop(columns=["Barri"]) 
+    X = df.drop(columns=["Barri"])
 
     # Elbow + Silhouette
-    (k_values, inertias, silhouettes) = evaluate_k_values(X)
+    k_values, inertias, silhouettes = evaluate_k_values(X)
 
-    # Gràfics
+    # Gràfics d'avaluació
     plot_elbow(k_values, inertias)
-
     plot_silhouette(k_values, silhouettes)
 
-    # Decidir el millor k
+    # Seleccionar el nombre de clústers
     print("\nRevisa els gràfics d'Elbow i Silhouette.")
+
     user_input = input("\nIntrodueix el valor de k (Enter per utilitzar k=4): ")
+
     if user_input.strip() == "":
         optimal_k = 4
     else:
         optimal_k = int(user_input)
 
+    # Aplicar K-Means
+    model, clustered_df = apply_kmeans(df, optimal_k)
 
-    # Aplicar KMeans definitiu
-    model,clustered_df = apply_kmeans(df, optimal_k)
+    # Analitzar els centroides
+    analyze_centroids(model, df)
 
-    # Afegir la geometria dels barris
+    # Representar els centroides
+    plot_cluster_centroids(model, clustered_df)
+
+    # Afegir geometria
     clustered_df = add_geometry(clustered_df)
 
-    # Resum clústers
+    # Mostrar el nombre de barris per clúster
     show_cluster_summary(clustered_df)
 
-    # Guardar resultat
+    # Representar la mida dels clústers
+    plot_cluster_sizes(clustered_df)
+
+    # Guardar els resultats
     save_generated_dataset(clustered_df)
 
-    # Generem el gentrifiaction score
+    # Generar el Gentrification Score
     generate_gentrification_score(clustered_df, original_df_path)
 
-    # Guardem també el model
+    # Guardar el model
     joblib.dump(model, "data/kmeans/models/kmeans_model.pkl")
