@@ -19,7 +19,7 @@ BASE_URL = (
 
 FACTORS = "Factors de gentrificació"
 ORIGINAL = "Clústers de gentrificació 2020 a 2023"
-COMPARACIO = "Comparació de clústers 2020-2023 i prediccions 2024-2027"
+COMPARACIO = "Predicció clústers 2024-2027"
 
 DATASETS = {
     FACTORS: BASE_URL + "data/processed/master_dataset_geo.geojson",
